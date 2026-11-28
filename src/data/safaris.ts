@@ -20,7 +20,7 @@ export interface Safari {
   durationLabel: string;
   timingLabel: string;
   inclusions: string[];
-  image: { src: string; alt: string };
+  image: { src: string; alt: string; title?: string; width?: number; height?: number };
   vehiclePricing?: {
     luxury: number;
     superLuxury: number;
@@ -209,7 +209,7 @@ export const safaris: Safari[] = [
       luxury: 14000,
       superLuxury: 17000,
     },
-    image: media.elephants,
+    image: media.halfDaySafari,
   },
   {
     id: "shared",
@@ -230,7 +230,7 @@ export const safaris: Safari[] = [
       "7-Hour morning or Full-Day drive options",
       "Option for all-inclusive package (€45 / €65)",
     ],
-    image: media.peacock,
+    image: media.sharedSafari,
   },
 ];
 
