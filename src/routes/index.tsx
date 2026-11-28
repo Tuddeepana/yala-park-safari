@@ -136,9 +136,11 @@ function Index() {
           <img
             src={media.hero.src}
             alt={media.hero.alt}
-            width={1920}
-            height={1088}
+            title={media.hero.title}
+            width={media.hero.width}
+            height={media.hero.height}
             fetchPriority="high"
+            decoding="async"
             className="absolute inset-0 -z-10 h-full w-full object-cover"
           />
           <div className="absolute inset-0 -z-10 bg-overlay" />
@@ -172,7 +174,16 @@ function Index() {
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {safaris.map((s) => (
               <article key={s.id} className="flex flex-col overflow-hidden rounded-xl bg-card shadow-[var(--shadow-card)]">
-                <img src={s.image.src} alt={s.image.alt} width={1200} height={912} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+                <img
+                  src={s.image.src}
+                  alt={s.image.alt}
+                  title={s.image.title}
+                  width={s.image.width ?? 1200}
+                  height={s.image.height ?? 912}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[4/3] w-full object-cover"
+                />
                 <div className="flex flex-1 flex-col p-6">
                   <div className="flex items-center justify-between">
                     <span className="demo-badge self-start">{s.type}</span>
@@ -208,7 +219,16 @@ function Index() {
         {/* About */}
         <section id="about" className="bg-card">
           <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-20 md:grid-cols-2">
-            <img src={media.about.src} alt={media.about.alt} width={1200} height={912} loading="lazy" className="rounded-xl" />
+            <img
+              src={media.about.src}
+              alt={media.about.alt}
+              title={media.about.title}
+              width={media.about.width}
+              height={media.about.height}
+              loading="lazy"
+              decoding="async"
+              className="w-full rounded-xl object-cover"
+            />
             <div>
               <p className="eyebrow">About us</p>
               <h2 className="mt-2 text-3xl sm:text-4xl">An independent Yala safari operator</h2>
@@ -247,7 +267,16 @@ function Index() {
             <div className="mt-10 grid gap-4 sm:grid-cols-2">
               {vJeeps.map((j) => (
                 <figure key={j.caption} className="relative overflow-hidden rounded-xl">
-                  <img src={j.src} alt={j.alt} width={1200} height={912} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+                  <img
+                    src={j.src}
+                    alt={j.alt}
+                    title={j.title}
+                    width={j.width ?? 1200}
+                    height={j.height ?? 912}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-[4/3] w-full object-cover"
+                  />
                   {siteConfig.demoMode && j.sample && <span className="demo-badge absolute left-3 top-3">Sample image</span>}
                   <figcaption className="mt-2 text-sm text-primary-foreground/90">{j.caption}</figcaption>
                 </figure>
