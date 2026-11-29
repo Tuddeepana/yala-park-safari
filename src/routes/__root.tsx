@@ -80,6 +80,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Yala Park Safari" },
       { name: "description", content: "Private and shared jeep safaris in Yala National Park, Sri Lanka. Book full-day, half-day, or shared jeep safaris directly via WhatsApp." },
+      { name: "google-site-verification", content: "Ss5Ou2W5Qyb1CsKO8HERYudt-wdzYOmoH-6sxULo1Lw" },
 
       /* ─── SEO: Authorship & identity ─── */
       { name: "author", content: "Yala Park Safari" },
