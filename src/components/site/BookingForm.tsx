@@ -85,7 +85,7 @@ export function BookingForm({
     else if (selected === "shared") setPackageKey("shared");
   }, [selected]);
 
-  const currentPkg = SAFARI_PACKAGES[packageKey] || SAFARI_PACKAGES["full-day"];
+  const currentPkg = SAFARI_PACKAGES[packageKey] ?? SAFARI_PACKAGES["full-day"]!;
 
   // Price calculations
   const calculation = useMemo(() => {

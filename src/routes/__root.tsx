@@ -103,15 +103,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:site_name", content: "Yala Park Safari" },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "en_US" },
-      { property: "og:image", content: "https://yalaparksafari.com/yala_park_safari.png" },
-      { property: "og:image:width", content: "512" },
-      { property: "og:image:height", content: "512" },
-      { property: "og:image:alt", content: "Yala Park Safari – Private and Shared Jeep Safaris in Yala National Park" },
+      { property: "og:image", content: "https://yalaparksafari.com/og-yala-safari-tours.jpg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "Yala safari tours – wild spotted deer in Yala National Park, Sri Lanka | Yala Park Safari" },
 
       /* ─── Twitter / X card defaults ─── */
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "https://yalaparksafari.com/yala_park_safari.png" },
-      { name: "twitter:image:alt", content: "Yala Park Safari – Private and Shared Jeep Safaris in Yala National Park" },
+      { name: "twitter:image", content: "https://yalaparksafari.com/og-yala-safari-tours.jpg" },
+      { name: "twitter:image:alt", content: "Yala safari tours – wild spotted deer in Yala National Park, Sri Lanka | Yala Park Safari" },
     ],
     links: [
       {
@@ -124,8 +124,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Karla:wght@400;500;700&display=swap",
       },
-      { rel: "icon", href: "/yala_park_safari.png", type: "image/png" },
-      { rel: "apple-touch-icon", href: "/yala_park_safari.png" },
+      { rel: "icon", href: "/favicon.png", type: "image/png", sizes: "32x32" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
       { rel: "manifest", href: "/manifest.json" },
       { rel: "author", href: "/humans.txt" },
     ],

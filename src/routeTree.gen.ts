@@ -10,33 +10,249 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as BestTimeToVisitYalaRouteImport } from './routes/best-time-to-visit-yala'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as LeopardSafariSriLankaRouteImport } from './routes/leopard-safari-sri-lanka'
+import { Route as YalaNationalParkRouteImport } from './routes/yala-national-park'
+import { Route as YalaSafariPriceRouteImport } from './routes/yala-safari-price'
+import { Route as YalaSafariPickupIndexRouteImport } from './routes/yala-safari-pickup/index'
+import { Route as YalaSafariPickupKataragamaRouteImport } from './routes/yala-safari-pickup/kataragama'
+import { Route as YalaSafariPickupMirissaRouteImport } from './routes/yala-safari-pickup/mirissa'
+import { Route as YalaSafariPickupSouthCoastRouteImport } from './routes/yala-safari-pickup/south-coast'
+import { Route as YalaSafariPickupTissamaharamaRouteImport } from './routes/yala-safari-pickup/tissamaharama'
+import { Route as YalaSafariPickupUdawalaweRouteImport } from './routes/yala-safari-pickup/udawalawe'
+import { Route as YalaSafariToursIndexRouteImport } from './routes/yala-safari-tours/index'
+import { Route as YalaSafariToursFullDayRouteImport } from './routes/yala-safari-tours/full-day'
+import { Route as YalaSafariToursHalfDayRouteImport } from './routes/yala-safari-tours/half-day'
+import { Route as YalaSafariToursSharedRouteImport } from './routes/yala-safari-tours/shared'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BestTimeToVisitYalaRoute = BestTimeToVisitYalaRouteImport.update({
+  id: '/best-time-to-visit-yala',
+  path: '/best-time-to-visit-yala',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LeopardSafariSriLankaRoute = LeopardSafariSriLankaRouteImport.update({
+  id: '/leopard-safari-sri-lanka',
+  path: '/leopard-safari-sri-lanka',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const YalaNationalParkRoute = YalaNationalParkRouteImport.update({
+  id: '/yala-national-park',
+  path: '/yala-national-park',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const YalaSafariPriceRoute = YalaSafariPriceRouteImport.update({
+  id: '/yala-safari-price',
+  path: '/yala-safari-price',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const YalaSafariPickupIndexRoute = YalaSafariPickupIndexRouteImport.update({
+  id: '/yala-safari-pickup/',
+  path: '/yala-safari-pickup/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const YalaSafariPickupKataragamaRoute =
+  YalaSafariPickupKataragamaRouteImport.update({
+    id: '/yala-safari-pickup/kataragama',
+    path: '/yala-safari-pickup/kataragama',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const YalaSafariPickupMirissaRoute = YalaSafariPickupMirissaRouteImport.update({
+  id: '/yala-safari-pickup/mirissa',
+  path: '/yala-safari-pickup/mirissa',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const YalaSafariPickupSouthCoastRoute =
+  YalaSafariPickupSouthCoastRouteImport.update({
+    id: '/yala-safari-pickup/south-coast',
+    path: '/yala-safari-pickup/south-coast',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const YalaSafariPickupTissamaharamaRoute =
+  YalaSafariPickupTissamaharamaRouteImport.update({
+    id: '/yala-safari-pickup/tissamaharama',
+    path: '/yala-safari-pickup/tissamaharama',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const YalaSafariPickupUdawalaweRoute =
+  YalaSafariPickupUdawalaweRouteImport.update({
+    id: '/yala-safari-pickup/udawalawe',
+    path: '/yala-safari-pickup/udawalawe',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const YalaSafariToursIndexRoute = YalaSafariToursIndexRouteImport.update({
+  id: '/yala-safari-tours/',
+  path: '/yala-safari-tours/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const YalaSafariToursFullDayRoute = YalaSafariToursFullDayRouteImport.update({
+  id: '/yala-safari-tours/full-day',
+  path: '/yala-safari-tours/full-day',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const YalaSafariToursHalfDayRoute = YalaSafariToursHalfDayRouteImport.update({
+  id: '/yala-safari-tours/half-day',
+  path: '/yala-safari-tours/half-day',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const YalaSafariToursSharedRoute = YalaSafariToursSharedRouteImport.update({
+  id: '/yala-safari-tours/shared',
+  path: '/yala-safari-tours/shared',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/best-time-to-visit-yala': typeof BestTimeToVisitYalaRoute
+  '/contact': typeof ContactRoute
+  '/leopard-safari-sri-lanka': typeof LeopardSafariSriLankaRoute
+  '/yala-national-park': typeof YalaNationalParkRoute
+  '/yala-safari-price': typeof YalaSafariPriceRoute
+  '/yala-safari-pickup/kataragama': typeof YalaSafariPickupKataragamaRoute
+  '/yala-safari-pickup/mirissa': typeof YalaSafariPickupMirissaRoute
+  '/yala-safari-pickup/south-coast': typeof YalaSafariPickupSouthCoastRoute
+  '/yala-safari-pickup/tissamaharama': typeof YalaSafariPickupTissamaharamaRoute
+  '/yala-safari-pickup/udawalawe': typeof YalaSafariPickupUdawalaweRoute
+  '/yala-safari-tours/full-day': typeof YalaSafariToursFullDayRoute
+  '/yala-safari-tours/half-day': typeof YalaSafariToursHalfDayRoute
+  '/yala-safari-tours/shared': typeof YalaSafariToursSharedRoute
+  '/yala-safari-pickup/': typeof YalaSafariPickupIndexRoute
+  '/yala-safari-tours/': typeof YalaSafariToursIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/best-time-to-visit-yala': typeof BestTimeToVisitYalaRoute
+  '/contact': typeof ContactRoute
+  '/leopard-safari-sri-lanka': typeof LeopardSafariSriLankaRoute
+  '/yala-national-park': typeof YalaNationalParkRoute
+  '/yala-safari-price': typeof YalaSafariPriceRoute
+  '/yala-safari-pickup/kataragama': typeof YalaSafariPickupKataragamaRoute
+  '/yala-safari-pickup/mirissa': typeof YalaSafariPickupMirissaRoute
+  '/yala-safari-pickup/south-coast': typeof YalaSafariPickupSouthCoastRoute
+  '/yala-safari-pickup/tissamaharama': typeof YalaSafariPickupTissamaharamaRoute
+  '/yala-safari-pickup/udawalawe': typeof YalaSafariPickupUdawalaweRoute
+  '/yala-safari-tours/full-day': typeof YalaSafariToursFullDayRoute
+  '/yala-safari-tours/half-day': typeof YalaSafariToursHalfDayRoute
+  '/yala-safari-tours/shared': typeof YalaSafariToursSharedRoute
+  '/yala-safari-pickup': typeof YalaSafariPickupIndexRoute
+  '/yala-safari-tours': typeof YalaSafariToursIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/best-time-to-visit-yala': typeof BestTimeToVisitYalaRoute
+  '/contact': typeof ContactRoute
+  '/leopard-safari-sri-lanka': typeof LeopardSafariSriLankaRoute
+  '/yala-national-park': typeof YalaNationalParkRoute
+  '/yala-safari-price': typeof YalaSafariPriceRoute
+  '/yala-safari-pickup/kataragama': typeof YalaSafariPickupKataragamaRoute
+  '/yala-safari-pickup/mirissa': typeof YalaSafariPickupMirissaRoute
+  '/yala-safari-pickup/south-coast': typeof YalaSafariPickupSouthCoastRoute
+  '/yala-safari-pickup/tissamaharama': typeof YalaSafariPickupTissamaharamaRoute
+  '/yala-safari-pickup/udawalawe': typeof YalaSafariPickupUdawalaweRoute
+  '/yala-safari-tours/full-day': typeof YalaSafariToursFullDayRoute
+  '/yala-safari-tours/half-day': typeof YalaSafariToursHalfDayRoute
+  '/yala-safari-tours/shared': typeof YalaSafariToursSharedRoute
+  '/yala-safari-pickup/': typeof YalaSafariPickupIndexRoute
+  '/yala-safari-tours/': typeof YalaSafariToursIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/best-time-to-visit-yala'
+    | '/contact'
+    | '/leopard-safari-sri-lanka'
+    | '/yala-national-park'
+    | '/yala-safari-price'
+    | '/yala-safari-pickup/kataragama'
+    | '/yala-safari-pickup/mirissa'
+    | '/yala-safari-pickup/south-coast'
+    | '/yala-safari-pickup/tissamaharama'
+    | '/yala-safari-pickup/udawalawe'
+    | '/yala-safari-tours/full-day'
+    | '/yala-safari-tours/half-day'
+    | '/yala-safari-tours/shared'
+    | '/yala-safari-pickup/'
+    | '/yala-safari-tours/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/best-time-to-visit-yala'
+    | '/contact'
+    | '/leopard-safari-sri-lanka'
+    | '/yala-national-park'
+    | '/yala-safari-price'
+    | '/yala-safari-pickup/kataragama'
+    | '/yala-safari-pickup/mirissa'
+    | '/yala-safari-pickup/south-coast'
+    | '/yala-safari-pickup/tissamaharama'
+    | '/yala-safari-pickup/udawalawe'
+    | '/yala-safari-tours/full-day'
+    | '/yala-safari-tours/half-day'
+    | '/yala-safari-tours/shared'
+    | '/yala-safari-pickup'
+    | '/yala-safari-tours'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/best-time-to-visit-yala'
+    | '/contact'
+    | '/leopard-safari-sri-lanka'
+    | '/yala-national-park'
+    | '/yala-safari-price'
+    | '/yala-safari-pickup/kataragama'
+    | '/yala-safari-pickup/mirissa'
+    | '/yala-safari-pickup/south-coast'
+    | '/yala-safari-pickup/tissamaharama'
+    | '/yala-safari-pickup/udawalawe'
+    | '/yala-safari-tours/full-day'
+    | '/yala-safari-tours/half-day'
+    | '/yala-safari-tours/shared'
+    | '/yala-safari-pickup/'
+    | '/yala-safari-tours/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  BestTimeToVisitYalaRoute: typeof BestTimeToVisitYalaRoute
+  ContactRoute: typeof ContactRoute
+  LeopardSafariSriLankaRoute: typeof LeopardSafariSriLankaRoute
+  YalaNationalParkRoute: typeof YalaNationalParkRoute
+  YalaSafariPriceRoute: typeof YalaSafariPriceRoute
+  YalaSafariPickupKataragamaRoute: typeof YalaSafariPickupKataragamaRoute
+  YalaSafariPickupMirissaRoute: typeof YalaSafariPickupMirissaRoute
+  YalaSafariPickupSouthCoastRoute: typeof YalaSafariPickupSouthCoastRoute
+  YalaSafariPickupTissamaharamaRoute: typeof YalaSafariPickupTissamaharamaRoute
+  YalaSafariPickupUdawalaweRoute: typeof YalaSafariPickupUdawalaweRoute
+  YalaSafariToursFullDayRoute: typeof YalaSafariToursFullDayRoute
+  YalaSafariToursHalfDayRoute: typeof YalaSafariToursHalfDayRoute
+  YalaSafariToursSharedRoute: typeof YalaSafariToursSharedRoute
+  YalaSafariPickupIndexRoute: typeof YalaSafariPickupIndexRoute
+  YalaSafariToursIndexRoute: typeof YalaSafariToursIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +264,139 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/best-time-to-visit-yala': {
+      id: '/best-time-to-visit-yala'
+      path: '/best-time-to-visit-yala'
+      fullPath: '/best-time-to-visit-yala'
+      preLoaderRoute: typeof BestTimeToVisitYalaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/leopard-safari-sri-lanka': {
+      id: '/leopard-safari-sri-lanka'
+      path: '/leopard-safari-sri-lanka'
+      fullPath: '/leopard-safari-sri-lanka'
+      preLoaderRoute: typeof LeopardSafariSriLankaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/yala-national-park': {
+      id: '/yala-national-park'
+      path: '/yala-national-park'
+      fullPath: '/yala-national-park'
+      preLoaderRoute: typeof YalaNationalParkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/yala-safari-price': {
+      id: '/yala-safari-price'
+      path: '/yala-safari-price'
+      fullPath: '/yala-safari-price'
+      preLoaderRoute: typeof YalaSafariPriceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/yala-safari-pickup/': {
+      id: '/yala-safari-pickup/'
+      path: '/yala-safari-pickup'
+      fullPath: '/yala-safari-pickup/'
+      preLoaderRoute: typeof YalaSafariPickupIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/yala-safari-pickup/kataragama': {
+      id: '/yala-safari-pickup/kataragama'
+      path: '/yala-safari-pickup/kataragama'
+      fullPath: '/yala-safari-pickup/kataragama'
+      preLoaderRoute: typeof YalaSafariPickupKataragamaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/yala-safari-pickup/mirissa': {
+      id: '/yala-safari-pickup/mirissa'
+      path: '/yala-safari-pickup/mirissa'
+      fullPath: '/yala-safari-pickup/mirissa'
+      preLoaderRoute: typeof YalaSafariPickupMirissaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/yala-safari-pickup/south-coast': {
+      id: '/yala-safari-pickup/south-coast'
+      path: '/yala-safari-pickup/south-coast'
+      fullPath: '/yala-safari-pickup/south-coast'
+      preLoaderRoute: typeof YalaSafariPickupSouthCoastRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/yala-safari-pickup/tissamaharama': {
+      id: '/yala-safari-pickup/tissamaharama'
+      path: '/yala-safari-pickup/tissamaharama'
+      fullPath: '/yala-safari-pickup/tissamaharama'
+      preLoaderRoute: typeof YalaSafariPickupTissamaharamaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/yala-safari-pickup/udawalawe': {
+      id: '/yala-safari-pickup/udawalawe'
+      path: '/yala-safari-pickup/udawalawe'
+      fullPath: '/yala-safari-pickup/udawalawe'
+      preLoaderRoute: typeof YalaSafariPickupUdawalaweRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/yala-safari-tours/': {
+      id: '/yala-safari-tours/'
+      path: '/yala-safari-tours'
+      fullPath: '/yala-safari-tours/'
+      preLoaderRoute: typeof YalaSafariToursIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/yala-safari-tours/full-day': {
+      id: '/yala-safari-tours/full-day'
+      path: '/yala-safari-tours/full-day'
+      fullPath: '/yala-safari-tours/full-day'
+      preLoaderRoute: typeof YalaSafariToursFullDayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/yala-safari-tours/half-day': {
+      id: '/yala-safari-tours/half-day'
+      path: '/yala-safari-tours/half-day'
+      fullPath: '/yala-safari-tours/half-day'
+      preLoaderRoute: typeof YalaSafariToursHalfDayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/yala-safari-tours/shared': {
+      id: '/yala-safari-tours/shared'
+      path: '/yala-safari-tours/shared'
+      fullPath: '/yala-safari-tours/shared'
+      preLoaderRoute: typeof YalaSafariToursSharedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  BestTimeToVisitYalaRoute: BestTimeToVisitYalaRoute,
+  ContactRoute: ContactRoute,
+  LeopardSafariSriLankaRoute: LeopardSafariSriLankaRoute,
+  YalaNationalParkRoute: YalaNationalParkRoute,
+  YalaSafariPriceRoute: YalaSafariPriceRoute,
+  YalaSafariPickupKataragamaRoute: YalaSafariPickupKataragamaRoute,
+  YalaSafariPickupMirissaRoute: YalaSafariPickupMirissaRoute,
+  YalaSafariPickupSouthCoastRoute: YalaSafariPickupSouthCoastRoute,
+  YalaSafariPickupTissamaharamaRoute: YalaSafariPickupTissamaharamaRoute,
+  YalaSafariPickupUdawalaweRoute: YalaSafariPickupUdawalaweRoute,
+  YalaSafariToursFullDayRoute: YalaSafariToursFullDayRoute,
+  YalaSafariToursHalfDayRoute: YalaSafariToursHalfDayRoute,
+  YalaSafariToursSharedRoute: YalaSafariToursSharedRoute,
+  YalaSafariPickupIndexRoute: YalaSafariPickupIndexRoute,
+  YalaSafariToursIndexRoute: YalaSafariToursIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
