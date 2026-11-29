@@ -3,45 +3,114 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://yalaparksafari.com/</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
+      <image:loc>https://yalaparksafari.com/og-yala-safari-tours.jpg</image:loc>
+      <image:title>Yala Safari Tours in Yala National Park, Sri Lanka – Yala Park Safari</image:title>
+      <image:caption>Yala safari tours – herd of wild Sri Lankan spotted deer grazing in Yala National Park forest</image:caption>
+    </image:image>
+    <image:image>
       <image:loc>https://yalaparksafari.com/yala_park_safari.png</image:loc>
       <image:title>Yala Park Safari Logo</image:title>
-      <image:caption>Yala Park Safari – Private and Shared Jeep Safaris in Yala National Park Sri Lanka</image:caption>
+      <image:caption>Yala Park Safari – Private and Shared 4x4 Jeep Safaris in Yala National Park Sri Lanka</image:caption>
     </image:image>
   </url>
-  <!-- Add new pages here as they are created, e.g.:
   <url>
-    <loc>https://yalaparksafari.com/full-day-safari</loc>
-    <lastmod>2026-10-16</lastmod>
+    <loc>https://yalaparksafari.com/yala-safari-tours</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://yalaparksafari.com/yala-safari-tours/full-day</loc>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://yalaparksafari.com/half-day-safari</loc>
-    <lastmod>2026-10-16</lastmod>
+    <loc>https://yalaparksafari.com/yala-safari-tours/half-day</loc>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://yalaparksafari.com/shared-safari</loc>
-    <lastmod>2026-10-16</lastmod>
+    <loc>https://yalaparksafari.com/yala-safari-tours/shared</loc>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://yalaparksafari.com/leopard-safari-sri-lanka</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://yalaparksafari.com/yala-safari-price</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://yalaparksafari.com/yala-national-park</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://yalaparksafari.com/best-time-to-visit-yala</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://yalaparksafari.com/yala-safari-pickup</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://yalaparksafari.com/yala-safari-pickup/tissamaharama</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://yalaparksafari.com/yala-safari-pickup/kataragama</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://yalaparksafari.com/yala-safari-pickup/mirissa</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://yalaparksafari.com/yala-safari-pickup/udawalawe</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://yalaparksafari.com/yala-safari-pickup/south-coast</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://yalaparksafari.com/about</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://yalaparksafari.com/contact</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
-  -->
 </urlset>
