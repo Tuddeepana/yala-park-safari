@@ -1,3 +1,4 @@
+import { privatePackages, sharedPackages, vehicles, formatLkr } from "./offers";
 import { siteConfig } from "./site-config";
 import { safaris, type Safari } from "./safaris";
 import { safariPagePath, pageLabel } from "./pages/registry";
@@ -31,15 +32,16 @@ export function businessSchema() {
       "Local Yala safari tour operator offering private full-day, half-day and shared 4x4 jeep safaris in Yala National Park, Sri Lanka, with hotel pickup from Tissamaharama, Kirinda and Kataragama.",
     ...(siteConfig.phone && { telephone: siteConfig.phone }),
     ...(siteConfig.email && { email: siteConfig.email }),
-    address: {
-      "@type": "PostalAddress",
-      ...(address.street && { streetAddress: address.street }),
-      addressLocality: address.locality,
-      addressRegion: address.region,
-      ...(address.postalCode && { postalCode: address.postalCode }),
-      addressCountry: address.country,
-    },
-    geo: { "@type": "GeoCoordinates", latitude: 6.3692, longitude: 81.5165 },
+    ...(address.locality && {
+      address: {
+        "@type": "PostalAddress",
+        ...(address.street && { streetAddress: address.street }),
+        addressLocality: address.locality,
+        addressRegion: address.region,
+        ...(address.postalCode && { postalCode: address.postalCode }),
+        addressCountry: address.country,
+      },
+    }),
     areaServed: [
       { "@type": "TouristDestination", name: "Yala National Park, Sri Lanka" },
       { "@type": "City", name: "Tissamaharama" },
@@ -52,14 +54,6 @@ export function businessSchema() {
       "Sri Lankan leopard safari",
       "Wildlife jeep safari Sri Lanka",
     ],
-    priceRange: "LKR 8,000 – 32,000",
-    currenciesAccepted: "LKR, USD, EUR",
-    openingHoursSpecification: {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-      opens: "05:00",
-      closes: "18:30",
-    },
     ...(siteConfig.sltdaLicence && {
       hasCredential: {
         "@type": "EducationalOccupationalCredential",
@@ -141,6 +135,32 @@ export function faqPageSchema(faqs: Faq[]) {
 /* ─── TouristTrip (one per bookable safari) ─── */
 export function touristTripSchema(s: Safari) {
   const url = absUrl(safariPagePath[s.id]);
+  const offer = {
+    "@type": "Offer",
+    url,
+    seller: { "@id": BUSINESS_ID },
+  };
+  // A seat advance is not a confirmed full fare. Only mark up the seat + ticket price.
+  const offers =
+    s.id === "shared"
+      ? Object.values(sharedPackages).map((pkg) => ({
+          ...offer,
+          name: `${pkg.name} with park entry`,
+          price: pkg.withTicketEur,
+          priceCurrency: "EUR",
+          description: `Per person including park entry. Meals and additional transfers are separate. The alternative ${formatLkr(pkg.advanceLkr)} seat advance excludes entry.`,
+        }))
+      : Object.values(privatePackages)
+          .filter((pkg) => (pkg.id === "full-day" ? "full-day" : "half-day") === s.id)
+          .flatMap((pkg) =>
+            (["luxury", "super-luxury"] as const).map((tier) => ({
+              ...offer,
+              name: `${pkg.name} – ${vehicles[tier]}`,
+              price: pkg.rates[tier],
+              priceCurrency: siteConfig.currency,
+              description: `${pkg.timing}, including local pickup and return. Per jeep for up to six guests. Park entry, meals and additional transfers are separate.`,
+            })),
+          );
   return {
     "@context": "https://schema.org",
     "@type": "TouristTrip",
@@ -158,19 +178,15 @@ export function touristTripSchema(s: Safari) {
       "@type": "ItemList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Hotel pickup (Tissamaharama / Kirinda area)" },
-        { "@type": "ListItem", position: 2, name: `Yala National Park game drive – ${s.durationLabel}` },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: `Yala National Park game drive – ${s.durationLabel}`,
+        },
         { "@type": "ListItem", position: 3, name: "Drop-off at your hotel" },
       ],
     },
-    offers: {
-      "@type": "Offer",
-      url,
-      price: s.price,
-      priceCurrency: siteConfig.currency,
-      availability: "https://schema.org/InStock",
-      description: `From ${s.price.toLocaleString("en-US")} LKR ${s.basis === "per-jeep" ? "per jeep (up to 6 guests)" : "per person"}. Park entry tickets extra unless stated.`,
-      seller: { "@id": BUSINESS_ID },
-    },
+    offers,
   };
 }
 
@@ -184,10 +200,9 @@ export function allHomepageSchemas(title: string, description: string, faqs: Faq
       title,
       description,
       path: "/",
-      dateModified: "2026-11-29",
+      dateModified: "2026-12-14",
       primaryImage: OG_IMAGE.url,
     }),
-    breadcrumbSchema(["/"], "Yala Safari Tours"),
     faqPageSchema(faqs),
     ...allTouristTripSchemas(),
   ];

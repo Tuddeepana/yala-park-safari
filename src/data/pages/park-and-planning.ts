@@ -1,24 +1,36 @@
+import {
+  standard,
+  extended,
+  fullDay,
+  sharedDay,
+  sharedMorning,
+  formatLkr,
+  seatPrices,
+} from "@/data/offers";
 import { media } from "@/data/media";
 import type { PageContent } from "./types";
 
 export const yalaNationalParkPage: PageContent = {
   path: "/yala-national-park",
-  title: "Yala National Park Sri Lanka: Complete Visitor Guide (2027)",
+  title: "Yala National Park, Sri Lanka | Visitor and Safari Guide",
   description:
     "Plan your visit to Yala National Park Sri Lanka (Yala NP). Guide to blocks 1–5, Palatupana & Katagamuwa gates, wildlife, leopard sightings, opening hours & safari prices.",
   breadcrumb: "Yala National Park Guide",
   eyebrow: "Yala National Park · Sri Lanka (Yala NP)",
   h1: "Yala National Park Sri Lanka: Complete Visitor & Safari Guide",
   intro: [
-    "**Yala National Park** (also known as **Ruhuna National Park**, **Yala Park Sri Lanka**, or **Yala NP**) is Sri Lanka's most visited wildlife reserve, covering 979 km² of dry-zone monsoon forest, scrub jungle, brackish lagoons, and Indian Ocean coastline across the Southern and Uva provinces.",
-    "Whether you are planning a [half-day private Yala safari](/yala-safari-tours/half-day), a [13.5-hour full-day expedition](/yala-safari-tours/full-day), or a [budget shared group jeep](/yala-safari-tours/shared), this guide explains Yala's blocks, entrance gates, wildlife species, ticket costs, and daily safari timings.",
+    "**Yala National Park**, also called Ruhuna National Park, spans 979 km² of dry forest, scrub, lagoons and Indian Ocean coastline across Sri Lanka’s Southern and Uva provinces.",
+    "Whether you are planning a [half-day safari](/yala-safari-tours/half-day), a [full day](/yala-safari-tours/full-day) or a [shared jeep](/yala-safari-tours/shared), use this guide to compare entrances, wildlife, park entry and pickup times.",
   ],
   heroImage: media.hero,
   quickFacts: [
     { label: "Total Area", value: "979 km² (5 Blocks)" },
     { label: "Main Entrances", value: "Palatupana (Block 1) & Katagamuwa" },
-    { label: "Opening Hours", value: "6:00 AM – 6:00 PM Daily" },
-    { label: "Nearest Base Town", value: "[Tissamaharama](/yala-safari-pickup/tissamaharama) (25 mins)" },
+    { label: "Typical park hours", value: "6 am to 6 pm, subject to closures" },
+    {
+      label: "Nearest Base Town",
+      value: "[Tissamaharama](/yala-safari-pickup/tissamaharama) (25 mins)",
+    },
   ],
   sections: [
     {
@@ -37,12 +49,12 @@ export const yalaNationalParkPage: PageContent = {
             [
               "**Block 1 (Ruhuna Main Zone)**",
               "Palatupana Gate & Katagamuwa Gate",
-              "Highest leopard density, coastal lagoons, sloth bears & elephants",
+              "Coastal lagoons, leopards, sloth bears and elephants",
               "25 mins to Palatupana / 35 mins to Katagamuwa",
             ],
             [
               "**Block 5 (Weheragala Zone)**",
-              "Katagamuwa / Galge Gate",
+              "Confirm the open entrance for your date",
               "Quieter tracks, riverine forest along Menik Ganga, leopards & birdlife",
               "35–45 mins via Kataragama Road",
             ],
@@ -50,7 +62,7 @@ export const yalaNationalParkPage: PageContent = {
               "**Block 2**",
               "Via Block 1 (restricted tracks)",
               "Coastal dunes, Menik Ganga estuary, seasonal wildlife corridors",
-              "Accessed on full-day permits when open",
+              "Check restrictions before planning a trip",
             ],
             [
               "**Blocks 3 & 4**",
@@ -64,7 +76,7 @@ export const yalaNationalParkPage: PageContent = {
           type: "callout",
           tone: "tip",
           title: "Local tracker tip: Palatupana vs. Katagamuwa Gate",
-          text: "Staying in [Tissamaharama or Kirinda](/yala-safari-pickup/tissamaharama) puts you 20–30 minutes from **Palatupana Gate**, the fastest way into southern Block 1 waterholes. Guests staying in [Kataragama](/yala-safari-pickup/kataragama) enter via **Katagamuwa Gate**, which provides fast access to northern Block 1 and quieter Block 5 tracks.",
+          text: "From [Tissamaharama or Kirinda](/yala-safari-pickup/tissamaharama), allow around 20–30 minutes to Palatupana. If you’re in [Kataragama](/yala-safari-pickup/kataragama), ask about Katagamuwa. Check which entrance serves your route before arranging transport.",
         },
       ],
     },
@@ -74,14 +86,14 @@ export const yalaNationalParkPage: PageContent = {
       blocks: [
         {
           type: "p",
-          text: "Yala supports 44 mammal species and 215 bird species (including seven endemics to Sri Lanka). Because the landscape combines open grassy plains (*pitiya*), rocky granite inselbergs (*gala*), and permanent waterholes (*wewa*), wildlife visibility is excellent year-round.",
+          text: "Look for wildlife in the open grasslands, near granite outcrops and around the park’s lagoons and waterholes. What you see depends on water levels, vegetation and the time of day.",
         },
         {
           type: "list",
           items: [
-            "**Sri Lankan Leopard (*Panthera pardus kotiya*):** Yala Block 1 has one of the world's highest documented densities of wild leopards. With no tigers or lions in Sri Lanka, the Yala leopard is the apex predator and walks openly along sandy jeep tracks at dawn and dusk. See our dedicated [Leopard Safari Sri Lanka guide](/leopard-safari-sri-lanka).",
-            "**Sri Lankan Elephant (*Elephas maximus maximus*):** Herds of 10 to 30+ elephants gather around Buttuwa, Mahaseelawa, and Sithulpawwa tanks, while solitary tuskers patrol the scrub year-round.",
-            "**Sri Lankan Sloth Bear (*Melursus ursinus inornatus*):** Best spotted between **May and July** when ripe golden *palu* berries (*Manilkara hexandra*) draw bears out into open canopy trees throughout the day.",
+            "**Sri Lankan leopard (Panthera pardus kotiya)** Ask your driver to look for paw prints along sandy tracks early in the day. Read our [guide to watching leopards in Yala](/leopard-safari-sri-lanka).",
+            "**Sri Lankan elephant (Elephas maximus maximus)** Look for herds near the tanks at Buttuwa, Mahaseelawa and Sithulpawwa. You may also spot a solitary elephant in the scrub.",
+            "**Sri Lankan sloth bear (Melursus ursinus inornatus)** From May to July, look for bears feeding on ripe palu berries.",
             "**Other Mammals:** Spotted deer (chital), sambar deer, wild water buffalo, golden jackal, ruddy and stripe-necked mongoose, tufted gray langur, toque macaque, and wild boar.",
             "**Reptiles & Birdlife:** Large mugger and saltwater crocodiles, painted storks, Malabar pied hornbills, Sri Lanka junglefowl, crested hawk-eagles, and winter migrant shorebirds.",
           ],
@@ -94,15 +106,15 @@ export const yalaNationalParkPage: PageContent = {
       blocks: [
         {
           type: "p",
-          text: "The Department of Wildlife Conservation (DWC) opens Yala National Park gates at **6:00 AM** and requires all jeeps to exit by **6:00 PM**. Choosing the right duration determines how deep your tracker can travel into the park.",
+          text: "Typical park hours are **6 am to 6 pm**. Confirm opening times and access for your date. The trip windows below include hotel pickup, travel, ticket collection and return.",
         },
         {
           type: "list",
           ordered: true,
           items: [
-            "**Standard 5-Hour Morning Drive (5:00 AM pickup – 10:00 AM):** Enters with the first wave at 6:00 AM when leopards and predators patrol the roads before temperatures rise.",
-            "**Extended 7-Hour Morning Drive (5:00 AM pickup – 12:00 PM Noon):** Our most popular [half-day private Yala safari](/yala-safari-tours/half-day). Between 9:30 AM and 11:30 AM, most 5-hour jeeps leave the park, giving you two quiet hours around waterholes.",
-            "**Afternoon 5-Hour Drive (2:00 PM pickup – 6:30 PM):** Great for elephants bathing at lagoons, crocodiles, and golden-hour leopard activity until the 6:00 PM gate close.",
+            "**Standard morning, 5 am to 10 am** Leave early to reach the gate around opening time and look for fresh tracks before the day warms up.",
+            "**Extended morning, 5 am to noon** This [half-day private safari](/yala-safari-tours/half-day) gives you two extra hours to watch waterholes or stop for birds.",
+            "**Afternoon trip (2 pm to 6:30 pm)** This 4½-hour option gives you time to watch the lagoons for elephants and crocodiles in the late afternoon.",
             "**Full-Day 13.5-Hour Expedition (5:00 AM pickup – 6:30 PM):** Our flagship [full-day Yala safari](/yala-safari-tours/full-day) covers both morning and late-afternoon peaks with a shaded midday break by the beach or river.",
           ],
         },
@@ -114,7 +126,7 @@ export const yalaNationalParkPage: PageContent = {
       blocks: [
         {
           type: "p",
-          text: "Every visitor entering Yala NP must purchase an official DWC permit at the gate ticket counter. Foreign adult tickets cost approximately **Rs. 15,000 LKR (~$45 USD)** including service charge, per-jeep entry fee, and 18% VAT, while Sri Lankan citizens pay the local NIC rate. Check our full [Yala Safari Price 2027 breakdown](/yala-safari-price) for exact jeep + ticket totals.",
+          text: "Park entry is required for each visitor. With a private jeep or an LKR shared seat advance, pay at the gate. The shared EUR plans include entry. See [how park tickets affect your budget](/yala-safari-price).",
         },
         {
           type: "p",
@@ -130,7 +142,7 @@ export const yalaNationalParkPage: PageContent = {
     },
     {
       q: "Does Yala National Park close during September and October?",
-      a: "During the late dry-season drought (usually parts of September or October), the DWC sometimes closes Block 1 temporarily for wildlife conservation while keeping **Block 5 (Weheragala)** and neighbouring Lunugamwehera open. In recent years, multiple Yala zones have remained open year-round. Read our [Best Time to Visit Yala guide](/best-time-to-visit-yala) for month-by-month details.",
+      a: "Access can change during the dry season. Check current Department of Wildlife Conservation (DWC) notices and confirm the open entrance for your date. See our [month-by-month guide](/best-time-to-visit-yala).",
     },
     {
       q: "How many days do I need for a Yala safari?",
@@ -138,8 +150,8 @@ export const yalaNationalParkPage: PageContent = {
     },
   ],
   cta: {
-    heading: "Book Your Yala National Park Safari With a Local Tracker",
-    text: "Message our Tissamaharama operations desk on WhatsApp or use our instant calculator to compare [Yala safari tours](/yala-safari-tours) and reserve your 4x4 jeep.",
+    heading: "Ask About a Safari With a Local Tracker",
+    text: "Compare [Yala safari tours](/yala-safari-tours) or send a WhatsApp enquiry about dates, entrances and pickup.",
   },
   related: [
     "/yala-safari-tours",
@@ -147,131 +159,95 @@ export const yalaNationalParkPage: PageContent = {
     "/leopard-safari-sri-lanka",
     "/best-time-to-visit-yala",
   ],
-  updated: "2026-11-29",
+  updated: "2026-12-14",
 };
 
 export const yalaSafariPricePage: PageContent = {
   path: "/yala-safari-price",
-  title: "Yala Safari Price 2027 – Jeep Hire & Park Entry Fees",
-  description:
-    "Complete 2027 Yala National Park Sri Lanka safari price guide. Compare private 4x4 jeep hire (Rs. 14,000–32,000), shared seat rates, DWC ticket fees & local Sri Lankan prices.",
+  title: "Yala Safari Prices | Jeep Hire, Shared Seats and Park Entry",
+  description: `Compare Yala safari prices from ${formatLkr(standard.rates.luxury)} per private jeep, shared seats with or without park entry, meal costs and examples for couples and families.`,
   breadcrumb: "Yala Safari Price",
-  eyebrow: "Transparent 2027 Rates · LKR · USD · EUR",
-  h1: "Yala Safari Price 2027: Jeep Hire Rates & National Park Entry Fees",
+  eyebrow: "Private jeep and shared seat rates",
+  h1: "Yala Safari Prices and Park Entry Costs",
   intro: [
-    "Understanding the total **Yala National Park Sri Lanka safari price** is simple once you separate the two components of every trip: **(1) your 4x4 safari jeep & tracker hire** and **(2) the official government DWC national park entrance ticket**.",
-    "At [Yala Park Safari](/), we publish transparent LKR, USD, and EUR rates with no hidden booking commissions, driver surcharges, or hotel pickup fees in Tissamaharama and Kirinda.",
+    "Start with your jeep or seat price, then check park entry, optional meals and travel from your hotel. Jeep hire and shared seat advances are in Sri Lankan rupees (LKR). Shared seats with park entry are priced in euros.",
+    "Use the [quote form](/#book) to see your subtotal. Ask us to confirm the final amount for your dates, including any extra transfers and the balance due on a seat advance.",
   ],
   heroImage: media.about,
   quickFacts: [
-    { label: "Half-Day Private Jeep", value: "From Rs. 14,000 (~$46) / jeep" },
-    { label: "Full-Day Private Jeep", value: "From Rs. 28,000 (~$92) / jeep" },
-    { label: "Shared Safari Seat", value: "Rs. 8,000 (~$26) or €45 All-Inc" },
-    { label: "Foreign Adult Ticket", value: "~Rs. 15,000 (~$45) at park gate" },
+    { label: "Half-day private jeep", value: `From ${formatLkr(standard.rates.luxury)} per jeep` },
+    { label: "Full-day private jeep", value: `From ${formatLkr(fullDay.rates.luxury)} per jeep` },
+    { label: "Shared morning seat", value: seatPrices(sharedMorning) },
+    { label: "Shared full-day seat", value: seatPrices(sharedDay) },
   ],
   sections: [
     {
       id: "jeep-hire-prices",
-      heading: "2027 Private & Shared Yala Safari Jeep Prices",
+      heading: "Private and Shared Yala Safari Prices",
       blocks: [
         {
           type: "p",
-          text: "Private jeep prices are charged **per jeep (not per person)** and cover your entire group of up to **6 passengers**, an experienced wildlife driver/tracker, fuel, and free hotel pickup in [Tissamaharama](/yala-safari-pickup/tissamaharama), Kirinda, and Debarawewa.",
+          text: "Private hire covers one jeep for up to six people, a driver and tracker service, fuel and pickup from [Tissamaharama](/yala-safari-pickup/tissamaharama), Kirinda or Debarawewa. Park entry costs extra. Times include local pickup and return.",
         },
         {
           type: "table",
-          caption: "Yala Park Safari 2027 jeep hire & package prices",
-          head: ["Safari Package", "Duration & Timing", "Luxury 4x4 Jeep", "Super Luxury Jeep", "Meals Add-On"],
-          rows: [
-            [
-              "[5-Hour Half-Day Private Safari](/yala-safari-tours/half-day)",
-              "5:00–10:00 AM or 2:00–6:30 PM",
-              "**Rs. 14,000** (~$46 / €42)",
-              "**Rs. 17,000** (~$56 / €51)",
-              "+Rs. 820 / person (Breakfast + Water)",
-            ],
-            [
-              "[7-Hour Extended Half-Day Safari](/yala-safari-tours/half-day)",
-              "5:00 AM – 12:00 PM (Noon)",
-              "**Rs. 17,000** (~$56 / €51)",
-              "**Rs. 19,000** (~$62 / €57)",
-              "+Rs. 820 / person (Breakfast + Water)",
-            ],
-            [
-              "[13.5-Hour Full-Day Private Safari](/yala-safari-tours/full-day)",
-              "5:00 AM – 6:30 PM",
-              "**Rs. 28,000** (~$92 / €84)",
-              "**Rs. 32,000** (~$105 / €96)",
-              "+Rs. 2,000 / person (Breakfast + Lunch + Fruit + 1L Water)",
-            ],
-            [
-              "[Shared Group Safari (7h Morning)](/yala-safari-tours/shared)",
-              "5:00 AM – 12:00 PM",
-              "**Rs. 8,000** / seat (ticket extra)",
-              "**€45 / person** (Ticket INCLUDED)",
-              "+Rs. 820 / person (Breakfast + Water)",
-            ],
-            [
-              "[Shared Group Safari (Full Day)](/yala-safari-tours/shared)",
-              "5:00 AM – 6:30 PM",
-              "**Rs. 12,000** / seat (ticket extra)",
-              "**€65 / person** (Ticket INCLUDED)",
-              "+Rs. 2,000 / person (Full-Day Meals)",
-            ],
+          caption: "Private hire per jeep, excluding park entry",
+          head: [
+            "Private trip",
+            "Pickup and return",
+            "Luxury",
+            "Super Luxury",
+            "Optional meals per person",
           ],
+          rows: [standard, extended, fullDay].map((pkg) => [
+            `[${pkg.name}](/yala-safari-tours/${pkg.id === "full-day" ? "full-day" : "half-day"})`,
+            pkg.timing,
+            formatLkr(pkg.rates.luxury),
+            formatLkr(pkg.rates["super-luxury"]),
+            `${formatLkr(pkg.meal.price)} · ${pkg.meal.description}`,
+          ]),
+        },
+        {
+          type: "table",
+          caption: "Shared trips per person, subject to availability",
+          head: [
+            "Shared trip",
+            "Pickup and return",
+            "Seat advance, entry extra",
+            "Seat with entry",
+            "Optional meals on request",
+          ],
+          rows: [sharedMorning, sharedDay].map((pkg) => [
+            `[${pkg.name}](/yala-safari-tours/shared)`,
+            pkg.timing,
+            formatLkr(pkg.advanceLkr),
+            `€${pkg.withTicketEur}`,
+            `${formatLkr(pkg.meal.price)} · ${pkg.meal.description}`,
+          ]),
         },
       ],
     },
     {
       id: "park-entry-tickets",
-      heading: "Official Yala National Park Entrance Ticket Fees (Foreign & Local)",
+      heading: "Park Entry for Sri Lankan and International Visitors",
       blocks: [
         {
           type: "p",
-          text: "National park permits are issued at the Palatupana or Katagamuwa DWC ticket counter before entering the reserve. The official ticket receipt combines the base visitor permit, a per-group service charge, a Rs. 250 vehicle entry fee, and 18% government VAT.",
+          text: "For private hire and shared seat advances, your driver can help you at the Department of Wildlife Conservation (DWC) ticket counter. The EUR shared plans already cover entry. Check the current charge before you travel.",
         },
         {
-          type: "table",
-          caption: "Estimated DWC Yala National Park entrance ticket costs per person",
-          head: ["Visitor Category", "1 Guest in Jeep", "2 Guests (Per Person)", "4–6 Guests (Per Person)"],
-          rows: [
-            [
-              "**Foreign Adult (12+ yrs)**",
-              "~Rs. 17,500 (~$57 USD)",
-              "~Rs. 15,000 (~$45–$49 USD)",
-              "~Rs. 13,500 (~$43 USD)",
-            ],
-            [
-              "**Foreign Child (6–12 yrs)**",
-              "~Rs. 9,500 (~$31 USD)",
-              "~Rs. 8,000 (~$26 USD)",
-              "~Rs. 7,200 (~$24 USD)",
-            ],
-            [
-              "**Children Under 6 Years**",
-              "Free of charge",
-              "Free of charge",
-              "Free of charge",
-            ],
-            [
-              "**SAARC Country Nationals**",
-              "Discounted SAARC tariff",
-              "~25–35% lower than standard foreign rate",
-              "Passport required at gate",
-            ],
-            [
-              "**Sri Lankan Citizens (Locals)**",
-              "Local DWC tariff (~Rs. 600–1,200 total with jeep tax)",
-              "~Rs. 400–700 per person",
-              "Valid Sri Lankan NIC required",
-            ],
+          type: "list",
+          items: [
+            "**Adults** Ask for the fee for each visitor category in your group.",
+            "**Children** Include ages when requesting a quote so the team can check which rates apply.",
+            "**Groups** Give the full headcount, even if you’ll need more than one jeep.",
           ],
         },
         {
           type: "callout",
           tone: "info",
-          title: "Why does the per-person ticket cost drop slightly for larger groups?",
-          text: "The DWC charges a fixed per-jeep service fee ($8 USD) and vehicle entry fee (Rs. 250 LKR) on every permit. When 2 to 6 passengers share a jeep, that fixed fee is split across the group.",
+          title: "Comparing prices for different group sizes",
+          text: "Ask for a breakdown of visitor tickets, any vehicle or group charges and applicable taxes. Divide the group quote by the number of travellers only after checking what it includes.",
         },
       ],
     },
@@ -281,33 +257,34 @@ export const yalaSafariPricePage: PageContent = {
       blocks: [
         {
           type: "p",
-          text: "Searching for **Yala safari jeep price for locals in Sri Lanka**? Unlike operators who quote inflated dual-tier vehicle rates, our **4x4 private jeep hire prices are identical for Sri Lankan families and international guests**: starting at **Rs. 14,000 LKR** for a 5-hour half-day luxury jeep (up to 6 passengers, or just **Rs. 2,333 per person** when 6 guests share a jeep).",
+          text: "Sri Lankan and international visitors pay the same private jeep rates. The amounts below show the approximate jeep cost per person when six guests share a Luxury jeep. Park entry and meals are separate.",
         },
         {
           type: "list",
           items: [
-            "**5-Hour Half-Day Luxury Jeep (up to 6 guests):** Rs. 14,000 LKR total (~Rs. 2,333 per person for 6 guests)",
-            "**7-Hour Extended Morning Luxury Jeep:** Rs. 17,000 LKR total (~Rs. 2,833 per person for 6 guests)",
-            "**Full-Day 13.5-Hour Luxury Jeep:** Rs. 28,000 LKR total (~Rs. 4,667 per person for 6 guests)",
-            "**Park Ticket for Sri Lankan Citizens:** Bring your National Identity Card (NIC) or Sri Lankan driving licence to receive the official domestic DWC entrance rate at Palatupana or Katagamuwa gate.",
+            ...[standard, extended, fullDay].map(
+              (pkg) =>
+                `**${pkg.name}** ${formatLkr(pkg.rates.luxury)} per jeep, about ${formatLkr(Math.round(pkg.rates.luxury / 6))} per person for six guests.`,
+            ),
+            "**Park entry** Ask which visitor rate applies to you and what identification to bring to the gate.",
           ],
         },
       ],
     },
     {
       id: "total-cost-examples",
-      heading: "Sample Total Cost Calculations (Jeep + Park Tickets)",
+      heading: "Sample Safari Costs for Couples, Families and Solo Travellers",
       blocks: [
         {
           type: "p",
-          text: "Here is what a typical foreign visitor couple or family pays in total (jeep hire + estimated gate tickets):",
+          text: "These examples use Luxury jeeps or a shared seat. Add any extra transfers and, for private trips, your group’s current park entry fees.",
         },
         {
           type: "list",
           items: [
-            "**Couple (2 Adults) on a 7-Hour Extended Private Luxury Jeep:** Rs. 17,000 jeep + ~Rs. 30,000 gate tickets (2 × Rs. 15,000) = **~Rs. 47,000 LKR (~$154 USD total, or $77 per person)**.",
-            "**Family of 4 (2 Adults + 2 Children aged 8 & 10) on a 5-Hour Private Luxury Jeep:** Rs. 14,000 jeep + ~Rs. 44,000 gate tickets = **~Rs. 58,000 LKR (~$190 USD total for the whole family)**.",
-            "**Solo Traveller on a 7-Hour Shared All-Inclusive Jeep:** **€45 EUR total** (includes shared 4x4 jeep seat, driver/tracker, hotel pickup in Tissa, and official DWC park entrance ticket).",
+            `**Two guests, extended morning** ${formatLkr(extended.rates.luxury)} for the jeep plus two breakfasts at ${formatLkr(extended.meal.price)} each gives a subtotal of **${formatLkr(extended.rates.luxury + 2 * extended.meal.price)}**.`,
+            `**Family of four, standard morning** ${formatLkr(standard.rates.luxury)} for the jeep plus ${formatLkr(standard.meal.price * 4)} for four breakfasts gives a subtotal of **${formatLkr(standard.rates.luxury + 4 * standard.meal.price)}**.`,
+            `**Solo traveller, shared morning** **€${sharedMorning.withTicketEur}** for one seat with park entry. A breakfast pack is an optional ${formatLkr(sharedMorning.meal.price)} extra.`,
           ],
         },
       ],
@@ -316,20 +293,20 @@ export const yalaSafariPricePage: PageContent = {
   faqs: [
     {
       q: "How do I pay for my Yala safari jeep and park tickets?",
-      a: "You can pay in Sri Lankan Rupees (LKR), US Dollars (USD), or Euros (EUR) on the day of your safari. For private safaris, our driver stops at the official DWC ticket counter at 5:30–5:45 AM and assists you directly with purchasing the park permit.",
+      a: "The listed currencies for payment on the day are Sri Lankan rupees, US dollars and euros. Confirm the currency, any advance and the balance due for your trip. Your driver can assist with separate tickets at the gate. Check cancellation and refund terms before paying.",
     },
     {
       q: "Are there any hidden charges for hotel pickup in Tissamaharama or Kirinda?",
-      a: "No. Hotel pickup and drop-off are 100% free across [Tissamaharama, Kirinda, Debarawewa, and Yoda Wewa](/yala-safari-pickup/tissamaharama). Only out-of-town transfers (such as [Mirissa](/yala-safari-pickup/mirissa), [Udawalawe](/yala-safari-pickup/udawalawe), or [Bentota and Tangalle](/yala-safari-pickup/south-coast)) carry a separate A/C transfer fee.",
+      a: "Pickup and drop-off are included in [Tissamaharama, Kirinda, Debarawewa and Yoda Wewa](/yala-safari-pickup/tissamaharama). Check the cost for other hotels. Transfers from [Mirissa](/yala-safari-pickup/mirissa), [Udawalawe](/yala-safari-pickup/udawalawe) or [Bentota and Tangalle](/yala-safari-pickup/south-coast) are quoted separately.",
     },
     {
       q: "Is tipping the safari driver mandatory?",
-      a: "Tipping is never mandatory, though guests commonly tip Rs. 2,000–5,000 LKR ($7–$15 USD) per jeep if the tracker worked hard to deliver memorable wildlife sightings.",
+      a: "Tipping is optional. The calculator leaves gratuities out of the subtotal.",
     },
   ],
   cta: {
-    heading: "Get Your Exact Yala Safari Price Quote in 30 Seconds",
-    text: "Use our interactive homepage booking calculator or message us on WhatsApp with your date, guest count, and hotel for an instant itemized LKR/USD/EUR quote.",
+    heading: "Ask for a Safari Quote",
+    text: "Select a trip in the calculator, then ask our team to confirm prices and availability for your group.",
   },
   related: [
     "/yala-safari-tours",
@@ -337,54 +314,58 @@ export const yalaSafariPricePage: PageContent = {
     "/yala-safari-tours/full-day",
     "/yala-safari-tours/shared",
   ],
-  updated: "2026-11-29",
+  updated: "2026-12-14",
 };
 
 export const leopardSafariPage: PageContent = {
   path: "/leopard-safari-sri-lanka",
-  title: "Leopard Safari Sri Lanka – Best Chances in Yala Block 1",
+  title: "Leopard Safaris in Yala, Sri Lanka | Timing and Photography",
   description:
-    "Plan the ultimate leopard safari in Sri Lanka. Learn why Yala National Park Block 1 has the highest wild leopard density, best months, morning vs full-day tracking & photography tips.",
+    "Plan a leopard safari in Yala National Park. Compare early morning, afternoon and full-day trips, learn what to look for and choose a lens for wildlife photography.",
   breadcrumb: "Leopard Safari Sri Lanka",
   eyebrow: "Panthera pardus kotiya · Yala Block 1 & Block 5",
-  h1: "Leopard Safari Sri Lanka: How to Spot Wild Leopards in Yala National Park",
+  h1: "How to Look for Leopards in Yala National Park",
   intro: [
-    "A **leopard safari in Sri Lanka** is one of Asia's great wildlife experiences. Endemic to the island, the **Sri Lankan leopard (*Panthera pardus kotiya*)** has evolved without competition from tigers or lions, making it the undisputed apex predator of Sri Lanka's dry-zone forests.",
-    "Nowhere on Earth offers a higher natural encounter rate than **Yala National Park Block 1**, where experienced local trackers follow territorial scent markings, alarm calls from spotted deer and langurs, and granite rock outcrops to locate leopards in the wild.",
+    "The **Sri Lankan leopard (Panthera pardus kotiya)** is native to the island. In Yala, look along sandy tracks, in the shade beneath trees and on the park’s granite outcrops.",
+    "Listen for alarm calls from deer and langurs. They can be a reason to pause and watch the forest edge, though they don’t guarantee a sighting.",
   ],
   heroImage: media.hero,
   quickFacts: [
     { label: "Subspecies", value: "Panthera pardus kotiya (Endemic)" },
     { label: "Prime Zone", value: "Yala Block 1 & Block 5 (Weheragala)" },
-    { label: "Best Safari Choice", value: "[7h Extended](/yala-safari-tours/half-day) or [13.5h Full-Day](/yala-safari-tours/full-day)" },
-    { label: "Peak Sighting Months", value: "February – August" },
+    {
+      label: "Best Safari Choice",
+      value:
+        "[7h Extended](/yala-safari-tours/half-day) or [13.5h Full-Day](/yala-safari-tours/full-day)",
+    },
+    { label: "Drier months for waterhole viewing", value: "February – August, conditions vary" },
   ],
   sections: [
     {
       id: "why-yala-has-highest-leopard-density",
-      heading: "Why Yala National Park Is the Capital of Leopard Safaris in Sri Lanka",
+      heading: "Where to Watch for Leopards in Yala",
       blocks: [
         {
           type: "p",
-          text: "Research in [Yala National Park](/yala-national-park) has recorded roughly one adult leopard per square kilometre in core areas of Block 1. Three ecological advantages make Yala leopards far more visible than leopards in India or Africa:",
+          text: "In [Yala National Park](/yala-national-park), switch between scanning the open plains and looking closely at cover. A leopard resting in the shade can be easy to miss.",
         },
         {
           type: "list",
           items: [
-            "**No Competing Big Cats:** Because Sri Lanka has no tigers, lions, or spotted hyenas, Yala leopards do not need to hide constantly in dense canopy trees. They walk confidently along sandy tracks and rest on open granite boulders (*gala*) in daylight.",
-            "**Abundant Prey Around Open Plains:** Large herds of spotted deer (*Axis axis*), sambar, wild boar, and water buffalo congregate around Block 1 lagoons and man-made tanks (*wewa*), concentrating leopard territories around visible water corridors.",
-            "**Defined Rock Outcrops & Waterholes:** Iconic landmarks such as Kotigala, Suduwelimulla, Walaskema, Buttuwa, and Patanangala provide elevated vantage points where leopards survey their territory.",
+            "**Sandy tracks** Look along the edges of the road for paw prints and watch the gaps between bushes.",
+            "**Plains and lagoons** Notice where spotted deer, sambar and wild boar gather. A sudden change in their behaviour can draw your attention to a predator.",
+            "**Rock outcrops and waterholes** Scan the edge of the rocks and the shaded ground underneath them, especially as the afternoon cools.",
           ],
         },
       ],
     },
     {
       id: "how-our-trackers-find-leopards",
-      heading: "How Our Local Wildlife Trackers Track Leopards Without Crowding",
+      heading: "What to Look and Listen For on a Game Drive",
       blocks: [
         {
           type: "p",
-          text: "Successful leopard tracking is about reading the forest rather than chasing other jeeps. Our Tissamaharama drivers and trackers have spent years learning individual male and female leopard home ranges across Block 1 and Block 5.",
+          text: "Watch how spotted deer and langurs react to movement along the forest edge. A driver may stop to listen for alarm calls or look for paw prints on a sandy track.",
         },
         {
           type: "list",
@@ -399,7 +380,7 @@ export const leopardSafariPage: PageContent = {
     },
     {
       id: "best-packages-for-leopards",
-      heading: "Which Yala Safari Package Gives the Best Leopard Sighting Chance?",
+      heading: "Comparing Safari Times for Leopard Watching",
       blocks: [
         {
           type: "table",
@@ -409,20 +390,20 @@ export const leopardSafariPage: PageContent = {
             [
               "[Full-Day Private Safari (13.5h)](/yala-safari-tours/full-day)",
               "6:00 AM – 6:00 PM",
-              "**Highest probability:** Covers dawn patrol, quiet midday waterholes, and late-afternoon golden hour across deep Block 1 or Block 5 tracks",
-              "From Rs. 28,000 / jeep",
+              "Morning and afternoon viewing with a break at midday",
+              `From ${formatLkr(fullDay.rates.luxury)} per jeep`,
             ],
             [
               "[Extended 7-Hour Morning Safari](/yala-safari-tours/half-day)",
               "6:00 AM – 11:30 AM",
-              "**Best half-day choice:** Includes two extra uncrowded morning hours after 5-hour jeeps exit",
-              "From Rs. 17,000 / jeep",
+              "Two extra hours compared with the standard morning",
+              `From ${formatLkr(extended.rates.luxury)} per jeep`,
             ],
             [
-              "[Standard 5-Hour Afternoon Safari](/yala-safari-tours/half-day)",
+              "[Standard Afternoon Safari](/yala-safari-tours/half-day)",
               "2:30 PM – 6:00 PM",
               "**Great golden light:** Ideal for leopards emerging onto rocky outcrops as the afternoon cools",
-              "From Rs. 14,000 / jeep",
+              `From ${formatLkr(standard.rates.luxury)} per jeep`,
             ],
           ],
         },
@@ -432,11 +413,11 @@ export const leopardSafariPage: PageContent = {
   faqs: [
     {
       q: "Are leopard sightings guaranteed on a Yala safari?",
-      a: "Because Yala National Park is an unfenced 979 km² wild ecosystem, no honest operator can guarantee a 100% sighting on every single drive. However, our 7-hour extended morning and 13.5-hour full-day private safaris achieve our highest sighting success rates because our trackers can cover multiple leopard territories and wait out the crowds.",
+      a: "No. Leopards are wild and sightings depend on the conditions that day. An extended morning or a full day gives you more time to wait and watch.",
     },
     {
       q: "Is Yala Block 1 or Block 5 better for a leopard safari in Sri Lanka?",
-      a: "Block 1 has the highest overall leopard density and open coastal plains, while Block 5 (Weheragala) offers quieter forest roads with far fewer jeeps around each sighting. If you stay two days, we recommend one morning in Block 1 (via Palatupana) and one drive in Block 5 (via Katagamuwa).",
+      a: "Block 1 has open coastal plains while Block 5 has forest roads. Ask which routes and entrances are open for your dates before choosing an itinerary.",
     },
     {
       q: "What camera lens is best for leopard photography in Yala?",
@@ -445,7 +426,7 @@ export const leopardSafariPage: PageContent = {
   ],
   cta: {
     heading: "Plan Your Sri Lanka Leopard Safari With a Dedicated Tracker",
-    text: "Book a [Full-Day Private Yala Safari](/yala-safari-tours/full-day) or [7-Hour Extended Morning Drive](/yala-safari-tours/half-day) directly via WhatsApp for the longest tracking window inside Yala.",
+    text: "Compare a [full-day private safari](/yala-safari-tours/full-day) with a [seven-hour morning](/yala-safari-tours/half-day). Ask which routes are open for your date.",
     safari: "full-day",
   },
   related: [
@@ -454,7 +435,7 @@ export const leopardSafariPage: PageContent = {
     "/yala-national-park",
     "/best-time-to-visit-yala",
   ],
-  updated: "2026-11-29",
+  updated: "2026-12-14",
 };
 
 export const bestTimePage: PageContent = {
@@ -466,13 +447,13 @@ export const bestTimePage: PageContent = {
   eyebrow: "Seasonal Wildlife Calendar · Jan – Dec",
   h1: "Best Time to Visit Yala National Park: Month-by-Month Safari Calendar",
   intro: [
-    "You can enjoy a rewarding [Yala safari tour](/) in **every month of the year**, because Yala sits in Sri Lanka's arid southeastern dry zone and receives most of its rain only during the short northeast monsoon from late October to December.",
-    "However, water levels, foliage thickness, sloth bear fruit seasons, and migratory bird arrivals shift across the year. Use this month-by-month breakdown to pick the best season and daily time slot for your trip.",
+    "Yala’s dry forests and lagoons change with the rains. When water is scarce, watching a waterhole can be rewarding. In wetter months, look for birds around the lagoons. Check access before arranging a [safari](/).",
+    "Use this calendar as a guide. Water levels, fruiting times and the arrival of migratory birds can vary each year.",
   ],
   heroImage: media.halfDaySafari,
   quickFacts: [
-    { label: "Peak Leopard Season", value: "February – August (Dry Season)" },
-    { label: "Sloth Bear (*Palu*) Season", value: "May – July" },
+    { label: "Drier months for waterhole viewing", value: "February – August, conditions vary" },
+    { label: "Sloth Bear (Palu) Season", value: "May – July" },
     { label: "Birdwatching & Lush Green", value: "November – March" },
     { label: "Best Daily Entry Time", value: "6:00 AM Gate Opening (5 AM Pickup)" },
   ],
@@ -500,14 +481,14 @@ export const bestTimePage: PageContent = {
             ],
             [
               "**May – Jul**",
-              "Dry season with coastal breeze; *palu* (*Manilkara hexandra*) trees ripen across Block 1",
-              "**Peak Sloth Bear season** (bears climb *palu* trees all day) + top leopard sightings at shrinking waterholes",
+              "Dry season with coastal breeze; palu (Manilkara hexandra) trees ripen across Block 1",
+              "Look for sloth bears feeding on palu berries and watch for leopards near water.",
               "[Full-Day Private Safari](/yala-safari-tours/full-day) (best for bears + leopards)",
             ],
             [
               "**Aug – Sep**",
               "Peak dry season; very low water levels draw wildlife to the last waterholes",
-              "Concentrated waterhole action for leopards and elephants; Block 5 offers quiet trails if Block 1 has dry-season maintenance",
+              "Look for elephants and leopards near water. Check for temporary closures before travelling.",
               "[7-Hour Morning Safari](/yala-safari-tours/half-day) (Block 1 or Block 5)",
             ],
             [
@@ -542,11 +523,11 @@ export const bestTimePage: PageContent = {
   faqs: [
     {
       q: "Is Yala National Park open in September and October?",
-      a: "Yes, Yala safaris operate 12 months a year. Even in years when the DWC temporarily rests Block 1 during late September or October drought conditions, **Yala Block 5 (Weheragala)** and neighbouring Lunugamwehera remain open with healthy leopard and elephant populations.",
+      a: "Access can vary. Drought or maintenance may lead to temporary closures. Check the latest park notices and confirm the entrance and route for your travel dates.",
     },
     {
       q: "What is the best month to see sloth bears in Yala?",
-      a: "**May, June, and early July** are the best months for Sri Lankan sloth bears. During these weeks, the sweet yellow berries of the *palu* tree ripen, and sloth bears feed in the branches during daylight hours.",
+      a: "**May, June, and early July** are the best months for Sri Lankan sloth bears. During these weeks, the sweet yellow berries of the palu tree ripen, and sloth bears feed in the branches during daylight hours.",
     },
   ],
   cta: {
@@ -559,6 +540,5 @@ export const bestTimePage: PageContent = {
     "/yala-safari-tours",
     "/yala-safari-price",
   ],
-  updated: "2026-11-29",
+  updated: "2026-12-14",
 };
-

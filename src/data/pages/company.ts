@@ -4,22 +4,22 @@ import type { PageContent } from "./types";
 
 export const aboutPage: PageContent = {
   path: "/about",
-  title: "About Yala Park Safari – Local Tissamaharama Operator",
+  title: "About Yala Park Safari | Local Drivers, Trackers and Jeeps",
   description:
-    "Meet Yala Park Safari, an independent local Yala safari tour operator based in Tissamaharama, Sri Lanka. Learn about our wildlife trackers, 4x4 jeep fleet & ethical safari standards.",
+    "Meet Yala Park Safari, an independent operator offering private and shared jeep trips in Sri Lanka. Learn about the vehicles, local trackers and wildlife viewing.",
   breadcrumb: "About Us",
-  eyebrow: "Independent Local Operator · Tissamaharama, Sri Lanka",
-  h1: "About Yala Park Safari: Local Trackers & Custom 4x4 Safari Jeeps",
+  eyebrow: "Independent safari operator in Sri Lanka",
+  h1: "About Yala Park Safari",
   intro: [
-    "**Yala Park Safari** is an independent local safari operator based in **Tissamaharama**, 25 minutes from the Palatupana (Block 1) and Katagamuwa entrances of [Yala National Park, Sri Lanka](/yala-national-park).",
-    "We started with a simple mission: give international and Sri Lankan travellers a direct, transparent way to book well-maintained 4x4 safari jeeps and experienced local wildlife trackers on WhatsApp—without hotel markups, middleman commissions, or rushed drives.",
+    "**Yala Park Safari** runs private and shared jeep trips in [Yala National Park, Sri Lanka](/yala-national-park). We pick up guests in Tissamaharama and Kirinda and arrange transfers from farther afield.",
+    "Tell our team what you’d like to see, how much time you have and where you’re staying. We can help compare a shared seat with a private jeep and plan a pickup around your other travel.",
   ],
   heroImage: media.about,
   quickFacts: [
-    { label: "Home Base", value: "Tissamaharama, Southern Province" },
+    { label: "Pickup areas", value: "Tissamaharama and Kirinda" },
     { label: "Vehicle Fleet", value: "Luxury & Super Luxury 4x4 Open Jeeps" },
-    { label: "Gates Covered", value: "Palatupana (Block 1) & Katagamuwa (Block 5)" },
-    { label: "Booking Model", value: "Direct WhatsApp Reservation · Transparent LKR/USD/EUR" },
+    { label: "Entrances", value: "Palatupana and Katagamuwa, subject to access" },
+    { label: "Enquiries", value: "Direct via WhatsApp" },
   ],
   sections: [
     {
@@ -29,10 +29,10 @@ export const aboutPage: PageContent = {
         {
           type: "list",
           items: [
-            "**Experienced Local Wildlife Drivers & Trackers:** Our drivers grew up in the villages bordering Yala National Park. They read alarm calls from spotted deer and langurs, recognize individual leopard territories across Block 1 and Block 5, and share insights on Sri Lanka's birdlife and flora.",
+            "**Local wildlife tracking** On a game drive, listen for alarm calls from spotted deer and langurs. Ask your driver how to spot paw prints on sandy tracks or identify birds by their calls.",
             "**Ethical, Uncrowded Wildlife Viewing:** We strictly follow Department of Wildlife Conservation (DWC) speed limits, never off-road or corner animals, and switch off engines at sightings so you can watch and photograph wildlife in peace.",
             "**Custom-Built 4x4 Open-Top Cruisers:** Our fleet includes both **Luxury Safari Jeeps** (elevated three-tier padded seating, 360° open view, sun canopy, USB charging) and **Super Luxury Jeeps** (quilted high-back seats, upgraded suspension, extra legroom).",
-            "**Published, Honest Pricing:** Every rate on our [Yala Safari Price page](/yala-safari-price) and homepage calculator is listed clearly in LKR with USD and EUR equivalents.",
+            "**Prices** Compare [jeep hire, meal packs and shared seats](/yala-safari-price). Check which options include park entry before you choose.",
           ],
         },
       ],
@@ -43,48 +43,43 @@ export const aboutPage: PageContent = {
       blocks: [
         {
           type: "p",
-          text: "Each of our 4x4 safari vehicles seats a maximum of **6 passengers** across three elevated forward-facing rows behind the driver's cab, guaranteeing every guest a side window seat and clear sightlines for binoculars and cameras.",
+          text: "Each of our 4x4 safari vehicles seats a maximum of **6 passengers** across three elevated forward-facing rows behind the driver's cab, with a view to the sides for photography and birdwatching.",
         },
       ],
     },
   ],
   faqs: [
     {
-      q: "Are you a broker or a local Tissamaharama safari operator?",
-      a: "We are an independent local operator based directly in the Tissamaharama / Yala National Park area. When you message us on WhatsApp, you speak directly with our local dispatch and reservation desk.",
+      q: "Do I speak to the safari operator directly?",
+      a: "Yes. When you message Yala Park Safari on WhatsApp, you speak directly to our local team.",
     },
   ],
   cta: {
-    heading: "Plan Your Safari Directly With Our Tissamaharama Team",
+    heading: "Plan a Trip With Our Team",
     text: "Compare our [Yala safari tour packages](/yala-safari-tours) or send us a message on WhatsApp to ask about dates and hotel pickup.",
   },
-  related: [
-    "/yala-safari-tours",
-    "/yala-safari-price",
-    "/yala-national-park",
-    "/contact",
-  ],
-  updated: "2026-11-29",
+  related: ["/yala-safari-tours", "/yala-safari-price", "/yala-national-park", "/contact"],
+  updated: "2026-12-14",
 };
 
 export const contactPage: PageContent = {
   path: "/contact",
-  title: "Contact Yala Park Safari – WhatsApp Booking & Location",
+  title: "Contact Yala Park Safari | WhatsApp Enquiries and Pickup",
   description:
-    "Contact Yala Park Safari in Tissamaharama, Sri Lanka. Book your private or shared Yala National Park jeep safari on WhatsApp, check pickup times, or request a group quote.",
+    "Ask Yala Park Safari about private and shared jeep availability, pickup from your hotel, park tickets or a quote for a larger group in Sri Lanka.",
   breadcrumb: "Contact",
-  eyebrow: "Direct WhatsApp Reservation Desk · Tissamaharama",
+  eyebrow: "Direct WhatsApp enquiries",
   h1: "Contact Yala Park Safari",
   intro: [
-    "Have a question about our [Yala safari tours](/yala-safari-tours), [2027 jeep & ticket prices](/yala-safari-price), [hotel pickup times](/yala-safari-pickup), or multi-jeep group bookings? Our Tissamaharama reservation desk replies quickly on WhatsApp seven days a week.",
-    "For the fastest itemized quote, you can also fill out the interactive calculator on our [homepage booking form](/#book), which formats your full itinerary and price breakdown for WhatsApp in one tap.",
+    "Ask about [safari options](/yala-safari-tours), [jeep prices and park entry](/yala-safari-price), [hotel pickup](/yala-safari-pickup) or multiple jeeps for a larger group.",
+    "The [quote form](/#book) opens WhatsApp with your name and trip details in a draft. Review the details before sending. Wait for confirmation of availability and the full price, including any transfer costs.",
   ],
   heroImage: media.about,
   quickFacts: [
-    { label: "Base Location", value: siteConfig.location },
-    { label: "Safari Operating Hours", value: "5:00 AM – 6:30 PM Daily" },
-    { label: "WhatsApp Desk", value: "Fast Direct Response (7 Days)" },
-    { label: "Free Pickup Area", value: "[Tissamaharama, Kirinda & Kataragama](/yala-safari-pickup)" },
+    { label: "Service area", value: siteConfig.location },
+    { label: "Typical full-day trip", value: "5 am pickup to 6:30 pm return" },
+    { label: "Before paying", value: "Confirm payment, cancellation and refund terms" },
+    { label: "Included pickup", value: "[Tissamaharama and Kirinda](/yala-safari-pickup)" },
   ],
   sections: [
     {
@@ -93,7 +88,7 @@ export const contactPage: PageContent = {
       blocks: [
         {
           type: "p",
-          text: "To help our team confirm jeep availability and give you an exact pickup time on the first reply, let us know:",
+          text: "Please include these details so we can check availability and prepare a quote.",
         },
         {
           type: "list",
@@ -111,19 +106,13 @@ export const contactPage: PageContent = {
   faqs: [
     {
       q: "How far in advance should I book my Yala safari?",
-      a: "During peak travel months (December to April and July to August), we recommend reserving your private or shared jeep at least 2 to 7 days in advance. Last-minute next-morning bookings are also welcome—message us on WhatsApp before 9:00 PM the evening prior.",
+      a: "During busy periods, try to enquire two to seven days ahead. If you’re already near the park, send your preferred date and ask what is still available.",
     },
   ],
   cta: {
     heading: "Message Yala Park Safari on WhatsApp Now",
     text: "Tap below to start a WhatsApp chat with our local team or build your custom safari package in our online calculator.",
   },
-  related: [
-    "/yala-safari-tours",
-    "/yala-safari-price",
-    "/yala-safari-pickup",
-    "/about",
-  ],
-  updated: "2026-11-29",
+  related: ["/yala-safari-tours", "/yala-safari-price", "/yala-safari-pickup", "/about"],
+  updated: "2026-12-14",
 };
-

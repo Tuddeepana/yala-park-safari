@@ -10,7 +10,9 @@ import {
 } from "@/components/ui/accordion";
 import { BookingForm } from "@/components/site/BookingForm";
 import { SiteLayout, useOpenWhatsapp } from "@/components/site/SiteLayout";
-import { safaris, formatLkr, JEEP_CAPACITY, type SafariId } from "@/data/safaris";
+import { defaultPackage, safaris, type SafariId } from "@/data/safaris";
+import { formatLkr, JEEP_CAPACITY, standard, type PackageKey } from "@/data/offers";
+import { bookingSearch, pickupLabel } from "@/lib/booking-links";
 import { safariPagePath } from "@/data/pages/registry";
 import { media, jeepPhotos, jeepFeatures, guestPhotos } from "@/data/media";
 import {
@@ -28,11 +30,11 @@ import { allHomepageSchemas } from "@/data/seo-schemas";
 import { pageHead } from "@/lib/seo";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 
-export const HOME_TITLE = "Yala Safari Tours & Jeep Safaris in Sri Lanka | Yala Park Safari";
-export const HOME_DESC =
-  "Book Yala safari tours with Yala Park Safari, a local Tissamaharama operator. Private full & half-day jeeps from Rs. 14,000, shared seats from Rs. 8,000. Free hotel pickup.";
+export const HOME_TITLE = "Yala Park Safari | Private and Shared Jeep Safaris in Sri Lanka";
+export const HOME_DESC = `Plan a Yala National Park safari with our local team. Private jeeps from ${formatLkr(standard.rates.luxury)} for up to six guests. Compare shared seats and ask about hotel pickup.`;
 
 export const Route = createFileRoute("/")({
+  validateSearch: bookingSearch,
   head: () =>
     pageHead({
       title: HOME_TITLE,
@@ -44,14 +46,16 @@ export const Route = createFileRoute("/")({
 });
 
 const icons = { users: Users, tag: Tag, message: MessageCircle, map: MapPin };
-const show = <T extends { sample: boolean }>(xs: T[]) => xs.filter((x) => siteConfig.demoMode || !x.sample);
+const show = <T extends { sample: boolean }>(xs: T[]) =>
+  xs.filter((x) => siteConfig.demoMode || !x.sample);
 
 function HomeBody() {
-  const [selected, setSelected] = useState<SafariId>("half-day");
+  const { safari, pickup } = Route.useSearch();
+  const [selected, setSelected] = useState<PackageKey>(defaultPackage[safari ?? "half-day"]);
   const openWhatsapp = useOpenWhatsapp();
 
   const choose = (id: SafariId) => {
-    setSelected(id);
+    setSelected(defaultPackage[id]);
     const el = document.getElementById("book");
     el?.scrollIntoView({ behavior: "smooth", block: "start" });
     setTimeout(() => el?.focus({ preventScroll: true }), 400);
@@ -80,23 +84,26 @@ function HomeBody() {
           <div className="text-primary-foreground">
             <p className="eyebrow">Yala Park Safari · Yala National Park, Sri Lanka</p>
             <h1 className="mt-3 text-4xl leading-tight text-primary-foreground sm:text-5xl lg:text-6xl">
-              Yala Safari Tours in Sri Lanka
+              Plan Your Yala National Park Safari
             </h1>
             <p className="mt-4 max-w-lg text-lg text-primary-foreground/90">
-              Experience Yala National Park with a local Tissamaharama safari operator. Choose a private full-day or
-              half-day 4x4 jeep safari, or join a shared group safari with experienced wildlife trackers and free hotel
-              pickup.
+              Choose a private jeep or join a shared safari with our local driver and tracker team
+              in Sri Lanka. Pick a time, compare costs and ask us to confirm pickup from your hotel.
             </p>
             <div className="mt-6 hidden flex-wrap gap-3 sm:flex">
               <Button asChild variant="heroOutline" size="lg">
                 <a href="#services">Compare Yala Safari Packages</a>
               </Button>
               <Button asChild variant="heroOutline" size="lg">
-                <a href="/yala-safari-price">2027 Price Guide</a>
+                <a href="/yala-safari-price">Safari Price Guide</a>
               </Button>
             </div>
           </div>
-          <BookingForm selected={selected} onSelect={setSelected} />
+          <BookingForm
+            selected={selected}
+            onSelect={setSelected}
+            initialPickup={pickupLabel(pickup)}
+          />
         </div>
       </section>
 
@@ -105,14 +112,19 @@ function HomeBody() {
         <p className="eyebrow">Private &amp; shared jeep tours</p>
         <h2 className="mt-2 text-3xl sm:text-4xl">Yala Safari Tour Packages &amp; Prices</h2>
         <p className="mt-3 max-w-2xl text-muted-foreground">
-          Choose a 13.5-hour full-day private expedition, a 5-hour or 7-hour half-day private jeep safari, or a
-          per-seat shared safari in Yala National Park, Sri Lanka.
+          Compare a full day in Yala with morning and afternoon options. Times run from local pickup
+          to return and include the stop for park entry.
         </p>
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {safaris.map((s) => (
-            <article key={s.id} className="flex flex-col overflow-hidden rounded-xl bg-card shadow-[var(--shadow-card)]">
+            <article
+              key={s.id}
+              className="flex flex-col overflow-hidden rounded-xl bg-card shadow-[var(--shadow-card)]"
+            >
               <img
                 src={s.image.src}
+                srcSet={s.image.src === media.hero.src ? undefined : s.image.srcSet}
+                sizes="(min-width: 1152px) 358px, (min-width: 768px) calc((100vw - 80px) / 3), calc(100vw - 32px)"
                 alt={s.image.alt}
                 title={s.image.title}
                 width={s.image.width ?? 1200}
@@ -124,7 +136,9 @@ function HomeBody() {
               <div className="flex flex-1 flex-col p-6">
                 <div className="flex items-center justify-between">
                   <span className="demo-badge self-start">{s.type}</span>
-                  <span className="text-xs font-semibold text-muted-foreground">⏱️ {s.durationLabel}</span>
+                  <span className="text-xs font-semibold text-muted-foreground">
+                    ⏱️ {s.durationLabel}
+                  </span>
                 </div>
                 <h3 className="mt-3 text-2xl">
                   <a href={safariPagePath[s.id]} className="hover:text-accent">
@@ -134,14 +148,20 @@ function HomeBody() {
                 <p className="mt-2 text-sm text-muted-foreground">{s.description}</p>
 
                 <div className="mt-4 rounded-lg border border-border/70 bg-muted/50 p-3.5">
-                  <div className="flex items-baseline gap-1.5">
+                  <div className="flex flex-wrap items-baseline gap-1.5">
                     <span className="text-xs font-bold uppercase text-muted-foreground">From</span>
-                    <span className="font-display text-2xl font-bold text-primary">{formatLkr(s.price)}</span>
-                    <span className="text-xs text-muted-foreground">/ {s.basis === "per-jeep" ? "jeep" : "seat"}</span>
+                    <span className="font-display text-2xl font-bold text-primary">
+                      {formatLkr(s.price)}
+                    </span>
+                    <span className="text-xs text-muted-foreground">
+                      / {s.basis === "per-jeep" ? "jeep" : "seat"}
+                    </span>
                   </div>
-                  <div className="mt-1 flex items-center justify-between text-xs text-muted-foreground">
-                    <span className="font-semibold text-accent">≈ ${s.priceUsd} USD</span>
-                    <span className="max-w-[150px] truncate">{s.timingLabel}</span>
+                  <div className="mt-1 flex flex-wrap items-center justify-between gap-1 text-xs text-muted-foreground">
+                    <span>
+                      {s.basis === "per-person" ? "Seat advance" : "Jeep hire"} · park entry extra
+                    </span>
+                    <span>{s.timingLabel}</span>
                   </div>
                 </div>
 
@@ -161,7 +181,8 @@ function HomeBody() {
                     href={safariPagePath[s.id]}
                     className="inline-flex items-center justify-center gap-1 py-1 text-xs font-semibold text-primary hover:text-accent"
                   >
-                    Full itinerary &amp; pricing details <ChevronRight className="h-3.5 w-3.5" aria-hidden />
+                    Full itinerary &amp; pricing details{" "}
+                    <ChevronRight className="h-3.5 w-3.5" aria-hidden />
                   </a>
                 </div>
               </div>
@@ -175,6 +196,8 @@ function HomeBody() {
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-20 md:grid-cols-2">
           <img
             src={media.about.src}
+            srcSet={media.about.srcSet}
+            sizes="(min-width: 1152px) 540px, (min-width: 768px) calc(50vw - 36px), calc(100vw - 32px)"
             alt={media.about.alt}
             title={media.about.title}
             width={media.about.width}
@@ -185,7 +208,7 @@ function HomeBody() {
           />
           <div>
             <p className="eyebrow">About Yala Park Safari</p>
-            <h2 className="mt-2 text-3xl sm:text-4xl">Local Yala Safari Operator Based in Tissamaharama</h2>
+            <h2 className="mt-2 text-3xl sm:text-4xl">Meet Your Local Safari Team</h2>
             <p className="mt-4 leading-relaxed">{about}</p>
             <ul className="mt-4 space-y-2 text-sm">
               {aboutHighlights.map((h) => (
@@ -215,10 +238,9 @@ function HomeBody() {
             <h2 className="mt-2 text-3xl sm:text-4xl">Yala National Park Sri Lanka at a Glance</h2>
             <p className="mt-4 leading-relaxed text-muted-foreground">{parkAtAGlance.intro}</p>
             <p className="mt-4 leading-relaxed text-muted-foreground">
-              Most Yala safari tours enter through <strong>Palatupana Gate (Block 1)</strong>, 25 minutes from
-              Tissamaharama and Kirinda, or <strong>Katagamuwa Gate (Block 1 &amp; Block 5)</strong> near Kataragama.
-              Our local trackers monitor daily wildlife movements across both gates to recommend the best route for your
-              game drive.
+              Palatupana is a convenient entrance from Tissamaharama and Kirinda. If you’re staying
+              near Kataragama, ask about Katagamuwa. Confirm the entrance and open routes for your
+              travel date with your driver.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Button asChild variant="outline">
@@ -234,8 +256,13 @@ function HomeBody() {
           </div>
           <dl className="grid gap-4 self-start rounded-xl border border-border bg-card p-6 sm:grid-cols-2 lg:grid-cols-1">
             {parkAtAGlance.stats.map((st) => (
-              <div key={st.label} className="border-b border-border/60 pb-3 last:border-0 last:pb-0">
-                <dt className="text-xs font-bold uppercase tracking-wide text-accent">{st.label}</dt>
+              <div
+                key={st.label}
+                className="border-b border-border/60 pb-3 last:border-0 last:pb-0"
+              >
+                <dt className="text-xs font-bold uppercase tracking-wide text-accent">
+                  {st.label}
+                </dt>
                 <dd className="mt-1 font-medium text-primary">{st.value}</dd>
               </div>
             ))}
@@ -246,28 +273,42 @@ function HomeBody() {
       {/* Price & Park Entry Fees Table */}
       <section id="prices" className="bg-card">
         <div className="mx-auto max-w-6xl px-4 py-20">
-          <p className="eyebrow">Transparent 2027 rates</p>
+          <p className="eyebrow">Jeep and seat prices</p>
           <h2 className="mt-2 text-3xl sm:text-4xl">Yala Safari Price &amp; Park Entry Fees</h2>
           <p className="mt-3 max-w-2xl text-muted-foreground">
-            Compare private 4x4 jeep hire rates (covering up to {JEEP_CAPACITY} guests per jeep) and per-person shared
-            safari rates. Official DWC park entrance tickets are paid at the gate or included in our EUR shared plan.
+            Compare private 4x4 jeep hire rates (covering up to {JEEP_CAPACITY} guests per jeep) and
+            per-person shared safari rates. Official DWC park entrance tickets are paid at the gate
+            or included in our EUR shared plan.
           </p>
           <div className="mt-8 overflow-x-auto rounded-xl border border-border bg-background">
             <table className="w-full min-w-[640px] text-left text-sm">
               <thead>
                 <tr className="border-b border-border">
-                  <th scope="col" className="px-4 py-3 font-semibold text-primary">Safari Package</th>
-                  <th scope="col" className="px-4 py-3 font-semibold text-primary">Schedule</th>
-                  <th scope="col" className="px-4 py-3 font-semibold text-primary">Luxury Jeep / Seat</th>
-                  <th scope="col" className="px-4 py-3 font-semibold text-primary">Super Luxury / All-Inc</th>
-                  <th scope="col" className="px-4 py-3 font-semibold text-primary">Park Entry Ticket</th>
+                  <th scope="col" className="px-4 py-3 font-semibold text-primary">
+                    Safari Package
+                  </th>
+                  <th scope="col" className="px-4 py-3 font-semibold text-primary">
+                    Schedule
+                  </th>
+                  <th scope="col" className="px-4 py-3 font-semibold text-primary">
+                    Luxury Jeep / Seat advance
+                  </th>
+                  <th scope="col" className="px-4 py-3 font-semibold text-primary">
+                    Super Luxury / Seat with entry
+                  </th>
+                  <th scope="col" className="px-4 py-3 font-semibold text-primary">
+                    Park Entry Ticket
+                  </th>
                 </tr>
               </thead>
               <tbody>
                 {priceSummaryRows.map((row) => (
                   <tr key={row.package} className="border-b border-border/70 last:border-0">
                     <th scope="row" className="px-4 py-3 font-medium">
-                      <a href={row.url} className="text-primary underline decoration-accent/60 underline-offset-2 hover:text-accent">
+                      <a
+                        href={row.url}
+                        className="text-primary underline decoration-accent/60 underline-offset-2 hover:text-accent"
+                      >
                         {row.package}
                       </a>
                     </th>
@@ -281,10 +322,11 @@ function HomeBody() {
             </table>
           </div>
           <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-sm text-muted-foreground">
-            <span>
-              Looking for foreign vs. Sri Lankan local ticket rates, children's discounts, and meal add-on prices?
-            </span>
-            <a href="/yala-safari-price" className="inline-flex items-center gap-1 font-semibold text-primary hover:text-accent">
+            <span>See how group size, park entry and optional meals affect your budget.</span>
+            <a
+              href="/yala-safari-price"
+              className="inline-flex items-center gap-1 font-semibold text-primary hover:text-accent"
+            >
               See full Yala safari price breakdown <ChevronRight className="h-4 w-4" aria-hidden />
             </a>
           </div>
@@ -315,8 +357,8 @@ function HomeBody() {
           <p className="eyebrow">Door-to-park transfers</p>
           <h2 className="mt-2 text-3xl sm:text-4xl">Hotel Pickup for Yala Safari Tours</h2>
           <p className="mt-3 max-w-2xl text-muted-foreground">
-            Stay near the park in Tissamaharama, Kirinda, or Kataragama for complimentary morning and afternoon jeep
-            pickup, or book a private day-trip transfer from the south coast and hill country.
+            Hotel pickup is included in Tissamaharama and Kirinda. Ask for a quote for your hotel in
+            Kataragama, on the south coast or in the hill country.
           </p>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {pickupLocations.map((loc) => (
@@ -330,7 +372,9 @@ function HomeBody() {
                     <h3 className="text-lg group-hover:text-accent">{loc.town}</h3>
                     <ChevronRight className="h-4 w-4 text-accent" aria-hidden />
                   </div>
-                  <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-accent">{loc.driveTime}</p>
+                  <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-accent">
+                    {loc.driveTime}
+                  </p>
                   <p className="mt-1.5 text-sm text-muted-foreground">{loc.transferCost}</p>
                 </div>
               </a>
@@ -352,7 +396,9 @@ function HomeBody() {
       <section id="jeeps" className="bg-primary text-primary-foreground">
         <div className="mx-auto max-w-6xl px-4 py-20">
           <p className="eyebrow">Safari jeeps</p>
-          <h2 className="mt-2 text-3xl text-primary-foreground sm:text-4xl">Our Yala Safari Jeeps</h2>
+          <h2 className="mt-2 text-3xl text-primary-foreground sm:text-4xl">
+            Our Yala Safari Jeeps
+          </h2>
           <p className="mt-3 max-w-2xl text-primary-foreground/80">
             Open jeeps seating up to {JEEP_CAPACITY} guests · {jeepFeatures.join(" · ")}
           </p>
@@ -361,6 +407,8 @@ function HomeBody() {
               <figure key={j.caption} className="relative overflow-hidden rounded-xl">
                 <img
                   src={j.src}
+                  srcSet={j.srcSet}
+                  sizes="(min-width: 1152px) 552px, (min-width: 640px) calc(50vw - 24px), calc(100vw - 32px)"
                   alt={j.alt}
                   title={j.title}
                   width={j.width ?? 1200}
@@ -369,8 +417,12 @@ function HomeBody() {
                   decoding="async"
                   className="aspect-[4/3] w-full object-cover"
                 />
-                {siteConfig.demoMode && j.sample && <span className="demo-badge absolute left-3 top-3">Sample image</span>}
-                <figcaption className="mt-2 text-sm text-primary-foreground/90">{j.caption}</figcaption>
+                {siteConfig.demoMode && j.sample && (
+                  <span className="demo-badge absolute left-3 top-3">Sample image</span>
+                )}
+                <figcaption className="mt-2 text-sm text-primary-foreground/90">
+                  {j.caption}
+                </figcaption>
               </figure>
             ))}
           </div>
@@ -386,9 +438,14 @@ function HomeBody() {
               <h2 className="mt-2 text-3xl sm:text-4xl">What Our Guests Say</h2>
               <div className="mt-10 grid gap-6 md:grid-cols-3">
                 {vReviews.map((r) => (
-                  <figure key={r.name} className="rounded-xl bg-card p-6 shadow-[var(--shadow-card)]">
+                  <figure
+                    key={r.name}
+                    className="rounded-xl bg-card p-6 shadow-[var(--shadow-card)]"
+                  >
                     {r.sample && <span className="demo-badge">Sample testimonial</span>}
-                    <blockquote className="mt-3 font-display text-lg text-primary">“{r.text}”</blockquote>
+                    <blockquote className="mt-3 font-display text-lg text-primary">
+                      “{r.text}”
+                    </blockquote>
                     <figcaption className="mt-4 text-sm text-muted-foreground">
                       {r.name} · {r.from}
                     </figcaption>
@@ -401,7 +458,9 @@ function HomeBody() {
             <>
               <h2 className="mt-20 text-3xl sm:text-4xl">Safari Moments With Our Guests</h2>
               {siteConfig.demoMode && (
-                <p className="mt-2 text-sm text-muted-foreground">Demo images — to be replaced with consented guest photos.</p>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  Demo images — to be replaced with consented guest photos.
+                </p>
               )}
               <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-3">
                 {vGuests.map((g, i) => (
@@ -414,7 +473,9 @@ function HomeBody() {
                       loading="lazy"
                       className="aspect-square w-full object-cover"
                     />
-                    {siteConfig.demoMode && g.sample && <span className="demo-badge absolute left-2 top-2">Demo</span>}
+                    {siteConfig.demoMode && g.sample && (
+                      <span className="demo-badge absolute left-2 top-2">Demo</span>
+                    )}
                   </div>
                 ))}
               </div>
@@ -431,8 +492,13 @@ function HomeBody() {
           <Accordion type="single" collapsible className="mt-8">
             {faqs.map((f, i) => (
               <AccordionItem key={i} value={`f${i}`}>
-                <AccordionTrigger className="text-left text-base font-semibold">{f.q}</AccordionTrigger>
-                <AccordionContent forceMount className="text-muted-foreground data-[state=closed]:hidden">
+                <AccordionTrigger className="text-left text-base font-semibold">
+                  {f.q}
+                </AccordionTrigger>
+                <AccordionContent
+                  forceMount
+                  className="text-muted-foreground data-[state=closed]:hidden"
+                >
                   {f.a}
                 </AccordionContent>
               </AccordionItem>
@@ -447,7 +513,8 @@ function HomeBody() {
           <p className="eyebrow">Contact us</p>
           <h2 className="mt-2 text-3xl sm:text-4xl">Talk to {siteConfig.name}</h2>
           <p className="mt-3 max-w-xl">
-            Ask us about Yala safari tours, timings, hotel pickup, or group bookings larger than {JEEP_CAPACITY} guests.
+            Ask us about Yala safari tours, timings, hotel pickup, or group bookings larger than{" "}
+            {JEEP_CAPACITY} guests.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Button variant="whatsapp" size="lg" onClick={() => openWhatsapp()}>
@@ -497,7 +564,7 @@ function HomeBody() {
 
 function Index() {
   return (
-    <SiteLayout>
+    <SiteLayout quoteHref="#book">
       <HomeBody />
     </SiteLayout>
   );
