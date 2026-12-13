@@ -1,3 +1,13 @@
+import deer480 from "@/assets/deer-480.webp";
+import deer800 from "@/assets/deer-800.webp";
+import eagle480 from "@/assets/eagle-480.webp";
+import langurs480 from "@/assets/langurs-480.webp";
+import langurs800 from "@/assets/langurs-800.webp";
+import fleet480 from "@/assets/fleet-480.webp";
+import exterior480 from "@/assets/exterior-480.webp";
+import view480 from "@/assets/view-480.webp";
+import trail480 from "@/assets/trail-480.webp";
+import trail800 from "@/assets/trail-800.webp";
 import hero from "@/assets/hero-leopard.jpg";
 import yalaSafariToursHero from "@/assets/yala-safari-tours-wildlife-sri-lanka.webp";
 import halfDayPrivateYalaSafari from "@/assets/half-day-private-yala-safari-tour-sri-lanka.webp";
@@ -18,31 +28,38 @@ export const media = {
   logo: { src: "/yala_park_safari.png", alt: "Yala Park Safari logo" },
   hero: {
     src: yalaSafariToursHero,
-    alt: "Yala safari tours – herd of wild Sri Lankan spotted deer grazing in lush Yala National Park forest",
-    title: "Yala Safari Tours in Yala National Park, Sri Lanka – Private & Shared Wildlife Jeep Safaris",
+    srcSet: `${deer480} 480w, ${deer800} 800w, ${yalaSafariToursHero} 1280w`,
+    alt: "Spotted deer grazing in Yala National Park",
+    title: "Spotted deer in Yala",
     width: 1280,
     height: 853,
   },
   halfDaySafari: {
     src: halfDayPrivateYalaSafari,
-    alt: "Half-day private Yala safari tour – wild Sri Lankan crested hawk-eagle perched in Yala National Park foliage",
-    title: "Half-Day Private Yala Safari Tour (5-Hour & 7-Hour 4x4 Jeep Drives) – Yala National Park, Sri Lanka",
+    srcSet: `${eagle480} 480w, ${halfDayPrivateYalaSafari} 1280w`,
+    alt: "Crested hawk-eagle perched among the leaves",
+    title: "Crested hawk-eagle",
     width: 1280,
     height: 765,
   },
   sharedSafari: {
     src: sharedYalaSafariJeepTour,
-    alt: "Shared Yala safari jeep tour – troop of wild Sri Lankan tufted gray langur monkeys with baby in Yala National Park",
-    title: "Shared Yala Safari Tour in Sri Lanka – Budget-Friendly Group 4x4 Jeep Safari in Yala National Park",
+    srcSet: `${langurs480} 480w, ${langurs800} 800w, ${sharedYalaSafariJeepTour} 1280w`,
+    alt: "Grey langurs with an infant in Yala",
+    title: "Grey langurs",
     width: 1280,
     height: 853,
   },
-  elephants: { src: elephants, alt: "Sri Lankan elephants grazing beside a lagoon in Yala at dusk" },
+  elephants: {
+    src: elephants,
+    alt: "Sri Lankan elephants grazing beside a lagoon in Yala at dusk",
+  },
   peacock: { src: peacock, alt: "Peacock displaying its feathers on a Yala safari track" },
   about: {
     src: yalaSafariJeepTourFleet,
-    alt: "Fleet of private and shared 4x4 open-top Yala safari tour jeeps lined up near Yala National Park entrance in Sri Lanka",
-    title: "Yala Park Safari – Independent Yala National Park Safari Tour & 4x4 Jeep Operator in Sri Lanka",
+    srcSet: `${fleet480} 480w, ${yalaSafariJeepTourFleet} 944w`,
+    alt: "Open safari jeeps lined up near the park",
+    title: "Our safari jeeps",
     width: 944,
     height: 619,
   },
@@ -51,8 +68,9 @@ export const media = {
 export const jeepPhotos = [
   {
     src: yalaSafariJeepExterior,
-    alt: "Yala safari 4x4 luxury Toyota Hilux open-top jeep exterior with elevated canopy roof and off-road tires in Sri Lanka",
-    title: "Yala Safari 4x4 Luxury Jeep Exterior – Private & Shared Yala National Park Safari Tours",
+    srcSet: `${exterior480} 480w, ${yalaSafariJeepExterior} 960w`,
+    alt: "Safari jeep with a raised canopy",
+    title: "Jeep exterior",
     caption: "Jeep exterior",
     width: 960,
     height: 1280,
@@ -61,7 +79,7 @@ export const jeepPhotos = [
   {
     src: jeepSeating,
     alt: "Raised padded passenger seats inside an open safari jeep",
-    title: "Yala Safari Jeep Passenger Seating – Elevated Cushioned Seats for Wildlife Viewing",
+    title: "Passenger seating",
     caption: "Passenger seating",
     width: 1200,
     height: 912,
@@ -69,8 +87,9 @@ export const jeepPhotos = [
   },
   {
     src: yalaSafariOpenViewingArea,
-    alt: "Yala safari jeep 360-degree open viewing area with cushioned leather seats and wild Sri Lankan elephant in Yala National Park",
-    title: "360° Open Viewing Area Inside Our Yala Safari Jeep with Wild Sri Lankan Elephant Sighting",
+    srcSet: `${view480} 480w, ${yalaSafariOpenViewingArea} 960w`,
+    alt: "View of an elephant from the open passenger seats",
+    title: "Open viewing area",
     caption: "Open viewing area",
     width: 960,
     height: 1280,
@@ -78,8 +97,9 @@ export const jeepPhotos = [
   },
   {
     src: yalaSafariJeepOnTheTrail,
-    alt: "Customized black 4x4 Yala safari tour jeep driving on a forest dirt trail in Yala National Park, Sri Lanka",
-    title: "On the Trail in Yala National Park – 4x4 Open-Top Safari Jeep Tour in Sri Lanka",
+    srcSet: `${trail480} 480w, ${trail800} 800w, ${yalaSafariJeepOnTheTrail} 1200w`,
+    alt: "Black safari jeep on a forest track in Yala",
+    title: "On the trail in Yala",
     caption: "On the trail in Yala",
     width: 1200,
     height: 1600,

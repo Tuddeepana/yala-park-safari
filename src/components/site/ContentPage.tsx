@@ -1,19 +1,32 @@
+import { bookingLink } from "@/lib/booking-links";
 import { ChevronRight, Info, Lightbulb, TriangleAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
-import { SiteLayout, useOpenWhatsapp } from "@/components/site/SiteLayout";
+import { SiteLayout, useOpenWhatsapp, WhatsAppContact } from "@/components/site/SiteLayout";
 import { RichText } from "@/lib/rich-text";
 import { pageLabel } from "@/data/pages/registry";
 import type { Block, PageContent } from "@/data/pages/types";
 import { cn } from "@/lib/utils";
 
 /** Breadcrumb trail for a content page: Home › [parent] › current */
-export const breadcrumbPaths = (page: Pick<PageContent, "path" | "parent">) =>
-  ["/", ...(page.parent ? [page.parent] : []), page.path];
+export const breadcrumbPaths = (page: Pick<PageContent, "path" | "parent">) => [
+  "/",
+  ...(page.parent ? [page.parent] : []),
+  page.path,
+];
 
 const fmtUpdated = (iso: string) =>
-  new Date(`${iso}T00:00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  new Date(`${iso}T00:00:00`).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
 
 function BlockView({ block }: { block: Block }) {
   switch (block.type) {
@@ -28,7 +41,12 @@ function BlockView({ block }: { block: Block }) {
     case "list": {
       const Tag = block.ordered ? "ol" : "ul";
       return (
-        <Tag className={cn("mt-4 space-y-2 pl-5 leading-relaxed", block.ordered ? "list-decimal" : "list-disc")}>
+        <Tag
+          className={cn(
+            "mt-4 space-y-2 pl-5 leading-relaxed",
+            block.ordered ? "list-decimal" : "list-disc",
+          )}
+        >
           {block.items.map((item, i) => (
             <li key={i} className="pl-1 marker:text-accent">
               <RichText text={item} />
@@ -41,7 +59,11 @@ function BlockView({ block }: { block: Block }) {
       return (
         <div className="mt-6 overflow-x-auto rounded-xl border border-border bg-card">
           <table className="w-full min-w-[520px] text-left text-sm">
-            {block.caption && <caption className="px-4 pt-4 text-left text-sm font-semibold text-primary">{block.caption}</caption>}
+            {block.caption && (
+              <caption className="px-4 pt-4 text-left text-sm font-semibold text-primary">
+                {block.caption}
+              </caption>
+            )}
             <thead>
               <tr className="border-b border-border">
                 {block.head.map((h, i) => (
@@ -78,10 +100,18 @@ function BlockView({ block }: { block: Block }) {
         <aside
           className={cn(
             "mt-6 flex gap-3 rounded-xl border p-4 text-sm leading-relaxed",
-            tone === "warning" ? "border-destructive/30 bg-destructive/5" : "border-accent/40 bg-gold-soft",
+            tone === "warning"
+              ? "border-destructive/30 bg-destructive/5"
+              : "border-accent/40 bg-gold-soft",
           )}
         >
-          <Icon className={cn("mt-0.5 h-5 w-5 shrink-0", tone === "warning" ? "text-destructive" : "text-accent")} aria-hidden />
+          <Icon
+            className={cn(
+              "mt-0.5 h-5 w-5 shrink-0",
+              tone === "warning" ? "text-destructive" : "text-accent",
+            )}
+            aria-hidden
+          />
           <div>
             {block.title && <p className="font-semibold text-primary">{block.title}</p>}
             <p className={block.title ? "mt-1" : undefined}>
@@ -104,7 +134,9 @@ function BlockView({ block }: { block: Block }) {
             decoding="async"
             className="max-h-[520px] w-full rounded-xl object-cover"
           />
-          {block.caption && <figcaption className="mt-2 text-sm text-muted-foreground">{block.caption}</figcaption>}
+          {block.caption && (
+            <figcaption className="mt-2 text-sm text-muted-foreground">{block.caption}</figcaption>
+          )}
         </figure>
       );
   }
@@ -122,11 +154,11 @@ function CtaBand({ page }: { page: PageContent }) {
           <RichText text={page.cta.text} />
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <Button variant="whatsapp" size="lg" onClick={() => openWhatsapp(msg)}>
+          <Button variant="whatsapp" size="lg" onClick={() => openWhatsapp(msg, "content")}>
             <WhatsAppIcon className="h-5 w-5" /> Ask on WhatsApp
           </Button>
           <Button asChild variant="heroOutline" size="lg">
-            <a href="/#book">Build your safari quote</a>
+            <a href={bookingLink(page)}>Build your safari quote</a>
           </Button>
         </div>
       </div>
@@ -139,7 +171,7 @@ export function ContentPage({ page }: { page: PageContent }) {
   const showToc = page.sections.length >= 4;
 
   return (
-    <SiteLayout>
+    <SiteLayout quoteHref={bookingLink(page)}>
       <article>
         {/* Hero */}
         <header className="bg-card">
@@ -162,7 +194,9 @@ export function ContentPage({ page }: { page: PageContent }) {
                 ))}
               </ol>
             </nav>
-            <div className={cn("mt-8 grid items-center gap-10", page.heroImage && "md:grid-cols-2")}>
+            <div
+              className={cn("mt-8 grid items-center gap-10", page.heroImage && "md:grid-cols-2")}
+            >
               <div>
                 <p className="eyebrow">{page.eyebrow}</p>
                 <h1 className="mt-3 text-4xl leading-tight sm:text-5xl">{page.h1}</h1>
@@ -171,11 +205,20 @@ export function ContentPage({ page }: { page: PageContent }) {
                     <RichText text={t} />
                   </p>
                 ))}
-                <p className="mt-4 text-xs text-muted-foreground">Last updated {fmtUpdated(page.updated)}</p>
+                {page.path === "/contact" && (
+                  <div className="mt-4">
+                    <WhatsAppContact source="contact" />
+                  </div>
+                )}
+                <p className="mt-4 text-xs text-muted-foreground">
+                  Last updated {fmtUpdated(page.updated)}
+                </p>
               </div>
               {page.heroImage && (
                 <img
                   src={page.heroImage.src}
+                  srcSet={page.heroImage.srcSet}
+                  sizes="(min-width: 1152px) 540px, (min-width: 768px) calc(50vw - 36px), calc(100vw - 32px)"
                   alt={page.heroImage.alt}
                   title={page.heroImage.title}
                   width={page.heroImage.width ?? 1200}
@@ -190,7 +233,9 @@ export function ContentPage({ page }: { page: PageContent }) {
               <dl className="mt-10 grid gap-4 rounded-xl border border-border bg-background p-5 sm:grid-cols-2 lg:grid-cols-4">
                 {page.quickFacts.map((f) => (
                   <div key={f.label}>
-                    <dt className="text-xs font-bold uppercase tracking-wide text-accent">{f.label}</dt>
+                    <dt className="text-xs font-bold uppercase tracking-wide text-accent">
+                      {f.label}
+                    </dt>
                     <dd className="mt-1 font-medium">
                       <RichText text={f.value} />
                     </dd>
@@ -204,7 +249,10 @@ export function ContentPage({ page }: { page: PageContent }) {
         {/* Body */}
         <div className="mx-auto max-w-3xl px-4 py-14">
           {showToc && (
-            <nav aria-label="On this page" className="mb-12 rounded-xl border border-border bg-card p-5">
+            <nav
+              aria-label="On this page"
+              className="mb-12 rounded-xl border border-border bg-card p-5"
+            >
               <p className="text-sm font-bold uppercase tracking-wide text-accent">On this page</p>
               <ol className="mt-3 grid gap-1.5 text-sm sm:grid-cols-2">
                 {page.sections.map((s) => (
@@ -240,8 +288,13 @@ export function ContentPage({ page }: { page: PageContent }) {
               <Accordion type="single" collapsible className="mt-6">
                 {page.faqs.map((f, i) => (
                   <AccordionItem key={i} value={`f${i}`}>
-                    <AccordionTrigger className="text-left text-base font-semibold">{f.q}</AccordionTrigger>
-                    <AccordionContent forceMount className="text-muted-foreground data-[state=closed]:hidden">
+                    <AccordionTrigger className="text-left text-base font-semibold">
+                      {f.q}
+                    </AccordionTrigger>
+                    <AccordionContent
+                      forceMount
+                      className="text-muted-foreground data-[state=closed]:hidden"
+                    >
                       <RichText text={f.a} />
                     </AccordionContent>
                   </AccordionItem>
@@ -275,4 +328,3 @@ export function ContentPage({ page }: { page: PageContent }) {
     </SiteLayout>
   );
 }
-

@@ -10,6 +10,7 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
+import { OG_IMAGE } from "@/lib/seo";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -79,7 +80,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Yala Park Safari" },
-      { name: "description", content: "Private and shared jeep safaris in Yala National Park, Sri Lanka. Book full-day, half-day, or shared jeep safaris directly via WhatsApp." },
+      {
+        name: "description",
+        content:
+          "Private and shared jeep safaris in Yala National Park, Sri Lanka. Check prices and ask about availability on WhatsApp.",
+      },
       { name: "google-site-verification", content: "Ss5Ou2W5Qyb1CsKO8HERYudt-wdzYOmoH-6sxULo1Lw" },
 
       /* ─── SEO: Authorship & identity ─── */
@@ -90,8 +95,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       /* ─── SEO: Geo targeting (Sri Lanka / Yala) ─── */
       { name: "geo.region", content: "LK" },
       { name: "geo.placename", content: "Yala National Park, Sri Lanka" },
-      { name: "geo.position", content: "6.3692;81.5165" },
-      { name: "ICBM", content: "6.3692, 81.5165" },
 
       /* ─── SEO: Theme & mobile ─── */
       { name: "theme-color", content: "#2d5016" },
@@ -104,15 +107,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:site_name", content: "Yala Park Safari" },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "en_US" },
-      { property: "og:image", content: "https://yalaparksafari.com/og-yala-safari-tours.jpg" },
+      { property: "og:image", content: OG_IMAGE.url },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "Yala safari tours – wild spotted deer in Yala National Park, Sri Lanka | Yala Park Safari" },
+      { property: "og:image:alt", content: OG_IMAGE.alt },
 
       /* ─── Twitter / X card defaults ─── */
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "https://yalaparksafari.com/og-yala-safari-tours.jpg" },
-      { name: "twitter:image:alt", content: "Yala safari tours – wild spotted deer in Yala National Park, Sri Lanka | Yala Park Safari" },
+      { name: "twitter:image", content: OG_IMAGE.url },
+      { name: "twitter:image:alt", content: OG_IMAGE.alt },
     ],
     links: [
       {

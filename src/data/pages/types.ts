@@ -10,6 +10,7 @@ import type { SafariId } from "@/data/safaris";
  */
 export interface ImageRef {
   src: string;
+  srcSet?: string;
   alt: string;
   title?: string;
   width?: number;
@@ -64,4 +65,3 @@ export interface PageContent {
   /** ISO date (YYYY-MM-DD) – shown as "Last updated" and used in the sitemap */
   updated: string;
 }
-

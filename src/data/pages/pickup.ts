@@ -1,3 +1,4 @@
+import { sharedMorning, seatPrices, jeepPrices, standard, extended, fullDay } from "@/data/offers";
 import { media } from "@/data/media";
 import type { PageContent } from "./types";
 
@@ -5,20 +6,33 @@ export const pickupHubPage: PageContent = {
   path: "/yala-safari-pickup",
   title: "Yala Safari Hotel Pickup Locations & Transfers",
   description:
-    "Free hotel pickup in Tissamaharama, Kirinda & Kataragama for Yala safari tours, plus private day-trip transfers from Mirissa, Udawalawe, Tangalle, Bentota & Ella.",
+    "Plan Yala safari pickup from Tissamaharama, Kirinda or Kataragama. Compare travel times and private transfers from Mirissa, Udawalawe, Tangalle, Bentota and Ella.",
   breadcrumb: "Hotel Pickup Locations",
   eyebrow: "Door-to-Park Transfers · Southern & Uva Provinces",
   h1: "Yala Safari Hotel Pickup Locations & Day-Trip Transfers",
   intro: [
     "Where you stay the night before your [Yala safari tour](/) determines your wake-up time, which entrance gate your 4x4 jeep uses, and whether you need a highway transfer.",
-    "We provide **free 4x4 safari jeep pickup and drop-off** from hotels in **Tissamaharama, Kirinda, Debarawewa, Yoda Wewa, and Kataragama**, and we arrange private A/C car or van transfers for guests travelling from **Mirissa, Weligama, Tangalle, Udawalawe, Bentota, Ahungalla, and Ella**.",
+    "Hotel pickup and return are included in **Tissamaharama, Kirinda, Debarawewa and Yoda Wewa**. Ask us to confirm the cost for your hotel in **Kataragama**. Private car and van transfers from Mirissa, Weligama, Tangalle, Udawalawe, Bentota, Ahungalla and Ella are quoted separately.",
   ],
   heroImage: media.about,
   quickFacts: [
-    { label: "Free Jeep Pickup Zone", value: "[Tissamaharama & Kirinda](/yala-safari-pickup/tissamaharama) (25 mins)" },
-    { label: "North Gate Pickup", value: "[Kataragama](/yala-safari-pickup/kataragama) (20 mins to Katagamuwa)" },
-    { label: "Closest Wildlife Combo", value: "[Udawalawe to Yala](/yala-safari-pickup/udawalawe) (1 hr 30 mins)" },
-    { label: "South Coast Beaches", value: "[Mirissa](/yala-safari-pickup/mirissa) & [Tangalle / Bentota](/yala-safari-pickup/south-coast)" },
+    {
+      label: "Free Jeep Pickup Zone",
+      value: "[Tissamaharama & Kirinda](/yala-safari-pickup/tissamaharama) (25 mins)",
+    },
+    {
+      label: "North Gate Pickup",
+      value: "[Kataragama](/yala-safari-pickup/kataragama) (20 mins to Katagamuwa)",
+    },
+    {
+      label: "Closest Wildlife Combo",
+      value: "[Udawalawe to Yala](/yala-safari-pickup/udawalawe) (1 hr 30 mins)",
+    },
+    {
+      label: "South Coast Beaches",
+      value:
+        "[Mirissa](/yala-safari-pickup/mirissa) & [Tangalle / Bentota](/yala-safari-pickup/south-coast)",
+    },
   ],
   sections: [
     {
@@ -28,7 +42,13 @@ export const pickupHubPage: PageContent = {
         {
           type: "table",
           caption: "Comparing departure towns for a Yala National Park safari",
-          head: ["Departure Town", "Distance & Route", "One-Way Drive Time", "Recommended Departure", "Transfer Type"],
+          head: [
+            "Departure Town",
+            "Distance & Route",
+            "One-Way Drive Time",
+            "Recommended Departure",
+            "Transfer Type",
+          ],
           rows: [
             [
               "[Tissamaharama & Kirinda](/yala-safari-pickup/tissamaharama)",
@@ -42,7 +62,7 @@ export const pickupHubPage: PageContent = {
               "14–18 km via Katagamuwa Road",
               "**20–25 minutes**",
               "5:15 AM (Morning) / 2:00 PM (Afternoon)",
-              "**FREE / Low-cost** direct in your 4x4 safari jeep",
+              "Confirm the pickup cost for your hotel",
             ],
             [
               "[Udawalawe](/yala-safari-pickup/udawalawe)",
@@ -75,7 +95,7 @@ export const pickupHubPage: PageContent = {
       blocks: [
         {
           type: "p",
-          text: "Many travellers visit Yala while moving between **Ella / Udawalawe** and the **South Coast beaches (Tangalle, Hiriketiya, Mirissa, Unawatuna, Bentota)**. You do not need to backtrack: our private A/C transfer driver picks you up with your suitcases, stores your luggage securely at our Tissamaharama base during your 4x4 game drive, and drops you at your next beach or hill-country hotel afterward.",
+          text: "If you’re travelling between Ella or Udawalawe and the south coast, tell us both hotel names. Ask about a private transfer, luggage storage during your safari and a drop-off at your next destination.",
         },
       ],
     },
@@ -83,12 +103,12 @@ export const pickupHubPage: PageContent = {
   faqs: [
     {
       q: "Which town is the best place to stay overnight before a Yala safari?",
-      a: "[Tissamaharama or Kirinda](/yala-safari-pickup/tissamaharama) is the #1 base for Yala Block 1 (Palatupana Gate), giving you a relaxed 5:00 AM complimentary jeep pickup. [Kataragama](/yala-safari-pickup/kataragama) is the best base for Katagamuwa Gate (Block 1 North and Block 5).",
+      a: "Stay in [Tissamaharama or Kirinda](/yala-safari-pickup/tissamaharama) for pickup around 5 am near Palatupana. If you’re in [Kataragama](/yala-safari-pickup/kataragama), ask about Katagamuwa and the routes open on your date.",
     },
   ],
   cta: {
-    heading: "Tell Us Your Hotel Name for an Instant Pickup Schedule",
-    text: "Enter your hotel or town in our booking form or message us on WhatsApp and we will confirm your exact pickup time and route.",
+    heading: "Check Your Hotel Pickup",
+    text: "Send us your hotel or town to check the route, pickup time and any transfer cost.",
   },
   related: [
     "/yala-safari-pickup/tissamaharama",
@@ -96,7 +116,7 @@ export const pickupHubPage: PageContent = {
     "/yala-safari-pickup/mirissa",
     "/yala-safari-pickup/udawalawe",
   ],
-  updated: "2026-11-29",
+  updated: "2026-12-14",
 };
 
 export const tissamaharamaPickupPage: PageContent = {
@@ -110,7 +130,7 @@ export const tissamaharamaPickupPage: PageContent = {
   h1: "Tissamaharama to Yala National Park: Free Hotel Pickup & Safari Tours",
   intro: [
     "**Tissamaharama** (locally called **Tissa**) and nearby **Kirinda** form the main gateway hub for [Yala National Park](/yala-national-park). Located just 20–24 km from **Palatupana Gate (Block 1)**, staying in Tissamaharama lets you wake up at 4:45 AM, step straight into your open-top 4x4 safari jeep at your hotel lobby at 5:00 AM, and reach the park entrance for the first 6:00 AM wildlife wave.",
-    "Because [Yala Park Safari](/) is headquartered in Tissamaharama, **hotel pickup and drop-off are 100% free** across Tissamaharama town, Tissa Wewa, Yoda Wewa, Debarawewa, Weerawila, and Kirinda.",
+    "[Yala Park Safari](/) includes hotel pickup and drop-off in Tissamaharama town, Tissa Wewa, Yoda Wewa, Debarawewa, Weerawila and Kirinda.",
   ],
   heroImage: media.about,
   quickFacts: [
@@ -127,7 +147,12 @@ export const tissamaharamaPickupPage: PageContent = {
         {
           type: "table",
           caption: "Free safari jeep pickup schedule by Tissamaharama neighbourhood",
-          head: ["Hotel Zone / Area", "Distance to Palatupana", "Morning Pickup", "Afternoon Pickup"],
+          head: [
+            "Hotel Zone / Area",
+            "Distance to Palatupana",
+            "Morning Pickup",
+            "Afternoon Pickup",
+          ],
           rows: [
             [
               "**Kirinda & Palatupana Buffer Zone** (Cinnamon Wild, Jetwing Yala, Chena Huts, Wild Coast, Laya Safari)",
@@ -175,7 +200,7 @@ export const tissamaharamaPickupPage: PageContent = {
     },
     {
       q: "Can I join a shared Yala safari if I stay in Tissamaharama?",
-      a: "Yes! Tissamaharama and Kirinda are the primary pickup hubs for our daily [Shared Group Safari](/yala-safari-tours/shared) (from Rs. 8,000 LKR seat advance or €45 EUR all-inclusive with park ticket).",
+      a: `Yes. Ask about [shared departures](/yala-safari-tours/shared) from Tissamaharama and Kirinda for your dates. For a morning seat, choose a ${seatPrices(sharedMorning)}.`,
     },
   ],
   cta: {
@@ -188,7 +213,7 @@ export const tissamaharamaPickupPage: PageContent = {
     "/yala-safari-pickup/kataragama",
     "/yala-national-park",
   ],
-  updated: "2026-11-29",
+  updated: "2026-12-14",
 };
 
 export const kataragamaPickupPage: PageContent = {
@@ -196,18 +221,18 @@ export const kataragamaPickupPage: PageContent = {
   parent: "/yala-safari-pickup",
   title: "Yala Safari from Kataragama – Pickup & Jeep Tours",
   description:
-    "Travelling from Kataragama to Yala? Book a private 4x4 Yala safari from Kataragama entering via Katagamuwa Gate (20 mins) into Yala Block 1 & quieter Block 5.",
+    "Plan a private Yala safari from Kataragama. Compare local pickup times, jeep prices and the drive to Katagamuwa. Check your hotel transfer cost before booking.",
   breadcrumb: "Kataragama",
-  eyebrow: "Katagamuwa Gate Access · Block 1 & Block 5",
+  eyebrow: "Hotel pickup and travel to Katagamuwa",
   h1: "Kataragama to Yala National Park: Katagamuwa Gate Safari Tours",
   intro: [
-    "Staying in the sacred pilgrimage town of **Kataragama** puts you right at the northern doorstep of [Yala National Park](/yala-national-park). Instead of driving all the way south to Palatupana, our **Kataragama Yala safari** jeeps pick you up directly at your Kataragama hotel and enter through **Katagamuwa Gate** (only 14–18 km / 20 minutes from Kataragama town) or **Galge Gate**.",
-    "Entering via Katagamuwa is a secret advantage for wildlife lovers: it skips the main Palatupana queue and gives you immediate access to **both northern Block 1 and the peaceful riverine forests of Block 5 (Weheragala)**.",
+    "From **Kataragama**, Katagamuwa is about 14–18 km away. A local hotel pickup can save the longer drive south to Palatupana for a visit to [Yala National Park](/yala-national-park).",
+    "Ask us to confirm the pickup cost for your hotel, the open entrance and your route before booking. The table shows base jeep prices. Park entry and any additional transfer are separate.",
   ],
   heroImage: media.halfDaySafari,
   quickFacts: [
     { label: "Distance to Katagamuwa Gate", value: "14–18 km (20–25 minutes)" },
-    { label: "Blocks Accessible", value: "Yala Block 1 (North) & Block 5" },
+    { label: "Pickup cost", value: "Confirm for your hotel" },
     { label: "Morning Pickup in Kataragama", value: "5:15 AM at your hotel" },
     { label: "Best Combine With", value: "Kataragama Maha Devale & Sithulpawwa" },
   ],
@@ -219,9 +244,9 @@ export const kataragamaPickupPage: PageContent = {
         {
           type: "list",
           items: [
-            "**Shorter Morning Queue:** While most southern resort jeeps line up at Palatupana Gate, Katagamuwa Gate handles a fraction of the morning traffic, getting you onto the forest trails faster at 6:00 AM.",
-            "**Direct Access to Block 1 & Block 5:** From Katagamuwa, your tracker can drive south into core Block 1 leopard territories around Sithulpawwa and Menik Ganga, or cross into **Block 5 (Weheragala)** for uncrowded leopard, elephant, and bird sightings.",
-            "**Combine Wildlife & Culture:** Do our [7-Hour Extended Morning Safari](/yala-safari-tours/half-day) (5:15 AM – 12:00 PM) and still have the afternoon and evening free to visit the historic **Ruhunu Maha Kataragama Devalaya** and Kiri Vehera stupa.",
+            "**A shorter journey** Allow about 20–25 minutes from town to Katagamuwa, plus time to buy park tickets and queue for entry.",
+            "**Choosing a route** If you have a particular block in mind, ask which entrance serves it on your date.",
+            "**Wildlife and culture** After the [extended morning safari](/yala-safari-tours/half-day), plan an afternoon visit to Ruhunu Maha Kataragama Devalaya and Kiri Vehera.",
           ],
         },
       ],
@@ -232,26 +257,32 @@ export const kataragamaPickupPage: PageContent = {
       blocks: [
         {
           type: "table",
-          caption: "Private 4x4 safari departures from Kataragama hotels",
-          head: ["Safari Option", "Kataragama Pickup – Drop-Off", "Entrance Gate", "Private Jeep Rate (1–6 Guests)"],
+          caption:
+            "Example local pickup and return times. Confirm the route and transfer cost for your hotel.",
+          head: [
+            "Safari Option",
+            "Kataragama Pickup – Drop-Off",
+            "Entrance Gate",
+            "Private Jeep Rate (1–6 Guests)",
+          ],
           rows: [
             [
-              "[5-Hour Half-Day Safari](/yala-safari-tours/half-day)",
+              "[Standard Half-Day Safari](/yala-safari-tours/half-day)",
               "5:15–10:15 AM or 2:00–6:30 PM",
-              "Katagamuwa Gate (Block 1 / Block 5)",
-              "Rs. 14,000 Luxury / Rs. 17,000 Super Luxury",
+              "Katagamuwa, subject to access",
+              jeepPrices(standard),
             ],
             [
               "[7-Hour Extended Morning Safari](/yala-safari-tours/half-day)",
               "5:15 AM – 12:15 PM",
-              "Katagamuwa Gate (Block 1 & Block 5)",
-              "Rs. 17,000 Luxury / Rs. 19,000 Super Luxury",
+              "Katagamuwa, subject to access",
+              jeepPrices(extended),
             ],
             [
-              "[13.5-Hour Full-Day Safari](/yala-safari-tours/full-day)",
+              "[Full-Day Safari](/yala-safari-tours/full-day)",
               "5:15 AM – 6:30 PM",
-              "Katagamuwa Gate (Full Block 1 traverse)",
-              "Rs. 28,000 Luxury / Rs. 32,000 Super Luxury",
+              "Confirm the entrance",
+              jeepPrices(fullDay),
             ],
           ],
         },
@@ -265,12 +296,12 @@ export const kataragamaPickupPage: PageContent = {
     },
     {
       q: "Can we see leopards when entering from Kataragama / Katagamuwa Gate?",
-      a: "Yes! Katagamuwa Gate opens directly into northern Yala Block 1 and Block 5 along the Menik Ganga river corridor and rocky inselbergs near Sithulpawwa, which are prime territories for [Sri Lankan leopards](/leopard-safari-sri-lanka) and sloth bears.",
+      a: "[Sri Lankan leopards](/leopard-safari-sri-lanka) live in Yala. A sighting depends on the day’s conditions, the routes open to visitors and a little luck.",
     },
   ],
   cta: {
-    heading: "Book Your Kataragama Yala Safari With Hotel Pickup",
-    text: "Enter your Kataragama hotel name in the booking calculator or message us on WhatsApp to reserve your Katagamuwa Gate 4x4 jeep.",
+    heading: "Ask About Pickup From Kataragama",
+    text: "Send your hotel name and trip date to check the pickup charge, departure time and entrance.",
   },
   related: [
     "/yala-national-park",
@@ -278,7 +309,7 @@ export const kataragamaPickupPage: PageContent = {
     "/yala-safari-pickup/tissamaharama",
     "/yala-safari-price",
   ],
-  updated: "2026-11-29",
+  updated: "2026-12-14",
 };
 
 export const mirissaPickupPage: PageContent = {
@@ -313,26 +344,32 @@ export const mirissaPickupPage: PageContent = {
         {
           type: "table",
           caption: "Mirissa to Yala National Park day-trip itineraries compared",
-          head: ["Itinerary Option", "Mirissa Hotel Pickup", "Time Inside Yala Park", "Return to Mirissa", "Why Guests Love It"],
+          head: [
+            "Itinerary Option",
+            "Mirissa Hotel Pickup",
+            "Time Inside Yala Park",
+            "Return to Mirissa",
+            "Why Guests Love It",
+          ],
           rows: [
             [
-              "**Option A: 7-Hour Extended Morning Safari** *(Best for Leopards)*",
+              "**Option A: 7-Hour Extended Morning Safari** (Best for Leopards)",
               "**3:00 AM** private A/C transfer via E01",
               "**6:00 AM – 11:30 AM** ([7h Extended Jeep](/yala-safari-tours/half-day))",
               "**~2:30 PM** back at your Mirissa beach hotel",
               "Enters at 6:00 AM dawn peak + two quiet late-morning hours; back on the beach by afternoon",
             ],
             [
-              "**Option B: Afternoon Golden-Hour Safari** *(No Early Alarm)*",
+              "**Option B: Afternoon Golden-Hour Safari** (No Early Alarm)",
               "**11:30 AM** after hotel breakfast",
-              "**2:30 PM – 6:00 PM** ([5h Afternoon Jeep](/yala-safari-tours/half-day))",
+              "**Around 2:30 pm to 6 pm in the park** ([afternoon jeep trip](/yala-safari-tours/half-day), 2 pm to 6:30 pm including local travel)",
               "**~8:30 PM** back in Mirissa",
-              "Sleep in at your beach hotel; see bathing elephants and golden-hour leopards until 6:00 PM close",
+              "A later start with time to look for elephants and leopards before sunset",
             ],
             [
               "**Option C:Mirissa → Yala Safari → Ella One-Way Transfer**",
               "**3:00 AM** or **11:00 AM** with luggage",
-              "5-hour or 7-hour private jeep safari",
+              "Private morning or afternoon safari",
               "**Drop-off in Ella** (~2 hrs from Yala)",
               "Turns your travel day between Mirissa and Ella into a Yala safari with safe luggage storage",
             ],
@@ -361,7 +398,7 @@ export const mirissaPickupPage: PageContent = {
     },
     {
       q: "Can we do Mirissa whale watching and a Yala safari on the same day?",
-      a: "Yes! Many guests do a morning whale-watching boat trip in Mirissa (returning to Mirissa harbour around 11:00–11:30 AM), hop into our waiting A/C transfer vehicle at 11:30 AM, and arrive at Yala for the **2:00 PM – 6:30 PM Afternoon Private Safari**.",
+      a: "Boat return times and road traffic vary. Check your arrival time with the transfer driver before planning a 2 pm safari after whale watching. Allow time to change vehicles.",
     },
   ],
   cta: {
@@ -375,7 +412,7 @@ export const mirissaPickupPage: PageContent = {
     "/yala-safari-pickup/udawalawe",
     "/yala-safari-price",
   ],
-  updated: "2026-11-29",
+  updated: "2026-12-14",
 };
 
 export const udawalawePickupPage: PageContent = {
@@ -388,8 +425,8 @@ export const udawalawePickupPage: PageContent = {
   eyebrow: "75 km via Thanamalwila · 1 Hr 30 Mins",
   h1: "Udawalawe to Yala (and Yala to Udawalawe): Transfer & Safari Guide",
   intro: [
-    "Separated by just **75 km (1 hour 30 minutes)** along the scenic Thanamalwila–Tissamaharama road, **Udawalawe and Yala National Park** are Sri Lanka's ultimate back-to-back wildlife pairing: Udawalawe is famous for guaranteed close-up elephant herds around its reservoir, while **Yala Block 1 is the world capital for wild [Sri Lankan leopards](/leopard-safari-sri-lanka) and sloth bears**.",
-    "Whether you are travelling **from Udawalawe to Yala** or **from Yala to Udawalawe**, we coordinate your private A/C transfer, store your luggage safely at our Tissamaharama operations base, and take you into Yala in an open-top 4x4 safari cruiser.",
+    "Udawalawe and [Yala National Park](/yala-national-park) are about 75 km apart by road via Thanamalwila. Look for elephants near Udawalawe reservoir and [Sri Lankan leopards](/leopard-safari-sri-lanka) or sloth bears in Yala. Sightings vary on every trip.",
+    "Whether you are travelling **from Udawalawe to Yala** or **from Yala to Udawalawe**, we coordinate your private A/C transfer, arrange luggage storage in Tissamaharama, and take you into Yala in an open-top 4x4 safari cruiser.",
   ],
   heroImage: media.halfDaySafari,
   quickFacts: [
@@ -415,7 +452,7 @@ export const udawalawePickupPage: PageContent = {
             ],
             [
               "**Landscape**",
-              "Coastal lagoons, granite rock outcrops (*gala*), monsoon forest & Indian Ocean beach",
+              "Coastal lagoons, granite rock outcrops (gala), monsoon forest & Indian Ocean beach",
               "Open grassland & scrub around the Udawalawe reservoir",
             ],
             [
@@ -435,7 +472,7 @@ export const udawalawePickupPage: PageContent = {
           type: "list",
           ordered: true,
           items: [
-            "**Morning in Udawalawe → Afternoon in Yala:** Finish your morning drive in Udawalawe by 10:30 AM, check out at 12:00 PM, take our 1.5-hour A/C transfer via Thanamalwila to Tissamaharama, and enter Yala at **2:00 PM for our Afternoon Private Safari** until 6:00 PM.",
+            "**Morning in Udawalawe and afternoon in Yala** Allow around 90 minutes for the transfer to Tissamaharama, plus time to check out and change vehicles. The afternoon jeep trip runs from 2 pm to 6:30 pm including local travel.",
             "**Early Morning Transfer from Udawalawe for 6:00 AM Yala Leopard Safari:** Depart your Udawalawe lodge at **3:45 AM** in our private A/C vehicle, arrive in Tissamaharama at 5:15 AM, and enter Yala Palatupana Gate at **6:00 AM** on our [7-Hour Extended Morning Safari](/yala-safari-tours/half-day).",
             "**Yala to Udawalawe Onward Transfer:** After your morning Yala safari ends at 10:00 AM or 12:00 PM in Tissamaharama, our private A/C car or van drives you straight to your Udawalawe, Ella, or Ratnapura hotel.",
           ],
@@ -464,7 +501,7 @@ export const udawalawePickupPage: PageContent = {
     "/yala-safari-pickup/tissamaharama",
     "/yala-safari-pickup/mirissa",
   ],
-  updated: "2026-11-29",
+  updated: "2026-12-14",
 };
 
 export const southCoastPickupPage: PageContent = {
@@ -478,7 +515,7 @@ export const southCoastPickupPage: PageContent = {
   h1: "Yala Safari from Tangalle, Bentota, Ahungalla & the South Coast",
   intro: [
     "Staying at a beach resort in **Tangalle, Hiriketiya, Dickwella, Galle, Unawatuna, Bentota, or Ahungalla**? The **Southern Expressway (E01)** connects Sri Lanka's southwestern and southern coastline directly to Mattala/Hambantota near [Yala National Park](/yala-national-park).",
-    "We arrange private door-to-door A/C cars and minivans from your coastal resort straight to our Tissamaharama jeep station, paired with your choice of a [5-hour, 7-hour](/yala-safari-tours/half-day), or [13.5-hour private 4x4 Yala safari](/yala-safari-tours/full-day).",
+    "Ask for a separate quote for a private car or minivan to Tissamaharama. Choose a [morning or afternoon jeep](/yala-safari-tours/half-day) or a [full-day safari](/yala-safari-tours/full-day).",
   ],
   heroImage: media.about,
   quickFacts: [
@@ -495,7 +532,13 @@ export const southCoastPickupPage: PageContent = {
         {
           type: "table",
           caption: "South and West Coast transfer times to Yala National Park (Palatupana Gate)",
-          head: ["Coastal Town", "Distance & Highway Route", "One-Way Drive Time", "Pickup for 6 AM Morning Safari", "Pickup for 2 PM Afternoon Safari"],
+          head: [
+            "Coastal Town",
+            "Distance & Highway Route",
+            "One-Way Drive Time",
+            "Pickup for 6 AM Morning Safari",
+            "Pickup for 2 PM Afternoon Safari",
+          ],
           rows: [
             [
               "**Tangalle & Rekawa**",
@@ -537,7 +580,8 @@ export const southCoastPickupPage: PageContent = {
         {
           type: "callout",
           tone: "tip",
-          title: "Travelling from Bentota or Ahungalla? Consider the Afternoon Safari or 1-Night Stay",
+          title:
+            "Travelling from Bentota or Ahungalla? Consider the Afternoon Safari or 1-Night Stay",
           text: "From **Tangalle or Hiriketiya** (1 hr 15 mins), a 4:00 AM departure for the 6:00 AM morning safari is effortless. If you are coming from **Bentota or Ahungalla** (2.75–3 hours), many families prefer departing after hotel breakfast at 10:30 AM for our **2:00 PM – 6:30 PM Afternoon Private Safari** (or stopping at Galle Fort en route), rather than waking at 2:15 AM.",
         },
       ],
@@ -559,7 +603,7 @@ export const southCoastPickupPage: PageContent = {
   ],
   cta: {
     heading: "Request a Door-to-Door South Coast Transfer + Yala Jeep Quote",
-    text: "Message our reservation desk on WhatsApp with your hotel in Tangalle, Hiriketiya, Galle, Ahungalla, or Bentota and we will send an instant transfer + safari quote.",
+    text: "Send your date, group size and hotel in Tangalle, Hiriketiya, Galle, Ahungalla or Bentota for a transfer and safari quote.",
     safari: "half-day",
   },
   related: [
@@ -568,6 +612,5 @@ export const southCoastPickupPage: PageContent = {
     "/yala-safari-tours/half-day",
     "/yala-safari-price",
   ],
-  updated: "2026-11-29",
+  updated: "2026-12-14",
 };
-

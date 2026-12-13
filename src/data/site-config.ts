@@ -5,7 +5,7 @@
  */
 export const siteConfig = {
   name: "Yala Park Safari",
-  domain: "https://yalaparksafari.com",
+  domain: "https://www.yalaparksafari.com",
   /** true = sample content is shown and labelled, and the page is noindex. */
   demoMode: false,
   /** International format, digits only, e.g. "94771234567". Empty = preview modal. */
@@ -19,7 +19,7 @@ export const siteConfig = {
    */
   address: {
     street: "",
-    locality: "Tissamaharama",
+    locality: "",
     region: "Southern Province",
     postalCode: "",
     country: "LK",
