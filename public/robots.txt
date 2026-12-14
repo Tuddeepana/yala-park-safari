@@ -1,6 +1,7 @@
 # Yala Park Safari – https://www.yalaparksafari.com
-# SEO: Allow all major crawlers, point to sitemap
+# SEO: Allow all major search engines and AI assistants, point to sitemap and llms.txt
 
+# ── Search engines ──
 User-agent: Googlebot
 Allow: /
 
@@ -8,6 +9,74 @@ User-agent: Bingbot
 Allow: /
 Crawl-delay: 2
 
+User-agent: Slurp
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# ── AI search and assistants ──
+# ChatGPT search results and links (OpenAI)
+User-agent: OAI-SearchBot
+Allow: /
+
+# Pages a ChatGPT user asks it to open
+User-agent: ChatGPT-User
+Allow: /
+
+# OpenAI model training
+User-agent: GPTBot
+Allow: /
+
+# Perplexity
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# Claude (Anthropic)
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+# Gemini and AI Overviews (Google)
+User-agent: Google-Extended
+Allow: /
+
+# Apple Intelligence
+User-agent: Applebot-Extended
+Allow: /
+
+# Meta AI
+User-agent: Meta-ExternalAgent
+Allow: /
+
+# Amazon Alexa / Rufus
+User-agent: Amazonbot
+Allow: /
+
+# DuckDuckGo AI answers
+User-agent: DuckAssistBot
+Allow: /
+
+# Mistral Le Chat
+User-agent: MistralAI-User
+Allow: /
+
+# Common Crawl (used to train many open models)
+User-agent: CCBot
+Allow: /
+
+# ── Social previews ──
 User-agent: Twitterbot
 Allow: /
 
@@ -17,14 +86,11 @@ Allow: /
 User-agent: LinkedInBot
 Allow: /
 
-User-agent: Slurp
-Allow: /
-
-User-agent: DuckDuckBot
-Allow: /
-
 User-agent: *
 Allow: /
 
 # Sitemap
 Sitemap: https://www.yalaparksafari.com/sitemap.xml
+
+# AI-readable site summary: https://www.yalaparksafari.com/llms.txt
+# Full text for AI assistants: https://www.yalaparksafari.com/llms-full.txt
