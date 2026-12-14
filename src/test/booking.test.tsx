@@ -72,22 +72,53 @@ afterEach(() => {
 });
 
 describe("Booking enquiry", () => {
-  it("hydrates the same default and preserves the clicked standard trip", () => {
+  it("opens the half-day card on the advertised 'From' price, without meals", () => {
+    // The homepage Half-Day card advertises "From LKR 14,000": the form must start there.
+    expect(defaultPackage["half-day"]).toBe("half-day-5h");
     const container = document.createElement("div");
     container.innerHTML = renderToString(<Form />);
     document.body.appendChild(container);
-    expect(container.querySelector("[aria-live]")).toHaveTextContent("LKR 18,640");
+    const summary = () => container.querySelector("[aria-live]");
+    expect(summary()).toHaveTextContent("LKR 14,000");
+    expect(summary()).toHaveTextContent("No meal pack requested");
     render(<Form />, { container, hydrate: true });
-    expect(container.querySelector("[aria-live]")).toHaveTextContent("LKR 18,640");
+    expect(summary()).toHaveTextContent("LKR 14,000");
+    choose(/Jeep \+ meals/);
+    expect(summary()).toHaveTextContent("LKR 15,640");
+  });
+
+  it("hydrates the same default and preserves the clicked extended trip", () => {
+    const { container } = render(<Form />);
     for (const from of [/Shared jeep/, /Full day/]) {
       choose(from);
-      choose(/Standard/);
-      expect(screen.getByRole("button", { name: /Standard/ })).toHaveAttribute(
+      choose(/Extended/);
+      expect(screen.getByRole("button", { name: /Extended/ })).toHaveAttribute(
         "aria-pressed",
         "true",
       );
-      expect(container.querySelector("[aria-live]")).toHaveTextContent("LKR 15,640");
+      expect(container.querySelector("[aria-live]")).toHaveTextContent("LKR 17,000");
     }
+  });
+
+  it("numbers the private steps consistently and clears an error once the field is edited", () => {
+    render(<Form />);
+    const legends = () => Array.from(document.querySelectorAll("legend"), (l) => l.textContent);
+    expect(legends()).toEqual([
+      "1. Select a package",
+      "2. Choose pickup and return",
+      expect.stringMatching(/^3\. Choose a jeep/),
+      expect.stringMatching(/^4\. Choose meals/),
+    ]);
+    choose(/Extended/);
+    expect(legends().slice(1)).toEqual([
+      expect.stringMatching(/^2\. Choose a jeep/),
+      expect.stringMatching(/^3\. Choose meals/),
+    ]);
+    submit();
+    expect(screen.getByText("Please enter your name.")).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText(/Your Name/i), { target: { value: "A" } });
+    expect(screen.queryByText("Please enter your name.")).not.toBeInTheDocument();
+    expect(screen.getByText("Please choose a safari date.")).toBeInTheDocument();
   });
 
   it("keeps eight guests in the form and draft, without a one-jeep subtotal or personal analytics", () => {
@@ -142,7 +173,7 @@ describe("Booking enquiry", () => {
       fireEvent.change(screen.getByLabelText(/Safari Date/i), { target: { value: "2099-01-01" } });
       fireEvent.change(screen.getByLabelText(/Your Name/i), { target: { value: "Preview user" } });
       submit();
-      expect(screen.getByRole("dialog")).toHaveTextContent("LKR 18,640");
+      expect(screen.getByRole("dialog")).toHaveTextContent("LKR 14,000");
       expect(open).not.toHaveBeenCalled();
     } finally {
       siteConfig.whatsappNumber = original;

@@ -6,6 +6,8 @@ import {
   sharedMorning,
   formatLkr,
   seatPrices,
+  JEEP_CAPACITY,
+  JEEP_CAPACITY_WORDS,
 } from "@/data/offers";
 import { media } from "@/data/media";
 import type { PageContent } from "./types";
@@ -14,7 +16,7 @@ export const yalaNationalParkPage: PageContent = {
   path: "/yala-national-park",
   title: "Yala National Park, Sri Lanka | Visitor and Safari Guide",
   description:
-    "Plan your visit to Yala National Park Sri Lanka (Yala NP). Guide to blocks 1–5, Palatupana & Katagamuwa gates, wildlife, leopard sightings, opening hours & safari prices.",
+    "Yala National Park, Sri Lanka visitor guide: blocks 1–5, Palatupana and Katagamuwa gates, wildlife, leopards, opening hours and safari prices.",
   breadcrumb: "Yala National Park Guide",
   eyebrow: "Yala National Park · Sri Lanka (Yala NP)",
   h1: "Yala National Park Sri Lanka: Complete Visitor & Safari Guide",
@@ -187,7 +189,7 @@ export const yalaSafariPricePage: PageContent = {
       blocks: [
         {
           type: "p",
-          text: "Private hire covers one jeep for up to six people, a driver and tracker service, fuel and pickup from [Tissamaharama](/yala-safari-pickup/tissamaharama), Kirinda or Debarawewa. Park entry costs extra. Times include local pickup and return.",
+          text: `Private hire covers one jeep for up to ${JEEP_CAPACITY_WORDS} people, a driver and tracker service, fuel and pickup from [Tissamaharama](/yala-safari-pickup/tissamaharama), Kirinda or Debarawewa. Park entry costs extra. Times include local pickup and return.`,
         },
         {
           type: "table",
@@ -257,14 +259,14 @@ export const yalaSafariPricePage: PageContent = {
       blocks: [
         {
           type: "p",
-          text: "Sri Lankan and international visitors pay the same private jeep rates. The amounts below show the approximate jeep cost per person when six guests share a Luxury jeep. Park entry and meals are separate.",
+          text: `Sri Lankan and international visitors pay the same private jeep rates. The amounts below show the approximate jeep cost per person when ${JEEP_CAPACITY_WORDS} guests share a Luxury jeep. Park entry and meals are separate.`,
         },
         {
           type: "list",
           items: [
             ...[standard, extended, fullDay].map(
               (pkg) =>
-                `**${pkg.name}** ${formatLkr(pkg.rates.luxury)} per jeep, about ${formatLkr(Math.round(pkg.rates.luxury / 6))} per person for six guests.`,
+                `**${pkg.name}** ${formatLkr(pkg.rates.luxury)} per jeep, about ${formatLkr(Math.round(pkg.rates.luxury / JEEP_CAPACITY))} per person for ${JEEP_CAPACITY_WORDS} guests.`,
             ),
             "**Park entry** Ask which visitor rate applies to you and what identification to bring to the gate.",
           ],
@@ -321,7 +323,7 @@ export const leopardSafariPage: PageContent = {
   path: "/leopard-safari-sri-lanka",
   title: "Leopard Safaris in Yala, Sri Lanka | Timing and Photography",
   description:
-    "Plan a leopard safari in Yala National Park. Compare early morning, afternoon and full-day trips, learn what to look for and choose a lens for wildlife photography.",
+    "Plan a leopard safari in Yala National Park. Compare morning, afternoon and full-day trips, what to look for and the best lens for wildlife photos.",
   breadcrumb: "Leopard Safari Sri Lanka",
   eyebrow: "Panthera pardus kotiya · Yala Block 1 & Block 5",
   h1: "How to Look for Leopards in Yala National Park",
@@ -442,7 +444,7 @@ export const bestTimePage: PageContent = {
   path: "/best-time-to-visit-yala",
   title: "Best Time to Visit Yala National Park (Month by Month)",
   description:
-    "When is the best time to visit Yala National Park for leopards, sloth bears, and elephants? Month-by-month weather, water levels, palu berry season & closure guide.",
+    "Best time to visit Yala for leopards, sloth bears and elephants: month-by-month weather, water levels, palu berry season and park closures.",
   breadcrumb: "Best Time to Visit Yala",
   eyebrow: "Seasonal Wildlife Calendar · Jan – Dec",
   h1: "Best Time to Visit Yala National Park: Month-by-Month Safari Calendar",

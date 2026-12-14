@@ -7,6 +7,8 @@ import {
   formatLkr,
   jeepPrices,
   seatPrices,
+  JEEP_CAPACITY,
+  JEEP_CAPACITY_WORDS,
 } from "@/data/offers";
 import { media } from "@/data/media";
 import type { PageContent } from "./types";
@@ -14,8 +16,7 @@ import type { PageContent } from "./types";
 export const yalaSafariToursPage: PageContent = {
   path: "/yala-safari-tours",
   title: "Compare Yala Safari Packages | Private Jeeps & Shared Seats",
-  description:
-    "Compare Yala jeep safaris by trip length, price and group size. See which shared seats include park entry and what a private jeep costs for up to six guests.",
+  description: `Compare Yala jeep safaris by trip length, price and group size. See which shared seats include park entry and what a private jeep costs for up to ${JEEP_CAPACITY_WORDS} guests.`,
   breadcrumb: "Yala Safari Tours",
   eyebrow: "Private & Shared 4x4 Jeep Packages",
   h1: "Compare Private and Shared Yala Safari Packages",
@@ -54,21 +55,21 @@ export const yalaSafariToursPage: PageContent = {
           rows: [
             [
               "[Full-Day Private Safari](/yala-safari-tours/full-day)",
-              "Private 4x4 Jeep (1–6 guests)",
+              `Private 4x4 Jeep (1–${JEEP_CAPACITY} guests)`,
               "13.5 Hours (5:00 AM – 6:30 PM)",
               jeepPrices(fullDay),
               "Dedicated [leopard tracking](/leopard-safari-sri-lanka), photographers & families wanting an unhurried full day",
             ],
             [
               "[7-Hour Extended Half-Day Safari](/yala-safari-tours/half-day)",
-              "Private 4x4 Jeep (1–6 guests)",
+              `Private 4x4 Jeep (1–${JEEP_CAPACITY} guests)`,
               "7 Hours (5:00 AM – 12:00 PM)",
               jeepPrices(extended),
               "**Most popular:** Covers dawn peak + two quiet late-morning hours after 5h jeeps exit",
             ],
             [
               "[Standard Half-Day Safari](/yala-safari-tours/half-day)",
-              "Private 4x4 Jeep (1–6 guests)",
+              `Private 4x4 Jeep (1–${JEEP_CAPACITY} guests)`,
               standard.timing,
               jeepPrices(standard),
               "Travellers on a tighter morning or afternoon itinerary",
@@ -125,8 +126,8 @@ export const yalaSafariToursPage: PageContent = {
       a: `The extended morning returns at noon, two hours later than the standard morning. A Luxury jeep costs ${formatLkr(extended.rates.luxury - standard.rates.luxury)} more for the extra time. Choose the earlier return if you have a checkout or onward journey.`,
     },
     {
-      q: "Can groups larger than 6 guests book multiple jeeps together?",
-      a: "Each jeep seats up to six guests. Send the total group size and your dates so we can check multiple jeeps and quote for the whole group.",
+      q: `Can groups larger than ${JEEP_CAPACITY} guests book multiple jeeps together?`,
+      a: `Each jeep seats up to ${JEEP_CAPACITY_WORDS} guests. Send the total group size and your dates so we can check multiple jeeps and quote for the whole group.`,
     },
   ],
   cta: {
@@ -146,21 +147,24 @@ export const fullDaySafariPage: PageContent = {
   path: "/yala-safari-tours/full-day",
   parent: "/yala-safari-tours",
   title: "Full-Day Yala Safari – 13.5 Hr Private Jeep Tour",
-  description: `Plan a private full-day Yala safari from ${formatLkr(fullDay.rates.luxury)} per jeep for up to six guests. See the pickup schedule, lunch options and park entry costs.`,
+  description: `Plan a private full-day Yala safari from ${formatLkr(fullDay.rates.luxury)} per jeep for up to ${JEEP_CAPACITY_WORDS} guests. See the pickup schedule, lunch options and park entry costs.`,
   breadcrumb: "Full-Day Yala Safari",
   eyebrow: "13.5-Hour Private Expedition · 5:00 AM – 6:30 PM",
   h1: "Full-Day Private Yala Safari Tour (13.5 Hours)",
   intro: [
     "Spend the morning and afternoon looking for [Sri Lankan leopards](/leopard-safari-sri-lanka), sloth bears and elephants in [Yala National Park](/yala-national-park). A private jeep lets you spend longer at a sighting or wait quietly by a waterhole.",
-    `The 13½-hour schedule allows for pickup, the ticket stop, a midday break and the return trip. Rates per jeep for up to six guests are ${jeepPrices(fullDay)}. Park tickets and meals cost extra.`,
+    `The 13½-hour schedule allows for pickup, the ticket stop, a midday break and the return trip. Rates per jeep for up to ${JEEP_CAPACITY_WORDS} guests are ${jeepPrices(fullDay)}. Park tickets and meals cost extra.`,
   ],
   heroImage: media.hero,
   quickFacts: [
     { label: "Duration", value: "13.5 Hours (5:00 AM – 6:30 PM)" },
-    { label: "Luxury 4x4 Jeep", value: `${formatLkr(fullDay.rates.luxury)} / jeep (1–6 guests)` },
+    {
+      label: "Luxury 4x4 Jeep",
+      value: `${formatLkr(fullDay.rates.luxury)} / jeep (1–${JEEP_CAPACITY} guests)`,
+    },
     {
       label: "Super Luxury Jeep",
-      value: `${formatLkr(fullDay.rates["super-luxury"])} / jeep (1–6 guests)`,
+      value: `${formatLkr(fullDay.rates["super-luxury"])} / jeep (1–${JEEP_CAPACITY} guests)`,
     },
     { label: "Optional full-day meals", value: `+${formatLkr(fullDay.meal.price)} per person` },
   ],
@@ -194,7 +198,7 @@ export const fullDaySafariPage: PageContent = {
           head: ["Included in Base Jeep Rate", "Optional Add-Ons / Paid at Gate"],
           rows: [
             [
-              "Private 4x4 safari jeep exclusively for your group (up to 6 guests)",
+              `Private 4x4 safari jeep exclusively for your group (up to ${JEEP_CAPACITY} guests)`,
               "Park entry, paid separately at the gate",
             ],
             [
@@ -320,7 +324,7 @@ export const halfDaySafariPage: PageContent = {
     },
     {
       q: "Does the half-day price cover the whole jeep?",
-      a: "Yes. The price includes a private jeep and driver for up to six guests. See the [Yala safari price guide](/yala-safari-price) for group examples.",
+      a: `Yes. The price includes a private jeep and driver for up to ${JEEP_CAPACITY_WORDS} guests. See the [Yala safari price guide](/yala-safari-price) for group examples.`,
     },
   ],
   cta: {
@@ -354,7 +358,7 @@ export const sharedSafariPage: PageContent = {
     { label: "Morning per person", value: seatPrices(sharedMorning) },
     { label: "Full day per person", value: seatPrices(sharedDay) },
     { label: "Pickup", value: "Around 5 am in Tissamaharama" },
-    { label: "Capacity", value: "Up to six guests per jeep" },
+    { label: "Capacity", value: `Up to ${JEEP_CAPACITY_WORDS} guests per jeep` },
   ],
   sections: [
     {
@@ -363,7 +367,7 @@ export const sharedSafariPage: PageContent = {
       blocks: [
         {
           type: "p",
-          text: "Each shared jeep takes up to six guests on three elevated rows. If your group is larger, ask us to check how many seats and vehicles are available.",
+          text: `Each shared jeep takes up to ${JEEP_CAPACITY_WORDS} guests on three elevated rows. If your group is larger, ask us to check how many seats and vehicles are available.`,
         },
         {
           type: "table",

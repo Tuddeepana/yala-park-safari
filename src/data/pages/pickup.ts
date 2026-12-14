@@ -1,4 +1,12 @@
-import { sharedMorning, seatPrices, jeepPrices, standard, extended, fullDay } from "@/data/offers";
+import {
+  JEEP_CAPACITY,
+  sharedMorning,
+  seatPrices,
+  jeepPrices,
+  standard,
+  extended,
+  fullDay,
+} from "@/data/offers";
 import { media } from "@/data/media";
 import type { PageContent } from "./types";
 
@@ -6,7 +14,7 @@ export const pickupHubPage: PageContent = {
   path: "/yala-safari-pickup",
   title: "Yala Safari Hotel Pickup Locations & Transfers",
   description:
-    "Plan Yala safari pickup from Tissamaharama, Kirinda or Kataragama. Compare travel times and private transfers from Mirissa, Udawalawe, Tangalle, Bentota and Ella.",
+    "Yala safari hotel pickup from Tissamaharama, Kirinda and Kataragama, plus travel times and private transfers from Mirissa, Udawalawe, Tangalle and Ella.",
   breadcrumb: "Hotel Pickup Locations",
   eyebrow: "Door-to-Park Transfers · Southern & Uva Provinces",
   h1: "Yala Safari Hotel Pickup Locations & Day-Trip Transfers",
@@ -124,7 +132,7 @@ export const tissamaharamaPickupPage: PageContent = {
   parent: "/yala-safari-pickup",
   title: "Tissamaharama Safari – Free Hotel Pickup to Yala",
   description:
-    "Book a Tissamaharama safari to Yala National Park with 100% free 4x4 jeep pickup from Tissamaharama, Kirinda, Debarawewa & Yoda Wewa hotels. 25 mins to Palatupana Gate.",
+    "Yala safari from Tissamaharama with free jeep pickup from hotels in Tissa, Kirinda, Debarawewa and Yoda Wewa. About 25 minutes to Palatupana Gate.",
   breadcrumb: "Tissamaharama",
   eyebrow: "Free 4x4 Jeep Pickup · 25 Mins to Palatupana Gate",
   h1: "Tissamaharama to Yala National Park: Free Hotel Pickup & Safari Tours",
@@ -263,7 +271,7 @@ export const kataragamaPickupPage: PageContent = {
             "Safari Option",
             "Kataragama Pickup – Drop-Off",
             "Entrance Gate",
-            "Private Jeep Rate (1–6 Guests)",
+            `Private Jeep Rate (1–${JEEP_CAPACITY} Guests)`,
           ],
           rows: [
             [
@@ -317,7 +325,7 @@ export const mirissaPickupPage: PageContent = {
   parent: "/yala-safari-pickup",
   title: "Mirissa to Yala National Park – Safari Day Trip",
   description:
-    "Plan a seamless Mirissa to Yala National Park safari day trip (2 hrs 15 mins via E01 Expressway). Private A/C hotel pickup in Mirissa & Weligama + 4x4 Yala jeep safari.",
+    "Mirissa to Yala National Park safari day trip via the E01 expressway: private A/C pickup from Mirissa and Weligama hotels plus a 4x4 Yala jeep safari.",
   breadcrumb: "Mirissa",
   eyebrow: "Southern Expressway (E01) Day Trip · 2 Hrs 15 Mins",
   h1: "Mirissa to Yala National Park: Day-Trip Safari & Transfer Guide",
@@ -420,7 +428,7 @@ export const udawalawePickupPage: PageContent = {
   parent: "/yala-safari-pickup",
   title: "Udawalawe to Yala – Transfer & Safari Combo",
   description:
-    "Travelling from Udawalawe to Yala (or Yala to Udawalawe)? Only 1 hr 30 mins apart (75 km). Book a direct hotel transfer + private Yala leopard safari with luggage storage.",
+    "Udawalawe to Yala in about 1 hr 30 mins (75 km). Combine a direct hotel transfer with a private Yala leopard safari and luggage storage.",
   breadcrumb: "Udawalawe",
   eyebrow: "75 km via Thanamalwila · 1 Hr 30 Mins",
   h1: "Udawalawe to Yala (and Yala to Udawalawe): Transfer & Safari Guide",
@@ -509,7 +517,7 @@ export const southCoastPickupPage: PageContent = {
   parent: "/yala-safari-pickup",
   title: "Yala Safari from Bentota, Tangalle & South Coast",
   description:
-    "Book a Yala National Park safari day trip from Tangalle (1 hr 15 mins), Dickwella, Hiriketiya, Galle, Bentota & Ahungalla with private Southern Expressway A/C transfers.",
+    "Yala safari day trips from Tangalle, Dickwella, Hiriketiya, Galle, Bentota and Ahungalla with private A/C transfers via the Southern Expressway.",
   breadcrumb: "Bentota, Tangalle & South Coast",
   eyebrow: "Tangalle · Hiriketiya · Galle · Bentota · Ahungalla",
   h1: "Yala Safari from Tangalle, Bentota, Ahungalla & the South Coast",

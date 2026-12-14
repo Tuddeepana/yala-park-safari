@@ -1,4 +1,9 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import * as allPages from "@/data/pages";
+import type { PageContent } from "@/data/pages/types";
+import { JEEP_CAPACITY, JEEP_CAPACITY_WORDS } from "@/data/offers";
 import { faqs, priceSummaryRows } from "@/data/content";
 import { contentPageHead, sharedSafariPage, yalaSafariPricePage } from "@/data/pages";
 import { allHomepageSchemas, allTouristTripSchemas, businessSchema } from "@/data/seo-schemas";
@@ -84,5 +89,35 @@ describe("Search metadata", () => {
       expect(summary).toContain(advance + " advance");
       expect(priceTable).toContain(advance);
     }
+  });
+});
+
+describe("Content hygiene", () => {
+  const content = Object.values(allPages).filter(
+    (value): value is PageContent => typeof value === "object",
+  );
+
+  it("keeps every meta description short enough to avoid truncation", () => {
+    for (const page of content) {
+      expect(page.description.length, page.path).toBeLessThanOrEqual(160);
+    }
+  });
+
+  it("never hard-codes the jeep capacity in page copy", () => {
+    const dir = resolve(process.cwd(), "src/data");
+    const files = ["content.ts", "safaris.ts", "seo-schemas.ts"]
+      .map((f) => resolve(dir, f))
+      .concat(readdirSync(resolve(dir, "pages")).map((f) => resolve(dir, "pages", f)));
+    for (const file of files) {
+      // The literal capacity (digit or word) must come from JEEP_CAPACITY / JEEP_CAPACITY_WORDS.
+      const capacity = new RegExp(
+        `\\b(?:${JEEP_CAPACITY}|${JEEP_CAPACITY_WORDS})\\)?\\s*(?:\\*\\*)?\\s*(?:guests|people|passengers)\\b`,
+        "i",
+      );
+      expect(readFileSync(file, "utf-8"), file).not.toMatch(capacity);
+    }
+    expect(JEEP_CAPACITY_WORDS).toBe(
+      ["one", "two", "three", "four", "five", "six"][JEEP_CAPACITY - 1],
+    );
   });
 });

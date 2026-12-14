@@ -58,6 +58,18 @@ export function SiteLayout({
   const [preview, setPreview] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
+  // Close the mobile menu with Escape and return focus to its toggle.
+  useEffect(() => {
+    if (!menu) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setMenu(false);
+      document.getElementById("mobile-nav-toggle")?.focus();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [menu]);
+
   const [formVisible, setFormVisible] = useState(false);
   useEffect(() => {
     const form = document.getElementById("book");
@@ -115,6 +127,8 @@ export function SiteLayout({
             </Button>
           </nav>
           <button
+            id="mobile-nav-toggle"
+            type="button"
             className="flex h-11 w-11 items-center justify-center lg:hidden"
             aria-label={menu ? "Close menu" : "Open menu"}
             aria-expanded={menu}

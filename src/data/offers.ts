@@ -1,5 +1,18 @@
 export type VehicleType = "luxury" | "super-luxury";
 export const JEEP_CAPACITY = 6;
+/** JEEP_CAPACITY spelled out for prose ("up to six guests"). Never hard-code the number in content. */
+export const JEEP_CAPACITY_WORDS = [
+  "one",
+  "two",
+  "three",
+  "four",
+  "five",
+  "six",
+  "seven",
+  "eight",
+  "nine",
+  "ten",
+][JEEP_CAPACITY - 1]!;
 export const MAX_ENQUIRY_GUESTS = 8;
 export const formatLkr = (amount: number) => `LKR ${amount.toLocaleString("en-US")}`;
 

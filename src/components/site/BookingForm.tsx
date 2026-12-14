@@ -87,7 +87,8 @@ export function BookingForm({
   initialPickup?: string;
 }) {
   const [vehicle, setVehicle] = useState<VehicleType>("luxury");
-  const [privateMeals, setPrivateMeals] = useState(true);
+  // Meals are opt-in so the first quote matches the advertised "From" jeep price.
+  const [privateMeals, setPrivateMeals] = useState(false);
   const [sharedMeals, setSharedMeals] = useState(false);
   const [sharedPayment, setSharedPayment] = useState<"eur" | "lkr">("eur");
   const [session, setSession] = useState<keyof typeof standardSessions>("Morning");
@@ -108,7 +109,18 @@ export function BookingForm({
   const pkg = packages[packageKey];
   const shared = "advanceLkr" in pkg;
   const meals = shared ? sharedMeals : privateMeals;
+  // The standard half-day adds a morning/afternoon step, so later private steps shift by one.
+  const sessionStep = packageKey === "half-day-5h" ? 1 : 0;
   const quote = calculateQuote({ packageKey, vehicle, session, sharedPayment, guests, meals });
+
+  // Clear a field's error as soon as the user edits it, instead of waiting for the next submit.
+  const clearError = (k: keyof Errors) =>
+    setErrors((prev) => {
+      if (!prev[k]) return prev;
+      const next = { ...prev };
+      delete next[k];
+      return next;
+    });
 
   function validate(): Errors {
     const e: Errors = {};
@@ -226,7 +238,7 @@ export function BookingForm({
           <>
             {packageKey === "half-day-5h" && (
               <fieldset className="min-w-0">
-                <legend className={legend}>Pickup and return</legend>
+                <legend className={legend}>2. Choose pickup and return</legend>
                 <div className={options}>
                   {(["Morning", "Afternoon"] as const).map((s) => (
                     <Choice key={s} selected={session === s} onChoose={() => setSession(s)}>
@@ -238,7 +250,9 @@ export function BookingForm({
               </fieldset>
             )}
             <fieldset className="min-w-0">
-              <legend className={legend}>2. Choose a jeep · up to {JEEP_CAPACITY} guests</legend>
+              <legend className={legend}>
+                {2 + sessionStep}. Choose a jeep · up to {JEEP_CAPACITY} guests
+              </legend>
               <div className={options}>
                 {(["luxury", "super-luxury"] as const).map((v) => (
                   <Choice key={v} selected={vehicle === v} onChoose={() => setVehicle(v)}>
@@ -250,7 +264,7 @@ export function BookingForm({
               </div>
             </fieldset>
             <fieldset className="min-w-0">
-              <legend className={legend}>3. Choose meals · park entry extra</legend>
+              <legend className={legend}>{3 + sessionStep}. Choose meals · park entry extra</legend>
               <div className={options}>
                 <Choice selected={privateMeals} onChoose={() => setPrivateMeals(true)}>
                   <strong className="block">Jeep + meals</strong>
@@ -282,7 +296,10 @@ export function BookingForm({
               type="date"
               min={minDate}
               value={date}
-              onChange={(e) => setDate(e.target.value)}
+              onChange={(e) => {
+                setDate(e.target.value);
+                clearError("date");
+              }}
               aria-invalid={!!errors.date}
               aria-describedby={errors.date ? "bf-date-err" : undefined}
               className={fieldClass}
@@ -303,7 +320,10 @@ export function BookingForm({
               value={guests}
               onChange={(e) => {
                 const count = Number(e.target.value);
-                if (validGuestCount(count)) setGuests(count);
+                if (validGuestCount(count)) {
+                  setGuests(count);
+                  clearError("guests");
+                }
               }}
               aria-invalid={!!errors.guests}
               aria-describedby={errors.guests ? "bf-guests-err" : undefined}
@@ -334,7 +354,10 @@ export function BookingForm({
               maxLength={80}
               placeholder="e.g. David Miller"
               autoComplete="name"
-              onChange={(e) => setName(e.target.value)}
+              onChange={(e) => {
+                setName(e.target.value);
+                clearError("name");
+              }}
               aria-invalid={!!errors.name}
               aria-describedby={errors.name ? "bf-name-err" : undefined}
               className={fieldClass}
@@ -431,15 +454,29 @@ export function EnquiryPreview({
           </DialogTitle>
           <DialogDescription>Review or copy your enquiry. It has not been sent.</DialogDescription>
         </DialogHeader>
-        <pre className="max-h-80 overflow-auto whitespace-pre-wrap rounded-lg bg-muted p-3.5 text-xs font-mono text-foreground leading-relaxed border border-border">
+        <pre
+          id="enquiry-draft"
+          className="max-h-80 overflow-auto whitespace-pre-wrap rounded-lg bg-muted p-3.5 text-xs font-mono text-foreground leading-relaxed border border-border"
+        >
           {message}
         </pre>
         <div className="flex gap-2">
           <Button
             className="flex-1"
             onClick={async () => {
-              if (message) await navigator.clipboard.writeText(message);
-              setCopied(true);
+              if (!message) return;
+              try {
+                await navigator.clipboard.writeText(message);
+                setCopied(true);
+              } catch {
+                // Clipboard API is unavailable (insecure context, permissions, old browser):
+                // select the draft so the user can copy it manually.
+                const pre = document.getElementById("enquiry-draft");
+                const selection = window.getSelection();
+                if (pre && selection) {
+                  selection.selectAllChildren(pre);
+                }
+              }
             }}
           >
             {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
