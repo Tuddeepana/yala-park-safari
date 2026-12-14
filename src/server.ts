@@ -31,7 +31,7 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
   console.error(consumeLastCapturedError() ?? new Error(`h3 swallowed SSR error: ${body}`));
   return new Response(renderErrorPage(), {
     status: 500,
-    headers: { "content-type": "text/html; charset=utf-8" },
+    headers: { "content-type": "text/html; charset=utf-8", ...SECURITY_HEADERS },
   });
 }
 
@@ -44,17 +44,67 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
+/**
+ * Baseline hardening for HTML responses. Framing is deliberately NOT restricted
+ * (no X-Frame-Options / frame-ancestors) because the Lovable editor previews the
+ * site in an iframe; add it once that is no longer needed.
+ */
+export const SECURITY_HEADERS: Record<string, string> = {
+  "x-content-type-options": "nosniff",
+  "referrer-policy": "strict-origin-when-cross-origin",
+  "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=()",
+};
+
+function withSecurityHeaders(response: Response): Response {
+  try {
+    for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
+      if (!response.headers.has(name)) response.headers.set(name, value);
+    }
+    return response;
+  } catch {
+    // Headers are immutable (e.g. a proxied fetch Response): copy into a new one.
+    const headers = new Headers(response.headers);
+    for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
+      if (!headers.has(name)) headers.set(name, value);
+    }
+    return new Response(response.body, {
+      status: response.status,
+      statusText: response.statusText,
+      headers,
+    });
+  }
+}
+
+/**
+ * `/about/` → 308 `/about`. The router's own redirect is a temporary 307, which
+ * search engines treat as two separate URLs. Same-origin only: the Location is
+ * built from the request origin, and leading slashes are collapsed so
+ * `//evil.example/` can never become a protocol-relative redirect.
+ */
+export function trailingSlashRedirect(request: Request): Response | null {
+  if (request.method !== "GET" && request.method !== "HEAD") return null;
+  const url = new URL(request.url);
+  if (url.pathname === "/" || !url.pathname.endsWith("/")) return null;
+  const path = "/" + url.pathname.replace(/^\/+/, "").replace(/\/+$/, "");
+  return new Response(null, {
+    status: 308,
+    headers: { location: `${url.origin}${path}${url.search}`, ...SECURITY_HEADERS },
+  });
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    const redirect = trailingSlashRedirect(request);
+    if (redirect) return redirect;
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
+      return withSecurityHeaders(await normalizeCatastrophicSsrResponse(response));
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {
         status: 500,
-        headers: { "content-type": "text/html; charset=utf-8" },
+        headers: { "content-type": "text/html; charset=utf-8", ...SECURITY_HEADERS },
       });
     }
   },

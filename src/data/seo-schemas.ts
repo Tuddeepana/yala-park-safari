@@ -1,4 +1,10 @@
-import { privatePackages, sharedPackages, vehicles, formatLkr } from "./offers";
+import {
+  privatePackages,
+  sharedPackages,
+  vehicles,
+  formatLkr,
+  JEEP_CAPACITY_WORDS,
+} from "./offers";
 import { siteConfig } from "./site-config";
 import { safaris, type Safari } from "./safaris";
 import { safariPagePath, pageLabel } from "./pages/registry";
@@ -158,7 +164,7 @@ export function touristTripSchema(s: Safari) {
               name: `${pkg.name} – ${vehicles[tier]}`,
               price: pkg.rates[tier],
               priceCurrency: siteConfig.currency,
-              description: `${pkg.timing}, including local pickup and return. Per jeep for up to six guests. Park entry, meals and additional transfers are separate.`,
+              description: `${pkg.timing}, including local pickup and return. Per jeep for up to ${JEEP_CAPACITY_WORDS} guests. Park entry, meals and additional transfers are separate.`,
             })),
           );
   return {

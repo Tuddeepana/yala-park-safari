@@ -1,12 +1,19 @@
 import { media } from "./media";
 import type { ImageRef } from "./pages/types";
-import { standard, fullDay, sharedMorning, sharedDay, type PackageKey } from "./offers";
+import {
+  JEEP_CAPACITY,
+  standard,
+  fullDay,
+  sharedMorning,
+  sharedDay,
+  type PackageKey,
+} from "./offers";
 
 export type SafariId = "full-day" | "half-day" | "shared";
 export type PriceBasis = "per-jeep" | "per-person";
 export const defaultPackage: Record<SafariId, PackageKey> = {
   "full-day": "full-day",
-  "half-day": "half-day-7h",
+  "half-day": "half-day-5h",
   shared: "shared",
 };
 
@@ -38,7 +45,7 @@ export const safaris: Safari[] = [
     timingLabel: "5:00 AM pickup – 6:30 PM drop-off",
     inclusions: [
       "Private 4x4 safari jeep exclusively for your group",
-      "Up to 6 guests included per jeep",
+      `Up to ${JEEP_CAPACITY} guests included per jeep`,
       "Experienced local wildlife driver/tracker",
       "Full-day park patrol service & fuel",
     ],
@@ -57,7 +64,7 @@ export const safaris: Safari[] = [
     timingLabel: "Morning (5 AM) or Afternoon (2 PM)",
     inclusions: [
       "Private 4x4 safari jeep exclusively for your group",
-      "Up to 6 guests included per jeep",
+      `Up to ${JEEP_CAPACITY} guests included per jeep`,
       "Experienced local wildlife driver/tracker",
       "Morning or afternoon pickup",
     ],

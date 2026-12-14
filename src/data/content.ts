@@ -6,6 +6,7 @@ import {
   sharedMorning,
   standard,
   seatPrices,
+  JEEP_CAPACITY_WORDS,
 } from "./offers";
 import { safariPagePath } from "./pages/registry";
 
@@ -150,7 +151,7 @@ export const faqs = [
   },
   {
     q: "Do you offer Yala safari jeep prices for Sri Lankan locals?",
-    a: `Private jeeps start at ${formatLkr(standard.rates.luxury)} for up to six guests. Jeep rates are the same for Sri Lankan and overseas visitors. Ask which identification to bring and which entry fee applies to you.`,
+    a: `Private jeeps start at ${formatLkr(standard.rates.luxury)} for up to ${JEEP_CAPACITY_WORDS} guests. Jeep rates are the same for Sri Lankan and overseas visitors. Ask which identification to bring and which entry fee applies to you.`,
   },
   {
     q: "Can I add breakfast or lunch to my Yala safari package?",

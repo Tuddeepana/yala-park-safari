@@ -11,7 +11,13 @@ import {
 import { BookingForm } from "@/components/site/BookingForm";
 import { SiteLayout, useOpenWhatsapp } from "@/components/site/SiteLayout";
 import { defaultPackage, safaris, type SafariId } from "@/data/safaris";
-import { formatLkr, JEEP_CAPACITY, standard, type PackageKey } from "@/data/offers";
+import {
+  formatLkr,
+  JEEP_CAPACITY,
+  JEEP_CAPACITY_WORDS,
+  standard,
+  type PackageKey,
+} from "@/data/offers";
 import { bookingSearch, pickupLabel } from "@/lib/booking-links";
 import { safariPagePath } from "@/data/pages/registry";
 import { media, jeepPhotos, jeepFeatures, guestPhotos } from "@/data/media";
@@ -31,7 +37,7 @@ import { pageHead } from "@/lib/seo";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 
 export const HOME_TITLE = "Yala Park Safari | Private and Shared Jeep Safaris in Sri Lanka";
-export const HOME_DESC = `Plan a Yala National Park safari with our local team. Private jeeps from ${formatLkr(standard.rates.luxury)} for up to six guests. Compare shared seats and ask about hotel pickup.`;
+export const HOME_DESC = `Plan a Yala National Park safari with our local team. Private jeeps from ${formatLkr(standard.rates.luxury)} for up to ${JEEP_CAPACITY_WORDS} guests. Compare shared seats and ask about hotel pickup.`;
 
 export const Route = createFileRoute("/")({
   validateSearch: bookingSearch,
@@ -71,6 +77,8 @@ function HomeBody() {
       <section id="home" className="relative isolate">
         <img
           src={media.hero.src}
+          srcSet={media.hero.srcSet}
+          sizes="100vw"
           alt={media.hero.alt}
           title={media.hero.title}
           width={media.hero.width}
@@ -123,7 +131,7 @@ function HomeBody() {
             >
               <img
                 src={s.image.src}
-                srcSet={s.image.src === media.hero.src ? undefined : s.image.srcSet}
+                srcSet={s.image.srcSet}
                 sizes="(min-width: 1152px) 358px, (min-width: 768px) calc((100vw - 80px) / 3), calc(100vw - 32px)"
                 alt={s.image.alt}
                 title={s.image.title}
@@ -385,7 +393,7 @@ function HomeBody() {
             >
               <span>View all pickup zones &amp; travel times →</span>
               <span className="mt-1 text-xs font-normal text-muted-foreground">
-                Includes Ella, Arugam Bay, Galle &amp; Colombo routes
+                Includes Ella, Galle, Weligama &amp; Hambantota routes
               </span>
             </a>
           </div>
@@ -495,10 +503,7 @@ function HomeBody() {
                 <AccordionTrigger className="text-left text-base font-semibold">
                   {f.q}
                 </AccordionTrigger>
-                <AccordionContent
-                  forceMount
-                  className="text-muted-foreground data-[state=closed]:hidden"
-                >
+                <AccordionContent forceMount className="text-muted-foreground">
                   {f.a}
                 </AccordionContent>
               </AccordionItem>

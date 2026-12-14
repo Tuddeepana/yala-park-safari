@@ -291,10 +291,7 @@ export function ContentPage({ page }: { page: PageContent }) {
                     <AccordionTrigger className="text-left text-base font-semibold">
                       {f.q}
                     </AccordionTrigger>
-                    <AccordionContent
-                      forceMount
-                      className="text-muted-foreground data-[state=closed]:hidden"
-                    >
+                    <AccordionContent forceMount className="text-muted-foreground">
                       <RichText text={f.a} />
                     </AccordionContent>
                   </AccordionItem>

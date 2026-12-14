@@ -1,3 +1,4 @@
+import { JEEP_CAPACITY } from "@/data/offers";
 import { media } from "@/data/media";
 import { siteConfig } from "@/data/site-config";
 import type { PageContent } from "./types";
@@ -6,7 +7,7 @@ export const aboutPage: PageContent = {
   path: "/about",
   title: "About Yala Park Safari | Local Drivers, Trackers and Jeeps",
   description:
-    "Meet Yala Park Safari, an independent operator offering private and shared jeep trips in Sri Lanka. Learn about the vehicles, local trackers and wildlife viewing.",
+    "Meet Yala Park Safari, an independent operator running private and shared jeep safaris in Sri Lanka. Learn about our jeeps and local trackers.",
   breadcrumb: "About Us",
   eyebrow: "Independent safari operator in Sri Lanka",
   h1: "About Yala Park Safari",
@@ -43,7 +44,7 @@ export const aboutPage: PageContent = {
       blocks: [
         {
           type: "p",
-          text: "Each of our 4x4 safari vehicles seats a maximum of **6 passengers** across three elevated forward-facing rows behind the driver's cab, with a view to the sides for photography and birdwatching.",
+          text: `Each of our 4x4 safari vehicles seats a maximum of **${JEEP_CAPACITY} passengers** across three elevated forward-facing rows behind the driver's cab, with a view to the sides for photography and birdwatching.`,
         },
       ],
     },
