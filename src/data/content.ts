@@ -14,7 +14,7 @@ export const about =
   "Yala Park Safari organises private and shared 4x4 jeep safaris in Sri Lanka. Our drivers and trackers collect guests from hotels near the park. Tell us where you’re staying and what you hope to see so we can suggest a pickup time, entrance and length of trip.";
 
 export const aboutHighlights = [
-  "Hotel pickup in Tissamaharama and Kirinda",
+  "Free hotel pickup in Tissamaharama, Kirinda, Debarawewa and Yoda Wewa",
   "Experienced local wildlife trackers who know leopard territories, waterholes & birding trails",
   "Choice of Luxury and Super Luxury 4x4 open-top jeeps with raised tiered seating",
   "Ask our team about availability and costs on WhatsApp",
@@ -34,7 +34,12 @@ export const parkAtAGlance = {
 export const priceSummaryRows = [
   ...[standard, extended, fullDay].map((pkg) => ({
     package: pkg.name,
-    url: safariPagePath[pkg.id === "full-day" ? "full-day" : "half-day"],
+    url:
+      pkg.id === "full-day"
+        ? safariPagePath["full-day"]
+        : pkg.id === extended.id
+          ? `${safariPagePath["half-day"]}#extended-morning-safari`
+          : safariPagePath["half-day"],
     timing: pkg.timing,
     luxuryPrice: `${formatLkr(pkg.rates.luxury)} / jeep`,
     superLuxuryPrice: `${formatLkr(pkg.rates["super-luxury"])} / jeep`,
@@ -55,7 +60,7 @@ export const pickupLocations = [
     town: "Tissamaharama & Kirinda",
     url: "/yala-safari-pickup/tissamaharama",
     driveTime: "20–30 mins to Palatupana Gate",
-    transferCost: "Free hotel pickup & drop-off included",
+    transferCost: "Free hotel pickup & drop-off, including Debarawewa & Yoda Wewa",
   },
   {
     town: "Kataragama",
@@ -135,7 +140,7 @@ export const faqs = [
   },
   {
     q: "Are Yala National Park entrance tickets included in the jeep price?",
-    a: `Private hire includes the jeep, driver and tracker service, fuel and pickup in Tissamaharama or Kirinda. Park entry is extra for private trips and LKR shared seat advances. The €${sharedMorning.withTicketEur} morning and €${sharedDay.withTicketEur} full-day shared rates include entry.`,
+    a: `Private hire includes the jeep, driver and tracker service, fuel and pickup in Tissamaharama, Kirinda, Debarawewa and Yoda Wewa. Park entry is extra for private trips and LKR shared seat advances. The €${sharedMorning.withTicketEur} morning and €${sharedDay.withTicketEur} full-day shared rates include entry.`,
   },
   {
     q: "What is the best time for a Yala safari tour to see leopards?",

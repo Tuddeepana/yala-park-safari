@@ -137,7 +137,7 @@ export const tissamaharamaPickupPage: PageContent = {
   eyebrow: "Free 4x4 Jeep Pickup · 25 Mins to Palatupana Gate",
   h1: "Tissamaharama to Yala National Park: Free Hotel Pickup & Safari Tours",
   intro: [
-    "**Tissamaharama** (locally called **Tissa**) and nearby **Kirinda** form the main gateway hub for [Yala National Park](/yala-national-park). Located just 20–24 km from **Palatupana Gate (Block 1)**, staying in Tissamaharama lets you wake up at 4:45 AM, step straight into your open-top 4x4 safari jeep at your hotel lobby at 5:00 AM, and reach the park entrance for the first 6:00 AM wildlife wave.",
+    "**Tissamaharama** (locally called **Tissa**) is 20–24 km from Yala’s **Palatupana Gate (Block 1)**, about 25 minutes by road. With nearby **Kirinda**, it is the main gateway hub for [Yala National Park](/yala-national-park). Staying in Tissamaharama lets you wake up at 4:45 AM, step straight into your open-top 4x4 safari jeep at your hotel lobby at 5:00 AM, and reach the park entrance for the first 6:00 AM wildlife wave.",
     "[Yala Park Safari](/) includes hotel pickup and drop-off in Tissamaharama town, Tissa Wewa, Yoda Wewa, Debarawewa, Weerawila and Kirinda.",
   ],
   heroImage: media.about,
@@ -221,7 +221,7 @@ export const tissamaharamaPickupPage: PageContent = {
     "/yala-safari-pickup/kataragama",
     "/yala-national-park",
   ],
-  updated: "2026-12-14",
+  updated: "2026-12-19",
 };
 
 export const kataragamaPickupPage: PageContent = {
@@ -234,7 +234,7 @@ export const kataragamaPickupPage: PageContent = {
   eyebrow: "Hotel pickup and travel to Katagamuwa",
   h1: "Kataragama to Yala National Park: Katagamuwa Gate Safari Tours",
   intro: [
-    "From **Kataragama**, Katagamuwa is about 14–18 km away. A local hotel pickup can save the longer drive south to Palatupana for a visit to [Yala National Park](/yala-national-park).",
+    "**Kataragama** is about 14–18 km from Yala’s Katagamuwa entrance, a drive of around 20–25 minutes. A local hotel pickup can save the longer drive south to Palatupana for a visit to [Yala National Park](/yala-national-park).",
     "Ask us to confirm the pickup cost for your hotel, the open entrance and your route before booking. The table shows base jeep prices. Park entry and any additional transfer are separate.",
   ],
   heroImage: media.halfDaySafari,
@@ -317,7 +317,7 @@ export const kataragamaPickupPage: PageContent = {
     "/yala-safari-pickup/tissamaharama",
     "/yala-safari-price",
   ],
-  updated: "2026-12-14",
+  updated: "2026-12-19",
 };
 
 export const mirissaPickupPage: PageContent = {
@@ -330,7 +330,7 @@ export const mirissaPickupPage: PageContent = {
   eyebrow: "Southern Expressway (E01) Day Trip · 2 Hrs 15 Mins",
   h1: "Mirissa to Yala National Park: Day-Trip Safari & Transfer Guide",
   intro: [
-    "Thanks to the **Southern Expressway (E01) extension to Mattala/Hambantota**, travelling from **Mirissa or Weligama to Yala National Park** now takes just **2 hours to 2 hours 15 minutes** (135 km)—making a same-day **Yala safari from Mirissa** easy without changing hotels if you are based on the south coast.",
+    "**Mirissa** is about 135 km from **Yala National Park**, a drive of **2 hours to 2 hours 15 minutes** via the **Southern Expressway (E01) extension to Mattala/Hambantota**. That makes a same-day **Yala safari from Mirissa** or Weligama easy without changing hotels if you are based on the south coast.",
     "We arrange your door-to-door private A/C car or van from your Mirissa, Weligama, Ahangama, or Matara hotel to our Tissamaharama jeep hub, where you transfer directly into your open-top 4x4 safari jeep for a morning, afternoon, or full-day drive in [Yala Block 1](/yala-national-park).",
   ],
   heroImage: media.hero,
@@ -420,7 +420,7 @@ export const mirissaPickupPage: PageContent = {
     "/yala-safari-pickup/udawalawe",
     "/yala-safari-price",
   ],
-  updated: "2026-12-14",
+  updated: "2026-12-19",
 };
 
 export const udawalawePickupPage: PageContent = {
@@ -433,7 +433,7 @@ export const udawalawePickupPage: PageContent = {
   eyebrow: "75 km via Thanamalwila · 1 Hr 30 Mins",
   h1: "Udawalawe to Yala (and Yala to Udawalawe): Transfer & Safari Guide",
   intro: [
-    "Udawalawe and [Yala National Park](/yala-national-park) are about 75 km apart by road via Thanamalwila. Look for elephants near Udawalawe reservoir and [Sri Lankan leopards](/leopard-safari-sri-lanka) or sloth bears in Yala. Sightings vary on every trip.",
+    "Udawalawe is 75 km from [Yala National Park](/yala-national-park), about 1 hr 30 min by road via Thanamalwila. Look for elephants near Udawalawe reservoir and [Sri Lankan leopards](/leopard-safari-sri-lanka) or sloth bears in Yala. Sightings vary on every trip.",
     "Whether you are travelling **from Udawalawe to Yala** or **from Yala to Udawalawe**, we coordinate your private A/C transfer, arrange luggage storage in Tissamaharama, and take you into Yala in an open-top 4x4 safari cruiser.",
   ],
   heroImage: media.halfDaySafari,
@@ -509,7 +509,7 @@ export const udawalawePickupPage: PageContent = {
     "/yala-safari-pickup/tissamaharama",
     "/yala-safari-pickup/mirissa",
   ],
-  updated: "2026-12-14",
+  updated: "2026-12-19",
 };
 
 export const southCoastPickupPage: PageContent = {

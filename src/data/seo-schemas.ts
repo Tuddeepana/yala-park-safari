@@ -206,7 +206,7 @@ export function allHomepageSchemas(title: string, description: string, faqs: Faq
       title,
       description,
       path: "/",
-      dateModified: "2026-12-14",
+      dateModified: "2026-12-19",
       primaryImage: OG_IMAGE.url,
     }),
     faqPageSchema(faqs),

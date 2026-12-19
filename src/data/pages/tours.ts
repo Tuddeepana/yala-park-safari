@@ -22,7 +22,7 @@ export const yalaSafariToursPage: PageContent = {
   h1: "Compare Private and Shared Yala Safari Packages",
   intro: [
     "Choose a private jeep for a flexible itinerary or a shared seat for a smaller group. Times include pickup and return from the [Tissamaharama area](/yala-safari-pickup/tissamaharama), travel to [Yala National Park](/yala-national-park) and ticket stops.",
-    "Jeep hire includes a local driver and tracker service, fuel and hotel pickup in Tissamaharama and Kirinda. Private rates and LKR seat advances exclude park entry. Only the EUR shared rates include it. Meals and any extra transfers are separate.",
+    "Jeep hire includes a local driver and tracker service, fuel and hotel pickup in Tissamaharama, Kirinda, Debarawewa and Yoda Wewa. Private rates and LKR seat advances exclude park entry. Only the EUR shared rates include it. Meals and any extra transfers are separate.",
   ],
   heroImage: media.hero,
   quickFacts: [
@@ -182,7 +182,7 @@ export const fullDaySafariPage: PageContent = {
           type: "list",
           ordered: true,
           items: [
-            "**5 am hotel pickup** Pickup is included in [Tissamaharama and Kirinda](/yala-safari-pickup). Ask about the cost for other hotels, including Kataragama.",
+            "**5 am hotel pickup** Pickup is included in [Tissamaharama, Kirinda, Debarawewa and Yoda Wewa](/yala-safari-pickup). Ask about the cost for other hotels, including Kataragama.",
             "**5:35 AM – Park Entrance & Ticket Assistance:** Arrive at Palatupana Gate (Block 1) or Katagamuwa Gate to purchase official DWC tickets and line up for the first 6:00 AM entry wave.",
             "**6:00 AM – 9:30 AM – Dawn Predator Patrol:** Track fresh leopard pugmarks along sandy tracks while spotted deer, junglefowl, peacocks, and elephants emerge in the cool morning light.",
             "**9:30 AM – 12:00 PM – Deep Park Exploration:** As 5-hour morning jeeps leave the park, your driver pushes deeper toward remote waterholes, rocky outcrops, and palu groves.",
@@ -314,6 +314,20 @@ export const halfDaySafariPage: PageContent = {
       ],
     },
     {
+      id: "extended-morning-safari",
+      heading: "7-Hour Extended Private Morning Safari",
+      blocks: [
+        {
+          type: "p",
+          text: `The extended morning leaves at 5 am and returns around noon. It costs **${formatLkr(extended.rates.luxury)}** for a Luxury jeep or **${formatLkr(extended.rates["super-luxury"])}** for a Super Luxury jeep, for up to ${JEEP_CAPACITY_WORDS} guests. Park entry is paid separately at the gate.`,
+        },
+        {
+          type: "p",
+          text: "The extra two hours give your tracker time to wait at a waterhole or follow up a leopard or sloth bear report instead of turning back for a 10 am drop-off. It suits guests who want a longer search but not a [full day in the park](/yala-safari-tours/full-day).",
+        },
+      ],
+    },
+    {
       id: "itinerary",
       heading: "What to Expect on Your Half-Day Private Safari",
       blocks: [
@@ -349,7 +363,7 @@ export const halfDaySafariPage: PageContent = {
     "/yala-safari-price",
     "/yala-national-park",
   ],
-  updated: "2026-12-14",
+  updated: "2026-12-19",
 };
 
 export const sharedSafariPage: PageContent = {

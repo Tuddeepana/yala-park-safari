@@ -11,7 +11,7 @@
 - **Shared safaris** (price per person): morning seat LKR 8,000 advance without park entry, or €45 with park entry; full-day seat LKR 12,000 advance without park entry, or €65 with park entry.
 - **Meals (optional, per person):** breakfast pack LKR 820; full-day meals LKR 2,000.
 - **Times:** morning pickup 5:00 am, afternoon pickup 2:00 pm, full day 5:00 am – 6:30 pm.
-- **Free hotel pickup:** Tissamaharama and Kirinda. Pickup from Kataragama, and transfers from Mirissa, Weligama, Tangalle, Udawalawe, Ella and Bentota, are quoted on request.
+- **Free hotel pickup:** Tissamaharama, Kirinda, Debarawewa and Yoda Wewa. Pickup from Kataragama, and transfers from Mirissa, Weligama, Tangalle, Udawalawe, Ella and Bentota, are quoted on request.
 - **Park entrances:** Palatupana (Block 1) and Katagamuwa. Typical park hours: 6 am to 6 pm, subject to closures.
 - **Wildlife:** Sri Lankan Leopard, Elephant & Sloth Bear, plus mugger crocodiles, spotted deer, water buffalo and around 215 bird species.
 - **Prices last checked:** 2026-12-19. Prices are in Sri Lankan rupees (LKR) unless marked €.
@@ -21,7 +21,7 @@
 | Package | Times | Luxury jeep / shared advance | Super Luxury jeep / shared with entry | Park entry |
 | --- | --- | --- | --- | --- |
 | [Standard private half-day safari](https://www.yalaparksafari.com/yala-safari-tours/half-day) | 5 am – 10 am or 2 pm – 6:30 pm | LKR 14,000 / jeep | LKR 17,000 / jeep | Paid separately at the gate |
-| [Extended private morning safari](https://www.yalaparksafari.com/yala-safari-tours/half-day) | 5 am – noon | LKR 17,000 / jeep | LKR 19,000 / jeep | Paid separately at the gate |
+| [Extended private morning safari](https://www.yalaparksafari.com/yala-safari-tours/half-day#extended-morning-safari) | 5 am – noon | LKR 17,000 / jeep | LKR 19,000 / jeep | Paid separately at the gate |
 | [Full-day private safari](https://www.yalaparksafari.com/yala-safari-tours/full-day) | 5 am – 6:30 pm | LKR 28,000 / jeep | LKR 32,000 / jeep | Paid separately at the gate |
 | [Shared morning safari](https://www.yalaparksafari.com/yala-safari-tours/shared) | 5 am – noon | LKR 8,000 advance / seat | €45 / person | Included in the EUR price only |
 | [Shared full-day safari](https://www.yalaparksafari.com/yala-safari-tours/shared) | 5 am – 6:30 pm | LKR 12,000 advance / seat | €65 / person | Included in the EUR price only |
@@ -30,7 +30,7 @@
 
 | Pickup area | Drive time | Transfer |
 | --- | --- | --- |
-| [Tissamaharama & Kirinda](https://www.yalaparksafari.com/yala-safari-pickup/tissamaharama) | 20–30 mins to Palatupana Gate | Free hotel pickup & drop-off included |
+| [Tissamaharama & Kirinda](https://www.yalaparksafari.com/yala-safari-pickup/tissamaharama) | 20–30 mins to Palatupana Gate | Free hotel pickup & drop-off, including Debarawewa & Yoda Wewa |
 | [Kataragama](https://www.yalaparksafari.com/yala-safari-pickup/kataragama) | 20–25 mins to Katagamuwa Gate | Confirm the pickup price for your hotel |
 | [Mirissa & Weligama](https://www.yalaparksafari.com/yala-safari-pickup/mirissa) | 2 hr 15 mins via Southern Expressway (E01) | Private A/C car or van transfer arranged on request |
 | [Udawalawe](https://www.yalaparksafari.com/yala-safari-pickup/udawalawe) | 1 hr 30 mins via Thanamalwila Road | Direct hotel-to-park transfer & luggage storage |
@@ -44,7 +44,7 @@ A: A standard half-day jeep starts at LKR 14,000. An extended morning starts at 
 
 **Q: Are Yala National Park entrance tickets included in the jeep price?**
 
-A: Private hire includes the jeep, driver and tracker service, fuel and pickup in Tissamaharama or Kirinda. Park entry is extra for private trips and LKR shared seat advances. The €45 morning and €65 full-day shared rates include entry.
+A: Private hire includes the jeep, driver and tracker service, fuel and pickup in Tissamaharama, Kirinda, Debarawewa and Yoda Wewa. Park entry is extra for private trips and LKR shared seat advances. The €45 morning and €65 full-day shared rates include entry.
 
 **Q: What is the best time for a Yala safari tour to see leopards?**
 
@@ -77,7 +77,7 @@ Last updated: 2026-12-14
 
 Choose a private jeep for a flexible itinerary or a shared seat for a smaller group. Times include pickup and return from the [Tissamaharama area](https://www.yalaparksafari.com/yala-safari-pickup/tissamaharama), travel to [Yala National Park](https://www.yalaparksafari.com/yala-national-park) and ticket stops.
 
-Jeep hire includes a local driver and tracker service, fuel and hotel pickup in Tissamaharama and Kirinda. Private rates and LKR seat advances exclude park entry. Only the EUR shared rates include it. Meals and any extra transfers are separate.
+Jeep hire includes a local driver and tracker service, fuel and hotel pickup in Tissamaharama, Kirinda, Debarawewa and Yoda Wewa. Private rates and LKR seat advances exclude park entry. Only the EUR shared rates include it. Meals and any extra transfers are separate.
 
 - **Full-day private:** [From LKR 28,000 per jeep](https://www.yalaparksafari.com/yala-safari-tours/full-day)
 - **Extended morning:** [From LKR 17,000 per jeep](https://www.yalaparksafari.com/yala-safari-tours/half-day)
@@ -135,7 +135,7 @@ The 13½-hour schedule allows for pickup, the ticket stop, a midday break and th
 
 ### Full-Day Yala Safari Hour-by-Hour Itinerary
 
-1. **5 am hotel pickup** Pickup is included in [Tissamaharama and Kirinda](https://www.yalaparksafari.com/yala-safari-pickup). Ask about the cost for other hotels, including Kataragama.
+1. **5 am hotel pickup** Pickup is included in [Tissamaharama, Kirinda, Debarawewa and Yoda Wewa](https://www.yalaparksafari.com/yala-safari-pickup). Ask about the cost for other hotels, including Kataragama.
 2. **5:35 AM – Park Entrance & Ticket Assistance:** Arrive at Palatupana Gate (Block 1) or Katagamuwa Gate to purchase official DWC tickets and line up for the first 6:00 AM entry wave.
 3. **6:00 AM – 9:30 AM – Dawn Predator Patrol:** Track fresh leopard pugmarks along sandy tracks while spotted deer, junglefowl, peacocks, and elephants emerge in the cool morning light.
 4. **9:30 AM – 12:00 PM – Deep Park Exploration:** As 5-hour morning jeeps leave the park, your driver pushes deeper toward remote waterholes, rocky outcrops, and palu groves.
@@ -166,7 +166,7 @@ A: The full day includes a midday break, but it can still be a long trip for chi
 ## Half-Day Private Yala Safari Tour (Morning & Afternoon Options)
 
 URL: https://www.yalaparksafari.com/yala-safari-tours/half-day  
-Last updated: 2026-12-14
+Last updated: 2026-12-19
 
 Our **Half-Day Private Yala Safari** gives your family or group your own 4x4 open-top safari jeep and local wildlife tracker without committing an entire day of your Sri Lanka itinerary.
 
@@ -188,6 +188,12 @@ Both morning trips start at the same time. Choose the longer window to spend mor
 | **7-Hour Extended Morning** | 5:00 AM – 12:00 PM (Noon) | LKR 17,000 | LKR 19,000 | Two extra hours to watch wildlife at the waterholes |
 | **5-Hour Standard Morning** | 5:00 AM – 10:00 AM | LKR 14,000 | LKR 17,000 | Earlier return for checkout or onward travel |
 | **4½-Hour Afternoon Trip** | 2:00 PM – 6:30 PM | LKR 14,000 | LKR 17,000 | A later start and a chance to see elephants by the water before sunset |
+
+### 7-Hour Extended Private Morning Safari
+
+The extended morning leaves at 5 am and returns around noon. It costs **LKR 17,000** for a Luxury jeep or **LKR 19,000** for a Super Luxury jeep, for up to six guests. Park entry is paid separately at the gate.
+
+The extra two hours give your tracker time to wait at a waterhole or follow up a leopard or sloth bear report instead of turning back for a 10 am drop-off. It suits guests who want a longer search but not a [full day in the park](https://www.yalaparksafari.com/yala-safari-tours/full-day).
 
 ### What to Expect on Your Half-Day Private Safari
 
@@ -250,19 +256,58 @@ A: Send us your date and number of seats. Please wait for confirmation that a gr
 
 A: The €45 morning and €65 full-day rates cover a seat and park entry for one person. Meals and any additional transfers cost extra.
 
-## How to Look for Leopards in Yala National Park
+## Sri Lanka Leopard Safari: Where and When to See Leopards
 
 URL: https://www.yalaparksafari.com/leopard-safari-sri-lanka  
-Last updated: 2026-12-14
+Last updated: 2026-12-19
 
-The **Sri Lankan leopard (Panthera pardus kotiya)** is native to the island. In Yala, look along sandy tracks, in the shade beneath trees and on the park’s granite outcrops.
+A Sri Lanka leopard safari is your chance to see the **Sri Lankan leopard (Panthera pardus kotiya)**, which lives only on this island. In Yala, look along sandy tracks, in the shade beneath trees and on the park’s granite outcrops.
 
 Listen for alarm calls from deer and langurs. They can be a reason to pause and watch the forest edge, though they don’t guarantee a sighting.
 
 - **Subspecies:** Panthera pardus kotiya (Endemic)
 - **Prime Zone:** Yala Block 1 & Block 5 (Weheragala)
-- **Best Safari Choice:** [7h Extended](https://www.yalaparksafari.com/yala-safari-tours/half-day) or [13.5h Full-Day](https://www.yalaparksafari.com/yala-safari-tours/full-day)
+- **Best Safari Choice:** [7h Extended](https://www.yalaparksafari.com/yala-safari-tours/half-day#extended-morning-safari) or [13.5h Full-Day](https://www.yalaparksafari.com/yala-safari-tours/full-day)
 - **Drier months for waterhole viewing:** February – August, conditions vary
+
+### Where to See Leopards in Sri Lanka
+
+Leopards live across much of Sri Lanka, from the dry lowlands to the cloud forests of the hill country. Living somewhere is not the same as being easy to see, though. For most visitors, the choice of park makes the biggest difference to the chance of a sighting.
+
+**Comparing Sri Lankan national parks for a leopard safari**
+
+| Park | Chance of a leopard sighting | Best months | From the south coast |
+| --- | --- | --- | --- |
+| [Yala National Park](https://www.yalaparksafari.com/yala-national-park) | **Best in Sri Lanka**, especially in Block 1 | February – August | About 2 hr 15 min from [Mirissa](https://www.yalaparksafari.com/yala-safari-pickup/mirissa) |
+| Wilpattu National Park | Good, but thick forest makes leopards harder to spot | February – September | About 6–7 hours by road |
+| Kumana National Park | Low to moderate; best known for birds | April – September | About 5 hours, via Arugam Bay |
+| Horton Plains National Park | Very low; walking trails only, no jeep safaris | January – March (clearer weather) | About 4–5 hours into the hills |
+
+#### Why Yala Gives the Best Odds
+
+**Yala Block 1** has one of the highest leopard densities recorded anywhere in the world. Leopards are the top predator here, so many are relaxed around jeeps. They often rest in the open on granite outcrops, cross sandy tracks or lie up in the shade near waterholes.
+
+The landscape helps too. Yala mixes open plains, lagoons and low scrub, so there are long sightlines and fewer places for a cat to stay hidden than in the dense forest of Wilpattu. Experienced local trackers drive these tracks every day and share fresh paw prints and alarm calls with each other, which raises the odds further.
+
+Location matters as well. Yala is the only one of these parks you can easily reach from the south coast beaches, with free pickup in Tissamaharama, Kirinda, Debarawewa and Yoda Wewa, and transfers from Mirissa, Tangalle and [Udawalawe](https://www.yalaparksafari.com/yala-safari-pickup/udawalawe). Wilpattu suits travellers on the west coast or in the Cultural Triangle. Its forest gives a quieter, wilder feel but fewer sightings. See our [Yala vs Udawalawe vs Wilpattu comparison](https://www.yalaparksafari.com/yala-vs-udawalawe-vs-wilpattu) for more detail.
+
+> Leopards are wild and no park can guarantee a sighting. More time in the park gives you more chances, so a [full-day safari](https://www.yalaparksafari.com/yala-safari-tours/full-day) or an [extended morning](https://www.yalaparksafari.com/yala-safari-tours/half-day#extended-morning-safari) gives better odds than a single short drive.
+
+### Best Time for a Sri Lanka Leopard Safari
+
+Leopards can be seen in Yala all year, but the drier months from **February to August** usually give the best odds. As the waterholes shrink, wildlife gathers around fewer sources of water. The scrub thins out, and leopards are easier to pick out on rocks and along the tracks. May to July can be especially rewarding as the dry season builds.
+
+From November to January the northeast monsoon brings heavy showers. The park turns green and the bush gets thick, which makes cats harder to spot. It is a beautiful time for birds and there are fewer jeeps, but expect some muddy, closed tracks.
+
+#### Morning or Afternoon?
+
+Both can be excellent. A **morning safari** reaches the gate before it opens at 6 am, so you are in the park while the sand still shows fresh paw prints from the night and leopards are still active before the heat. An **afternoon safari** catches leopards coming out to rocks and waterholes as the day cools, in warm golden light that suits photography.
+
+If seeing a leopard is your main goal, choose a full day or book two drives. Midday is quiet, but a full day lets you wait at a waterhole while most jeeps leave the park.
+
+#### The Yearly Block 1 Closure
+
+In most years, Block 1 of Yala, the main leopard area, closes for several weeks around **September to mid-October**. The break helps the wildlife through the peak of the drought. The Department of Wildlife Conservation sets the dates each year. During the closure, safaris use other blocks such as Block 5, where leopards are still seen. Check our [month-by-month guide to the best time to visit Yala](https://www.yalaparksafari.com/best-time-to-visit-yala) and ask us which entrances are open for your dates.
 
 ### Where to Watch for Leopards in Yala
 
@@ -287,7 +332,7 @@ Watch how spotted deer and langurs react to movement along the forest edge. A dr
 | Safari Package | Time Inside Park | Leopard Strategy | Price |
 | --- | --- | --- | --- |
 | [Full-Day Private Safari (13.5h)](https://www.yalaparksafari.com/yala-safari-tours/full-day) | 6:00 AM – 6:00 PM | Morning and afternoon viewing with a break at midday | From LKR 28,000 per jeep |
-| [Extended 7-Hour Morning Safari](https://www.yalaparksafari.com/yala-safari-tours/half-day) | 6:00 AM – 11:30 AM | Two extra hours compared with the standard morning | From LKR 17,000 per jeep |
+| [Extended 7-Hour Morning Safari](https://www.yalaparksafari.com/yala-safari-tours/half-day#extended-morning-safari) | 6:00 AM – 11:30 AM | Two extra hours compared with the standard morning | From LKR 17,000 per jeep |
 | [Standard Afternoon Safari](https://www.yalaparksafari.com/yala-safari-tours/half-day) | 2:30 PM – 6:00 PM | **Great golden light:** Ideal for leopards emerging onto rocky outcrops as the afternoon cools | From LKR 14,000 per jeep |
 
 ### Frequently asked questions
@@ -320,7 +365,7 @@ Use the [quote form](https://www.yalaparksafari.com/#book) to see your subtotal.
 
 ### Private and Shared Yala Safari Prices
 
-Private hire covers one jeep for up to six people, a driver and tracker service, fuel and pickup from [Tissamaharama](https://www.yalaparksafari.com/yala-safari-pickup/tissamaharama), Kirinda or Debarawewa. Park entry costs extra. Times include local pickup and return.
+Private hire covers one jeep for up to six people, a driver and tracker service, fuel and pickup from [Tissamaharama](https://www.yalaparksafari.com/yala-safari-pickup/tissamaharama), Kirinda, Debarawewa or Yoda Wewa. Park entry costs extra. Times include local pickup and return.
 
 **Private hire per jeep, excluding park entry**
 
@@ -753,9 +798,9 @@ A: Yes. Shorts are fine. Long, light trousers give more protection from sun and 
 ## Tissamaharama to Yala National Park: Free Hotel Pickup & Safari Tours
 
 URL: https://www.yalaparksafari.com/yala-safari-pickup/tissamaharama  
-Last updated: 2026-12-14
+Last updated: 2026-12-19
 
-**Tissamaharama** (locally called **Tissa**) and nearby **Kirinda** form the main gateway hub for [Yala National Park](https://www.yalaparksafari.com/yala-national-park). Located just 20–24 km from **Palatupana Gate (Block 1)**, staying in Tissamaharama lets you wake up at 4:45 AM, step straight into your open-top 4x4 safari jeep at your hotel lobby at 5:00 AM, and reach the park entrance for the first 6:00 AM wildlife wave.
+**Tissamaharama** (locally called **Tissa**) is 20–24 km from Yala’s **Palatupana Gate (Block 1)**, about 25 minutes by road. With nearby **Kirinda**, it is the main gateway hub for [Yala National Park](https://www.yalaparksafari.com/yala-national-park). Staying in Tissamaharama lets you wake up at 4:45 AM, step straight into your open-top 4x4 safari jeep at your hotel lobby at 5:00 AM, and reach the park entrance for the first 6:00 AM wildlife wave.
 
 [Yala Park Safari](https://www.yalaparksafari.com/) includes hotel pickup and drop-off in Tissamaharama town, Tissa Wewa, Yoda Wewa, Debarawewa, Weerawila and Kirinda.
 
@@ -792,9 +837,9 @@ A: Yes. Ask about [shared departures](https://www.yalaparksafari.com/yala-safari
 ## Kataragama to Yala National Park: Katagamuwa Gate Safari Tours
 
 URL: https://www.yalaparksafari.com/yala-safari-pickup/kataragama  
-Last updated: 2026-12-14
+Last updated: 2026-12-19
 
-From **Kataragama**, Katagamuwa is about 14–18 km away. A local hotel pickup can save the longer drive south to Palatupana for a visit to [Yala National Park](https://www.yalaparksafari.com/yala-national-park).
+**Kataragama** is about 14–18 km from Yala’s Katagamuwa entrance, a drive of around 20–25 minutes. A local hotel pickup can save the longer drive south to Palatupana for a visit to [Yala National Park](https://www.yalaparksafari.com/yala-national-park).
 
 Ask us to confirm the pickup cost for your hotel, the open entrance and your route before booking. The table shows base jeep prices. Park entry and any additional transfer are separate.
 
@@ -832,9 +877,9 @@ A: [Sri Lankan leopards](https://www.yalaparksafari.com/leopard-safari-sri-lanka
 ## Mirissa to Yala National Park: Day-Trip Safari & Transfer Guide
 
 URL: https://www.yalaparksafari.com/yala-safari-pickup/mirissa  
-Last updated: 2026-12-14
+Last updated: 2026-12-19
 
-Thanks to the **Southern Expressway (E01) extension to Mattala/Hambantota**, travelling from **Mirissa or Weligama to Yala National Park** now takes just **2 hours to 2 hours 15 minutes** (135 km)—making a same-day **Yala safari from Mirissa** easy without changing hotels if you are based on the south coast.
+**Mirissa** is about 135 km from **Yala National Park**, a drive of **2 hours to 2 hours 15 minutes** via the **Southern Expressway (E01) extension to Mattala/Hambantota**. That makes a same-day **Yala safari from Mirissa** or Weligama easy without changing hotels if you are based on the south coast.
 
 We arrange your door-to-door private A/C car or van from your Mirissa, Weligama, Ahangama, or Matara hotel to our Tissamaharama jeep hub, where you transfer directly into your open-top 4x4 safari jeep for a morning, afternoon, or full-day drive in [Yala Block 1](https://www.yalaparksafari.com/yala-national-park).
 
@@ -873,9 +918,9 @@ A: Boat return times and road traffic vary. Check your arrival time with the tra
 ## Udawalawe to Yala (and Yala to Udawalawe): Transfer & Safari Guide
 
 URL: https://www.yalaparksafari.com/yala-safari-pickup/udawalawe  
-Last updated: 2026-12-14
+Last updated: 2026-12-19
 
-Udawalawe and [Yala National Park](https://www.yalaparksafari.com/yala-national-park) are about 75 km apart by road via Thanamalwila. Look for elephants near Udawalawe reservoir and [Sri Lankan leopards](https://www.yalaparksafari.com/leopard-safari-sri-lanka) or sloth bears in Yala. Sightings vary on every trip.
+Udawalawe is 75 km from [Yala National Park](https://www.yalaparksafari.com/yala-national-park), about 1 hr 30 min by road via Thanamalwila. Look for elephants near Udawalawe reservoir and [Sri Lankan leopards](https://www.yalaparksafari.com/leopard-safari-sri-lanka) or sloth bears in Yala. Sightings vary on every trip.
 
 Whether you are travelling **from Udawalawe to Yala** or **from Yala to Udawalawe**, we coordinate your private A/C transfer, arrange luggage storage in Tissamaharama, and take you into Yala in an open-top 4x4 safari cruiser.
 
@@ -955,13 +1000,13 @@ A: Tangalle is the closest south-coast beach town to Yala—only **70 km (1 hour
 ## About Yala Park Safari
 
 URL: https://www.yalaparksafari.com/about  
-Last updated: 2026-12-14
+Last updated: 2026-12-19
 
-**Yala Park Safari** runs private and shared jeep trips in [Yala National Park, Sri Lanka](https://www.yalaparksafari.com/yala-national-park). We pick up guests in Tissamaharama and Kirinda and arrange transfers from farther afield.
+**Yala Park Safari** runs private and shared jeep trips in [Yala National Park, Sri Lanka](https://www.yalaparksafari.com/yala-national-park). Pickup is free in Tissamaharama, Kirinda, Debarawewa and Yoda Wewa, and we arrange transfers from farther afield.
 
 Tell our team what you’d like to see, how much time you have and where you’re staying. We can help compare a shared seat with a private jeep and plan a pickup around your other travel.
 
-- **Pickup areas:** Tissamaharama and Kirinda
+- **Pickup areas:** Tissamaharama, Kirinda, Debarawewa and Yoda Wewa
 - **Vehicle Fleet:** Luxury & Super Luxury 4x4 Open Jeeps
 - **Entrances:** Palatupana and Katagamuwa, subject to access
 - **Enquiries:** Direct via WhatsApp
@@ -986,7 +1031,7 @@ A: Yes. When you message Yala Park Safari on WhatsApp, you speak directly to our
 ## Contact Yala Park Safari
 
 URL: https://www.yalaparksafari.com/contact  
-Last updated: 2026-12-14
+Last updated: 2026-12-19
 
 Ask about [safari options](https://www.yalaparksafari.com/yala-safari-tours), [jeep prices and park entry](https://www.yalaparksafari.com/yala-safari-price), [hotel pickup](https://www.yalaparksafari.com/yala-safari-pickup) or multiple jeeps for a larger group.
 
@@ -995,7 +1040,7 @@ The [quote form](https://www.yalaparksafari.com/#book) opens WhatsApp with your 
 - **Service area:** Yala National Park area, Sri Lanka
 - **Typical full-day trip:** 5 am pickup to 6:30 pm return
 - **Before paying:** Confirm payment, cancellation and refund terms
-- **Included pickup:** [Tissamaharama and Kirinda](https://www.yalaparksafari.com/yala-safari-pickup)
+- **Included pickup:** [Tissamaharama, Kirinda, Debarawewa and Yoda Wewa](https://www.yalaparksafari.com/yala-safari-pickup)
 
 ### What Details to Include When You Message Us
 
