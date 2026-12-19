@@ -264,32 +264,32 @@ export function BookingForm({
               <legend className={legend}>
                 {2 + sessionStep}. Choose a jeep · up to {JEEP_CAPACITY} guests
               </legend>
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-2">
                 {jeepTypes.map((j) => (
                   <Choice key={j.id} selected={vehicle === j.id} onChoose={() => setVehicle(j.id)}>
-                    <span className="relative block">
+                    <span className="flex items-center gap-3">
                       <img
                         src={j.image.thumb}
-                        srcSet={j.image.srcSet}
-                        sizes="(min-width: 640px) 240px, calc(100vw - 72px)"
                         alt=""
-                        width={j.image.width}
-                        height={j.image.height}
+                        width={480}
+                        height={400}
                         loading="eager"
                         decoding="async"
-                        className="aspect-[4/3] w-full rounded-lg object-cover"
+                        className="aspect-[4/3] w-24 shrink-0 rounded-lg object-cover sm:w-28"
                       />
-                      <span className="absolute left-2 top-2 rounded-full bg-primary/90 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-primary-foreground">
-                        {j.id === "luxury" ? "Best value" : "Most comfort"}
+                      <span className="min-w-0 flex-1">
+                        <span className="text-[10px] font-bold uppercase tracking-wide text-accent">
+                          {j.id === "luxury" ? "Best value" : "Most comfort"}
+                        </span>
+                        <strong className="block text-sm leading-snug">{vehicles[j.id]}</strong>
+                        <span className="block text-muted-foreground">{j.model}</span>
+                        <span className="block text-sm font-bold">
+                          {formatLkr(pkg.rates[j.id])}{" "}
+                          <span className="text-xs font-normal text-muted-foreground">
+                            per jeep
+                          </span>
+                        </span>
                       </span>
-                    </span>
-                    <span className="mt-2 flex items-baseline justify-between gap-2 text-sm">
-                      <strong>{vehicles[j.id]}</strong>
-                      <span className="shrink-0 font-bold">{formatLkr(pkg.rates[j.id])}</span>
-                    </span>
-                    <span className="flex justify-between gap-2 text-muted-foreground">
-                      <span>{j.model}</span>
-                      <span className="shrink-0">per jeep</span>
                     </span>
                   </Choice>
                 ))}
