@@ -49,7 +49,11 @@ export const safaris: Safari[] = [
       "Experienced local wildlife driver/tracker",
       "Full-day park patrol service & fuel",
     ],
-    image: media.hero,
+    image: {
+      ...media.hero,
+      alt: "Herd of spotted deer seen on a full-day private Yala safari jeep tour",
+      title: "Full-day private Yala safari",
+    },
   },
   {
     id: "half-day",

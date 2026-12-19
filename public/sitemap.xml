@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.yalaparksafari.com/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -36,7 +36,7 @@
   </url>
   <url>
     <loc>https://www.yalaparksafari.com/yala-safari-tours/half-day</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -48,7 +48,7 @@
   </url>
   <url>
     <loc>https://www.yalaparksafari.com/leopard-safari-sri-lanka</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -78,25 +78,25 @@
   </url>
   <url>
     <loc>https://www.yalaparksafari.com/yala-safari-pickup/tissamaharama</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.yalaparksafari.com/yala-safari-pickup/kataragama</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.yalaparksafari.com/yala-safari-pickup/mirissa</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.yalaparksafari.com/yala-safari-pickup/udawalawe</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -108,13 +108,13 @@
   </url>
   <url>
     <loc>https://www.yalaparksafari.com/about</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.yalaparksafari.com/contact</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

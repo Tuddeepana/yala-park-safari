@@ -94,7 +94,7 @@ function keyFacts() {
     `- **Shared safaris** (price per person): morning seat ${formatLkr(sharedMorning.advanceLkr)} advance without park entry, or €${sharedMorning.withTicketEur} with park entry; full-day seat ${formatLkr(sharedDay.advanceLkr)} advance without park entry, or €${sharedDay.withTicketEur} with park entry.`,
     `- **Meals (optional, per person):** breakfast pack ${formatLkr(extended.meal.price)}; full-day meals ${formatLkr(fullDay.meal.price)}.`,
     `- **Times:** morning pickup 5:00 am, afternoon pickup 2:00 pm, full day 5:00 am – 6:30 pm.`,
-    `- **Free hotel pickup:** Tissamaharama and Kirinda. Pickup from Kataragama, and transfers from Mirissa, Weligama, Tangalle, Udawalawe, Ella and Bentota, are quoted on request.`,
+    `- **Free hotel pickup:** Tissamaharama, Kirinda, Debarawewa and Yoda Wewa. Pickup from Kataragama, and transfers from Mirissa, Weligama, Tangalle, Udawalawe, Ella and Bentota, are quoted on request.`,
     `- **Park entrances:** Palatupana (Block 1) and Katagamuwa. Typical park hours: ${stat("Typical park hours")}.`,
     `- **Wildlife:** ${stat("Flagship Wildlife")}, plus mugger crocodiles, spotted deer, water buffalo and around 215 bird species.`,
     `- **Prices last checked:** ${lastUpdated}. Prices are in Sri Lankan rupees (LKR) unless marked €.`,

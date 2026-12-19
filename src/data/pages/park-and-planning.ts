@@ -222,7 +222,7 @@ export const yalaSafariPricePage: PageContent = {
       blocks: [
         {
           type: "p",
-          text: `Private hire covers one jeep for up to ${JEEP_CAPACITY_WORDS} people, a driver and tracker service, fuel and pickup from [Tissamaharama](/yala-safari-pickup/tissamaharama), Kirinda or Debarawewa. Park entry costs extra. Times include local pickup and return.`,
+          text: `Private hire covers one jeep for up to ${JEEP_CAPACITY_WORDS} people, a driver and tracker service, fuel and pickup from [Tissamaharama](/yala-safari-pickup/tissamaharama), Kirinda, Debarawewa or Yoda Wewa. Park entry costs extra. Times include local pickup and return.`,
         },
         {
           type: "table",
@@ -360,14 +360,14 @@ export const yalaSafariPricePage: PageContent = {
 
 export const leopardSafariPage: PageContent = {
   path: "/leopard-safari-sri-lanka",
-  title: "Leopard Safaris in Yala, Sri Lanka | Timing and Photography",
+  title: "Sri Lanka Leopard Safari in Yala | Best Park, Time & Tours",
   description:
-    "Plan a leopard safari in Yala National Park. Compare morning, afternoon and full-day trips, what to look for and the best lens for wildlife photos.",
+    "Plan a Sri Lanka leopard safari in Yala, the park with the best odds of seeing leopards. Compare safari times, where to look and private jeep tours.",
   breadcrumb: "Leopard Safari Sri Lanka",
   eyebrow: "Panthera pardus kotiya · Yala Block 1 & Block 5",
-  h1: "How to Look for Leopards in Yala National Park",
+  h1: "Sri Lanka Leopard Safari: Where and When to See Leopards",
   intro: [
-    "The **Sri Lankan leopard (Panthera pardus kotiya)** is native to the island. In Yala, look along sandy tracks, in the shade beneath trees and on the park’s granite outcrops.",
+    "A Sri Lanka leopard safari is your chance to see the **Sri Lankan leopard (Panthera pardus kotiya)**, which lives only on this island. In Yala, look along sandy tracks, in the shade beneath trees and on the park’s granite outcrops.",
     "Listen for alarm calls from deer and langurs. They can be a reason to pause and watch the forest edge, though they don’t guarantee a sighting.",
   ],
   heroImage: media.hero,
@@ -377,11 +377,107 @@ export const leopardSafariPage: PageContent = {
     {
       label: "Best Safari Choice",
       value:
-        "[7h Extended](/yala-safari-tours/half-day) or [13.5h Full-Day](/yala-safari-tours/full-day)",
+        "[7h Extended](/yala-safari-tours/half-day#extended-morning-safari) or [13.5h Full-Day](/yala-safari-tours/full-day)",
     },
     { label: "Drier months for waterhole viewing", value: "February – August, conditions vary" },
   ],
   sections: [
+    {
+      id: "where-to-see-leopards-in-sri-lanka",
+      heading: "Where to See Leopards in Sri Lanka",
+      blocks: [
+        {
+          type: "p",
+          text: "Leopards live across much of Sri Lanka, from the dry lowlands to the cloud forests of the hill country. Living somewhere is not the same as being easy to see, though. For most visitors, the choice of park makes the biggest difference to the chance of a sighting.",
+        },
+        {
+          type: "table",
+          caption: "Comparing Sri Lankan national parks for a leopard safari",
+          head: ["Park", "Chance of a leopard sighting", "Best months", "From the south coast"],
+          rows: [
+            [
+              "[Yala National Park](/yala-national-park)",
+              "**Best in Sri Lanka**, especially in Block 1",
+              "February – August",
+              "About 2 hr 15 min from [Mirissa](/yala-safari-pickup/mirissa)",
+            ],
+            [
+              "Wilpattu National Park",
+              "Good, but thick forest makes leopards harder to spot",
+              "February – September",
+              "About 6–7 hours by road",
+            ],
+            [
+              "Kumana National Park",
+              "Low to moderate; best known for birds",
+              "April – September",
+              "About 5 hours, via Arugam Bay",
+            ],
+            [
+              "Horton Plains National Park",
+              "Very low; walking trails only, no jeep safaris",
+              "January – March (clearer weather)",
+              "About 4–5 hours into the hills",
+            ],
+          ],
+        },
+        {
+          type: "h3",
+          text: "Why Yala Gives the Best Odds",
+        },
+        {
+          type: "p",
+          text: "**Yala Block 1** has one of the highest leopard densities recorded anywhere in the world. Leopards are the top predator here, so many are relaxed around jeeps. They often rest in the open on granite outcrops, cross sandy tracks or lie up in the shade near waterholes.",
+        },
+        {
+          type: "p",
+          text: "The landscape helps too. Yala mixes open plains, lagoons and low scrub, so there are long sightlines and fewer places for a cat to stay hidden than in the dense forest of Wilpattu. Experienced local trackers drive these tracks every day and share fresh paw prints and alarm calls with each other, which raises the odds further.",
+        },
+        {
+          type: "p",
+          text: "Location matters as well. Yala is the only one of these parks you can easily reach from the south coast beaches, with free pickup in Tissamaharama, Kirinda, Debarawewa and Yoda Wewa, and transfers from Mirissa, Tangalle and [Udawalawe](/yala-safari-pickup/udawalawe). Wilpattu suits travellers on the west coast or in the Cultural Triangle. Its forest gives a quieter, wilder feel but fewer sightings. See our [Yala vs Udawalawe vs Wilpattu comparison](/yala-vs-udawalawe-vs-wilpattu) for more detail.",
+        },
+        {
+          type: "callout",
+          tone: "info",
+          text: "Leopards are wild and no park can guarantee a sighting. More time in the park gives you more chances, so a [full-day safari](/yala-safari-tours/full-day) or an [extended morning](/yala-safari-tours/half-day#extended-morning-safari) gives better odds than a single short drive.",
+        },
+      ],
+    },
+    {
+      id: "best-time-for-leopard-safari",
+      heading: "Best Time for a Sri Lanka Leopard Safari",
+      blocks: [
+        {
+          type: "p",
+          text: "Leopards can be seen in Yala all year, but the drier months from **February to August** usually give the best odds. As the waterholes shrink, wildlife gathers around fewer sources of water. The scrub thins out, and leopards are easier to pick out on rocks and along the tracks. May to July can be especially rewarding as the dry season builds.",
+        },
+        {
+          type: "p",
+          text: "From November to January the northeast monsoon brings heavy showers. The park turns green and the bush gets thick, which makes cats harder to spot. It is a beautiful time for birds and there are fewer jeeps, but expect some muddy, closed tracks.",
+        },
+        {
+          type: "h3",
+          text: "Morning or Afternoon?",
+        },
+        {
+          type: "p",
+          text: "Both can be excellent. A **morning safari** reaches the gate before it opens at 6 am, so you are in the park while the sand still shows fresh paw prints from the night and leopards are still active before the heat. An **afternoon safari** catches leopards coming out to rocks and waterholes as the day cools, in warm golden light that suits photography.",
+        },
+        {
+          type: "p",
+          text: "If seeing a leopard is your main goal, choose a full day or book two drives. Midday is quiet, but a full day lets you wait at a waterhole while most jeeps leave the park.",
+        },
+        {
+          type: "h3",
+          text: "The Yearly Block 1 Closure",
+        },
+        {
+          type: "p",
+          text: "In most years, Block 1 of Yala, the main leopard area, closes for several weeks around **September to mid-October**. The break helps the wildlife through the peak of the drought. The Department of Wildlife Conservation sets the dates each year. During the closure, safaris use other blocks such as Block 5, where leopards are still seen. Check our [month-by-month guide to the best time to visit Yala](/best-time-to-visit-yala) and ask us which entrances are open for your dates.",
+        },
+      ],
+    },
     {
       id: "why-yala-has-highest-leopard-density",
       heading: "Where to Watch for Leopards in Yala",
@@ -435,7 +531,7 @@ export const leopardSafariPage: PageContent = {
               `From ${formatLkr(fullDay.rates.luxury)} per jeep`,
             ],
             [
-              "[Extended 7-Hour Morning Safari](/yala-safari-tours/half-day)",
+              "[Extended 7-Hour Morning Safari](/yala-safari-tours/half-day#extended-morning-safari)",
               "6:00 AM – 11:30 AM",
               "Two extra hours compared with the standard morning",
               `From ${formatLkr(extended.rates.luxury)} per jeep`,
@@ -476,7 +572,7 @@ export const leopardSafariPage: PageContent = {
     "/yala-national-park",
     "/best-time-to-visit-yala",
   ],
-  updated: "2026-12-14",
+  updated: "2026-12-19",
 };
 
 export const bestTimePage: PageContent = {

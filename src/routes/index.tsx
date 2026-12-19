@@ -13,6 +13,7 @@ import { SiteLayout, useOpenWhatsapp } from "@/components/site/SiteLayout";
 import { defaultPackage, safaris, type SafariId } from "@/data/safaris";
 import {
   formatLkr,
+  formatLkrUsd,
   JEEP_CAPACITY,
   JEEP_CAPACITY_WORDS,
   standard,
@@ -20,7 +21,6 @@ import {
   privatePackages,
   vehicles,
   type VehicleType,
-  sharedMorning,
   type PackageKey,
 } from "@/data/offers";
 import { bookingSearch, pickupLabel } from "@/lib/booking-links";
@@ -41,8 +41,9 @@ import { allHomepageSchemas } from "@/data/seo-schemas";
 import { pageHead } from "@/lib/seo";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 
-export const HOME_TITLE = "Yala Safari Booking | Private & Shared Jeep Tours, Sri Lanka";
-export const HOME_DESC = `Book a Yala safari with a local team. Private jeeps from ${formatLkr(standard.rates.luxury)} for up to ${JEEP_CAPACITY_WORDS} guests, shared seats from €${sharedMorning.withTicketEur} with park entry, free Tissa pickup.`;
+export const HOME_TITLE = "Yala Safari Sri Lanka | Private & Shared Jeep Safari Tours";
+/** USD equivalent appears automatically once siteConfig.fx.lkrPerUsd is set. */
+export const HOME_DESC = `Book a Yala safari in Sri Lanka with a local team. Private jeeps from ${formatLkrUsd(standard.rates.luxury)} for up to ${JEEP_CAPACITY_WORDS} guests, shared seats and hotel pickup.`;
 
 export const Route = createFileRoute("/")({
   validateSearch: bookingSearch,
@@ -109,11 +110,12 @@ function HomeBody() {
           <div className="text-primary-foreground">
             <p className="eyebrow">Yala Safari Tours</p>
             <h1 className="mt-3 text-4xl leading-tight text-primary-foreground sm:text-5xl lg:text-6xl">
-              Yala Safari Booking: Private &amp; Shared Jeep Tours
+              Yala Safari Tours in Sri Lanka: Private &amp; Shared Jeeps
             </h1>
             <p className="mt-4 max-w-lg text-lg text-primary-foreground/90">
-              Choose a private jeep or join a shared safari with our local driver and tracker team
-              in Sri Lanka. Pick a time, compare costs and ask us to confirm pickup from your hotel.
+              Book a Yala safari with our local driver and tracker team. Choose a private jeep or a
+              shared seat for a morning, afternoon or full day in Yala National Park, Sri Lanka, and
+              we’ll confirm pickup from your hotel.
             </p>
             <div className="mt-6 hidden flex-wrap gap-3 sm:flex">
               <Button asChild variant="heroOutline" size="lg">
@@ -426,8 +428,8 @@ function HomeBody() {
           <p className="eyebrow">Door-to-park transfers</p>
           <h2 className="mt-2 text-3xl sm:text-4xl">Hotel Pickup for Yala Safari Tours</h2>
           <p className="mt-3 max-w-2xl text-muted-foreground">
-            Hotel pickup is included in Tissamaharama and Kirinda. Ask for a quote for your hotel in
-            Kataragama, on the south coast or in the hill country.
+            Hotel pickup is included in Tissamaharama, Kirinda, Debarawewa and Yoda Wewa. Ask for a
+            quote for your hotel in Kataragama, on the south coast or in the hill country.
           </p>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {pickupLocations.map((loc) => (

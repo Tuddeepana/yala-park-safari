@@ -213,7 +213,7 @@ export function SiteLayout({
           </div>
           {footerGroups.map((g) => (
             <nav key={g.title} aria-label={g.title}>
-              <h2 className="font-display text-lg text-primary-foreground">{g.title}</h2>
+              <p className="font-display text-lg text-primary-foreground">{g.title}</p>
               <ul className="mt-3 space-y-2 text-sm">
                 {g.pages.map((p) => (
                   <li key={p.path}>

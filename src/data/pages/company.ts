@@ -12,12 +12,12 @@ export const aboutPage: PageContent = {
   eyebrow: "Independent safari operator in Sri Lanka",
   h1: "About Yala Park Safari",
   intro: [
-    "**Yala Park Safari** runs private and shared jeep trips in [Yala National Park, Sri Lanka](/yala-national-park). We pick up guests in Tissamaharama and Kirinda and arrange transfers from farther afield.",
+    "**Yala Park Safari** runs private and shared jeep trips in [Yala National Park, Sri Lanka](/yala-national-park). Pickup is free in Tissamaharama, Kirinda, Debarawewa and Yoda Wewa, and we arrange transfers from farther afield.",
     "Tell our team what you’d like to see, how much time you have and where you’re staying. We can help compare a shared seat with a private jeep and plan a pickup around your other travel.",
   ],
   heroImage: media.about,
   quickFacts: [
-    { label: "Pickup areas", value: "Tissamaharama and Kirinda" },
+    { label: "Pickup areas", value: "Tissamaharama, Kirinda, Debarawewa and Yoda Wewa" },
     { label: "Vehicle Fleet", value: "Luxury & Super Luxury 4x4 Open Jeeps" },
     { label: "Entrances", value: "Palatupana and Katagamuwa, subject to access" },
     { label: "Enquiries", value: "Direct via WhatsApp" },
@@ -60,7 +60,7 @@ export const aboutPage: PageContent = {
     text: "Compare our [Yala safari tour packages](/yala-safari-tours) or send us a message on WhatsApp to ask about dates and hotel pickup.",
   },
   related: ["/yala-safari-tours", "/yala-safari-price", "/yala-national-park", "/contact"],
-  updated: "2026-12-14",
+  updated: "2026-12-19",
 };
 
 export const contactPage: PageContent = {
@@ -80,7 +80,10 @@ export const contactPage: PageContent = {
     { label: "Service area", value: siteConfig.location },
     { label: "Typical full-day trip", value: "5 am pickup to 6:30 pm return" },
     { label: "Before paying", value: "Confirm payment, cancellation and refund terms" },
-    { label: "Included pickup", value: "[Tissamaharama and Kirinda](/yala-safari-pickup)" },
+    {
+      label: "Included pickup",
+      value: "[Tissamaharama, Kirinda, Debarawewa and Yoda Wewa](/yala-safari-pickup)",
+    },
   ],
   sections: [
     {
@@ -115,5 +118,5 @@ export const contactPage: PageContent = {
     text: "Tap below to start a WhatsApp chat with our local team or build your custom safari package in our online calculator.",
   },
   related: ["/yala-safari-tours", "/yala-safari-price", "/yala-safari-pickup", "/about"],
-  updated: "2026-12-14",
+  updated: "2026-12-19",
 };
