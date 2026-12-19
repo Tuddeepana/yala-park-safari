@@ -16,6 +16,11 @@
       <image:title>Yala Park Safari Logo</image:title>
       <image:caption>Yala Park Safari – Private and Shared 4x4 Jeep Safaris in Yala National Park Sri Lanka</image:caption>
     </image:image>
+    <image:image>
+      <image:loc>https://www.yalaparksafari.com/yala-park-safari-guests-yala-national-park.webp</image:loc>
+      <image:title>Yala Park Safari guests at the Yala National Park entrance</image:title>
+      <image:caption>Guests with their Yala Park Safari welcome sign beside the safari jeep at the park entrance</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.yalaparksafari.com/yala-safari-tours</loc>
@@ -110,6 +115,36 @@
   <url>
     <loc>https://www.yalaparksafari.com/contact</loc>
     <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.yalaparksafari.com/yala-safari-cost-per-person</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.yalaparksafari.com/yala-block-1-vs-block-5</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.yalaparksafari.com/yala-vs-udawalawe-vs-wilpattu</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.yalaparksafari.com/yala-safari-with-kids</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.yalaparksafari.com/what-to-wear-on-yala-safari</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

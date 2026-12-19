@@ -5,7 +5,7 @@ import type { SafariId } from "@/data/safaris";
  * Used by the header/footer navigation, related-link labels and the sitemap test
  * (src/test/app-routing.test.tsx checks exact canonical URLs and content dates).
  */
-export type PageGroup = "home" | "tours" | "plan" | "pickup" | "company";
+export type PageGroup = "home" | "tours" | "plan" | "guides" | "pickup" | "company";
 
 export interface SitePage {
   path: string;
@@ -80,6 +80,42 @@ export const sitePages: SitePage[] = [
     label: "Hotel Pickup Locations",
     group: "plan",
     priority: 0.7,
+    changefreq: "monthly",
+  },
+
+  {
+    path: "/yala-safari-cost-per-person",
+    label: "Yala Safari Cost Per Person",
+    group: "guides",
+    priority: 0.8,
+    changefreq: "monthly",
+  },
+  {
+    path: "/yala-block-1-vs-block-5",
+    label: "Yala Block 1 vs Block 5",
+    group: "guides",
+    priority: 0.7,
+    changefreq: "monthly",
+  },
+  {
+    path: "/yala-vs-udawalawe-vs-wilpattu",
+    label: "Yala vs Udawalawe vs Wilpattu",
+    group: "guides",
+    priority: 0.7,
+    changefreq: "monthly",
+  },
+  {
+    path: "/yala-safari-with-kids",
+    label: "Yala Safari With Kids",
+    group: "guides",
+    priority: 0.6,
+    changefreq: "monthly",
+  },
+  {
+    path: "/what-to-wear-on-yala-safari",
+    label: "What to Wear on a Yala Safari",
+    group: "guides",
+    priority: 0.6,
     changefreq: "monthly",
   },
 

@@ -143,7 +143,7 @@ export const faqs = [
   },
   {
     q: "What is the difference between a Luxury Jeep and a Super Luxury Jeep?",
-    a: "Our Luxury Safari Jeep is a custom 4x4 open-top safari cruiser (such as a Toyota Hilux) with elevated tiered seats, canvas sun canopy, safety rails, and 360° viewing. Our Super Luxury Jeep features extra-cushioned high-back leather seats, upgraded suspension for rough tracks, extra legroom, and optimal camera angles for wildlife photography.",
+    a: "Our Luxury Safari Jeep is a Mahindra 4x4 with an open-sided safari cabin, raised padded seats, a sun roof and 360° viewing. Our Super Luxury Jeep is a Toyota Hilux 4x4 with high-back cushioned seats, extra legroom and a smoother ride on rocky tracks. Both are private to your group. See photos of both jeeps above.",
   },
   {
     q: "Can you arrange pickup from Tissamaharama, Kataragama, Mirissa, or Udawalawe?",

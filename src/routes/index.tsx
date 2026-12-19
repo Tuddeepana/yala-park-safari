@@ -16,11 +16,16 @@ import {
   JEEP_CAPACITY,
   JEEP_CAPACITY_WORDS,
   standard,
+  fullDay,
+  privatePackages,
+  vehicles,
+  type VehicleType,
+  sharedMorning,
   type PackageKey,
 } from "@/data/offers";
 import { bookingSearch, pickupLabel } from "@/lib/booking-links";
 import { safariPagePath } from "@/data/pages/registry";
-import { media, jeepPhotos, jeepFeatures, guestPhotos } from "@/data/media";
+import { media, jeepTypes, guestPhotos } from "@/data/media";
 import {
   about,
   aboutHighlights,
@@ -36,8 +41,8 @@ import { allHomepageSchemas } from "@/data/seo-schemas";
 import { pageHead } from "@/lib/seo";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 
-export const HOME_TITLE = "Yala Park Safari | Private and Shared Jeep Safaris in Sri Lanka";
-export const HOME_DESC = `Plan a Yala National Park safari with our local team. Private jeeps from ${formatLkr(standard.rates.luxury)} for up to ${JEEP_CAPACITY_WORDS} guests. Compare shared seats and ask about hotel pickup.`;
+export const HOME_TITLE = "Yala Safari Booking | Private & Shared Jeep Tours, Sri Lanka";
+export const HOME_DESC = `Book a Yala safari with a local team. Private jeeps from ${formatLkr(standard.rates.luxury)} for up to ${JEEP_CAPACITY_WORDS} guests, shared seats from €${sharedMorning.withTicketEur} with park entry, free Tissa pickup.`;
 
 export const Route = createFileRoute("/")({
   validateSearch: bookingSearch,
@@ -59,6 +64,7 @@ function HomeBody() {
   const { safari, pickup } = Route.useSearch();
   const [selected, setSelected] = useState<PackageKey>(defaultPackage[safari ?? "half-day"]);
   const openWhatsapp = useOpenWhatsapp();
+  const [vehicle, setVehicle] = useState<VehicleType>("luxury");
 
   const choose = (id: SafariId) => {
     setSelected(defaultPackage[id]);
@@ -67,9 +73,20 @@ function HomeBody() {
     setTimeout(() => el?.focus({ preventScroll: true }), 400);
   };
 
+  /** Jeep card button: preselect that jeep (and a private trip, since shared seats have no jeep choice). */
+  const chooseJeep = (v: VehicleType) => {
+    setVehicle(v);
+    if (!(selected in privatePackages)) {
+      choose("half-day");
+      return;
+    }
+    const el = document.getElementById("book");
+    el?.scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(() => el?.focus({ preventScroll: true }), 400);
+  };
+
   const vReviews = show(reviews);
   const vGuests = show(guestPhotos);
-  const vJeeps = show(jeepPhotos);
 
   return (
     <>
@@ -90,9 +107,9 @@ function HomeBody() {
         <div className="absolute inset-0 -z-10 bg-overlay" />
         <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-12 lg:grid-cols-[1fr_520px] lg:py-20">
           <div className="text-primary-foreground">
-            <p className="eyebrow">Yala Park Safari · Yala National Park, Sri Lanka</p>
+            <p className="eyebrow">Yala Safari Tours</p>
             <h1 className="mt-3 text-4xl leading-tight text-primary-foreground sm:text-5xl lg:text-6xl">
-              Plan Your Yala National Park Safari
+              Yala Safari Booking: Private &amp; Shared Jeep Tours
             </h1>
             <p className="mt-4 max-w-lg text-lg text-primary-foreground/90">
               Choose a private jeep or join a shared safari with our local driver and tracker team
@@ -111,6 +128,8 @@ function HomeBody() {
             selected={selected}
             onSelect={setSelected}
             initialPickup={pickupLabel(pickup)}
+            vehicle={vehicle}
+            onVehicleChange={setVehicle}
           />
         </div>
       </section>
@@ -359,6 +378,48 @@ function HomeBody() {
         </div>
       </section>
 
+      {/* Real guests (trust) */}
+      <section id="our-guests" className="bg-card">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-20 md:grid-cols-2">
+          <figure>
+            <img
+              src={media.guestsAtEntrance.src}
+              srcSet={media.guestsAtEntrance.srcSet}
+              sizes="(min-width: 1152px) 540px, (min-width: 768px) calc(50vw - 36px), calc(100vw - 32px)"
+              alt={media.guestsAtEntrance.alt}
+              title={media.guestsAtEntrance.title}
+              width={media.guestsAtEntrance.width}
+              height={media.guestsAtEntrance.height}
+              loading="lazy"
+              decoding="async"
+              className="w-full rounded-xl object-cover shadow-[var(--shadow-card)]"
+            />
+            <figcaption className="mt-2 text-sm text-muted-foreground">
+              Our guests at the Yala National Park entrance before a private half-day safari.
+            </figcaption>
+          </figure>
+          <div>
+            <p className="eyebrow">Real guests, real safaris</p>
+            <h2 className="mt-2 text-3xl sm:text-4xl">
+              Travellers Who Booked Their Yala Safari With Us
+            </h2>
+            <p className="mt-4 leading-relaxed">
+              Every safari starts the same way: pickup from your hotel, a welcome at the park gate
+              and a jeep for your group with a local driver who knows Yala. Book directly with our
+              team on WhatsApp, with no agency in between.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Button asChild size="lg">
+                <a href="#book">Book Your Safari</a>
+              </Button>
+              <Button asChild variant="outline" size="lg">
+                <a href="/yala-safari-tours/half-day">Private Half-Day Safari</a>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Hotel Pickup Locations */}
       <section id="pickup" className="bg-card">
         <div className="mx-auto max-w-6xl px-4 py-20">
@@ -400,39 +461,81 @@ function HomeBody() {
         </div>
       </section>
 
-      {/* Jeeps */}
+      {/* Jeeps: compare the two private jeep types */}
       <section id="jeeps" className="bg-primary text-primary-foreground">
         <div className="mx-auto max-w-6xl px-4 py-20">
           <p className="eyebrow">Safari jeeps</p>
           <h2 className="mt-2 text-3xl text-primary-foreground sm:text-4xl">
-            Our Yala Safari Jeeps
+            Luxury vs Super Luxury Safari Jeep
           </h2>
           <p className="mt-3 max-w-2xl text-primary-foreground/80">
-            Open jeeps seating up to {JEEP_CAPACITY} guests · {jeepFeatures.join(" · ")}
+            These are our real jeeps. Both are private to your group, seat up to {JEEP_CAPACITY}{" "}
+            guests and come with a local driver, tracker service and fuel. Choose the one that suits
+            your comfort and budget.
           </p>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2">
-            {vJeeps.map((j) => (
-              <figure key={j.caption} className="relative overflow-hidden rounded-xl">
-                <img
-                  src={j.src}
-                  srcSet={j.srcSet}
-                  sizes="(min-width: 1152px) 552px, (min-width: 640px) calc(50vw - 24px), calc(100vw - 32px)"
-                  alt={j.alt}
-                  title={j.title}
-                  width={j.width ?? 1200}
-                  height={j.height ?? 912}
-                  loading="lazy"
-                  decoding="async"
-                  className="aspect-[4/3] w-full object-cover"
-                />
-                {siteConfig.demoMode && j.sample && (
-                  <span className="demo-badge absolute left-3 top-3">Sample image</span>
-                )}
-                <figcaption className="mt-2 text-sm text-primary-foreground/90">
-                  {j.caption}
-                </figcaption>
-              </figure>
-            ))}
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            {jeepTypes.map((j) => {
+              const active = vehicle === j.id;
+              return (
+                <article
+                  key={j.id}
+                  className={`flex flex-col overflow-hidden rounded-2xl bg-card text-card-foreground shadow-[var(--shadow-card)] ${active ? "ring-2 ring-accent" : ""}`}
+                >
+                  <div className="relative">
+                    <img
+                      src={j.image.src}
+                      srcSet={j.image.srcSet}
+                      sizes="(min-width: 1152px) 552px, (min-width: 768px) calc(50vw - 28px), calc(100vw - 32px)"
+                      alt={j.image.alt}
+                      title={j.image.title}
+                      width={j.image.width}
+                      height={j.image.height}
+                      loading="lazy"
+                      decoding="async"
+                      className="aspect-[6/5] w-full object-cover"
+                    />
+                    <span className="absolute left-3 top-3 rounded-full bg-primary px-3 py-1 text-xs font-bold uppercase tracking-wider text-primary-foreground">
+                      {j.id === "luxury" ? "Best value" : "Most comfort"}
+                    </span>
+                  </div>
+                  <div className="flex flex-1 flex-col p-6">
+                    <h3 className="text-2xl text-primary">{vehicles[j.id]}</h3>
+                    <p className="mt-1 text-sm text-muted-foreground">{j.model}</p>
+                    <ul className="mt-4 space-y-2 text-sm">
+                      {j.features.map((f) => (
+                        <li key={f} className="flex gap-2">
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden />
+                          <span>{f}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <dl className="mt-5 grid grid-cols-2 gap-3 rounded-xl bg-muted/60 p-4 text-sm">
+                      <div>
+                        <dt className="text-muted-foreground">Half day from</dt>
+                        <dd className="font-bold text-primary">
+                          {formatLkr(standard.rates[j.id])}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="text-muted-foreground">Full day</dt>
+                        <dd className="font-bold text-primary">{formatLkr(fullDay.rates[j.id])}</dd>
+                      </div>
+                    </dl>
+                    <p className="mt-2 text-xs text-muted-foreground">
+                      Per jeep, up to {JEEP_CAPACITY} guests. Park entry extra.
+                    </p>
+                    <Button
+                      size="lg"
+                      className="mt-5 w-full"
+                      variant={active ? "default" : "outline"}
+                      onClick={() => chooseJeep(j.id)}
+                    >
+                      {active ? "Selected · continue booking" : `Choose ${vehicles[j.id]}`}
+                    </Button>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
