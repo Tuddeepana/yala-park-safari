@@ -30,6 +30,27 @@ export const siteConfig = {
   sameAs: [] as string[],
   timezone: "Asia/Colombo",
   currency: "LKR",
+  /**
+   * Exchange rates used to show approximate USD / EUR next to LKR prices.
+   * TODO(owner): set the current rate and the date you checked it. 0 = hidden.
+   */
+  fx: {
+    lkrPerUsd: 0,
+    lkrPerEur: 0,
+    /** ISO date the rates were checked, e.g. "2026-12-19" */
+    checked: "",
+  },
+  /**
+   * Official DWC Yala park entry fees per person, shown on the price page.
+   * TODO(owner): copy the current tariff from the DWC ticket office. Empty rows = table hidden.
+   * Example row: { visitor: "Foreign adult", fee: "USD 00 + taxes" }
+   */
+  parkEntry: {
+    rows: [] as { visitor: string; fee: string }[],
+    /** ISO date the tariff was checked */
+    checked: "",
+    note: "Fees are set by the Department of Wildlife Conservation and paid at the gate. Taxes and vehicle charges can be added.",
+  },
 };
 
 export const isValidWhatsapp = (n: string) => /^\d{8,15}$/.test(n);

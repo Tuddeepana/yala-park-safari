@@ -27,6 +27,7 @@ export const mainNav = [
 const footerGroups = [
   { title: "Yala Safari Tours", pages: pagesInGroup("tours") },
   { title: "Plan Your Visit", pages: pagesInGroup("plan") },
+  { title: "Safari Guides", pages: pagesInGroup("guides") },
   { title: "Pickup Locations", pages: pagesInGroup("pickup") },
   { title: "Company", pages: pagesInGroup("company") },
 ];
@@ -166,7 +167,7 @@ export function SiteLayout({
       <main id="main">{children}</main>
 
       <footer className="bg-primary text-primary-foreground">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:grid-cols-2 lg:grid-cols-6">
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:grid-cols-2 lg:grid-cols-7">
           <div className="sm:col-span-2">
             <div className="flex items-center gap-3">
               <span className="rounded-full bg-primary-foreground p-1">

@@ -104,6 +104,7 @@ function keyFacts() {
 const groupTitles: Record<Exclude<PageGroup, "home">, string> = {
   tours: "Safari tours and prices",
   plan: "Plan a visit to Yala National Park",
+  guides: "Yala safari guides",
   pickup: "Hotel pickup and transfers",
   company: "Company",
 };

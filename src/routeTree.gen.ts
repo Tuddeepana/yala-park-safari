@@ -14,8 +14,13 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as BestTimeToVisitYalaRouteImport } from './routes/best-time-to-visit-yala'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as LeopardSafariSriLankaRouteImport } from './routes/leopard-safari-sri-lanka'
+import { Route as WhatToWearOnYalaSafariRouteImport } from './routes/what-to-wear-on-yala-safari'
+import { Route as YalaBlock1VsBlock5RouteImport } from './routes/yala-block-1-vs-block-5'
 import { Route as YalaNationalParkRouteImport } from './routes/yala-national-park'
+import { Route as YalaSafariCostPerPersonRouteImport } from './routes/yala-safari-cost-per-person'
 import { Route as YalaSafariPriceRouteImport } from './routes/yala-safari-price'
+import { Route as YalaSafariWithKidsRouteImport } from './routes/yala-safari-with-kids'
+import { Route as YalaVsUdawalaweVsWilpattuRouteImport } from './routes/yala-vs-udawalawe-vs-wilpattu'
 import { Route as YalaSafariPickupIndexRouteImport } from './routes/yala-safari-pickup/index'
 import { Route as YalaSafariPickupKataragamaRouteImport } from './routes/yala-safari-pickup/kataragama'
 import { Route as YalaSafariPickupMirissaRouteImport } from './routes/yala-safari-pickup/mirissa'
@@ -52,9 +57,24 @@ const LeopardSafariSriLankaRoute = LeopardSafariSriLankaRouteImport.update({
   path: '/leopard-safari-sri-lanka',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WhatToWearOnYalaSafariRoute = WhatToWearOnYalaSafariRouteImport.update({
+  id: '/what-to-wear-on-yala-safari',
+  path: '/what-to-wear-on-yala-safari',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const YalaBlock1VsBlock5Route = YalaBlock1VsBlock5RouteImport.update({
+  id: '/yala-block-1-vs-block-5',
+  path: '/yala-block-1-vs-block-5',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const YalaNationalParkRoute = YalaNationalParkRouteImport.update({
   id: '/yala-national-park',
   path: '/yala-national-park',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const YalaSafariCostPerPersonRoute = YalaSafariCostPerPersonRouteImport.update({
+  id: '/yala-safari-cost-per-person',
+  path: '/yala-safari-cost-per-person',
   getParentRoute: () => rootRouteImport,
 } as any)
 const YalaSafariPriceRoute = YalaSafariPriceRouteImport.update({
@@ -62,6 +82,17 @@ const YalaSafariPriceRoute = YalaSafariPriceRouteImport.update({
   path: '/yala-safari-price',
   getParentRoute: () => rootRouteImport,
 } as any)
+const YalaSafariWithKidsRoute = YalaSafariWithKidsRouteImport.update({
+  id: '/yala-safari-with-kids',
+  path: '/yala-safari-with-kids',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const YalaVsUdawalaweVsWilpattuRoute =
+  YalaVsUdawalaweVsWilpattuRouteImport.update({
+    id: '/yala-vs-udawalawe-vs-wilpattu',
+    path: '/yala-vs-udawalawe-vs-wilpattu',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const YalaSafariPickupIndexRoute = YalaSafariPickupIndexRouteImport.update({
   id: '/yala-safari-pickup/',
   path: '/yala-safari-pickup/',
@@ -123,8 +154,13 @@ export interface FileRoutesByFullPath {
   '/best-time-to-visit-yala': typeof BestTimeToVisitYalaRoute
   '/contact': typeof ContactRoute
   '/leopard-safari-sri-lanka': typeof LeopardSafariSriLankaRoute
+  '/what-to-wear-on-yala-safari': typeof WhatToWearOnYalaSafariRoute
+  '/yala-block-1-vs-block-5': typeof YalaBlock1VsBlock5Route
   '/yala-national-park': typeof YalaNationalParkRoute
+  '/yala-safari-cost-per-person': typeof YalaSafariCostPerPersonRoute
   '/yala-safari-price': typeof YalaSafariPriceRoute
+  '/yala-safari-with-kids': typeof YalaSafariWithKidsRoute
+  '/yala-vs-udawalawe-vs-wilpattu': typeof YalaVsUdawalaweVsWilpattuRoute
   '/yala-safari-pickup/kataragama': typeof YalaSafariPickupKataragamaRoute
   '/yala-safari-pickup/mirissa': typeof YalaSafariPickupMirissaRoute
   '/yala-safari-pickup/south-coast': typeof YalaSafariPickupSouthCoastRoute
@@ -142,8 +178,13 @@ export interface FileRoutesByTo {
   '/best-time-to-visit-yala': typeof BestTimeToVisitYalaRoute
   '/contact': typeof ContactRoute
   '/leopard-safari-sri-lanka': typeof LeopardSafariSriLankaRoute
+  '/what-to-wear-on-yala-safari': typeof WhatToWearOnYalaSafariRoute
+  '/yala-block-1-vs-block-5': typeof YalaBlock1VsBlock5Route
   '/yala-national-park': typeof YalaNationalParkRoute
+  '/yala-safari-cost-per-person': typeof YalaSafariCostPerPersonRoute
   '/yala-safari-price': typeof YalaSafariPriceRoute
+  '/yala-safari-with-kids': typeof YalaSafariWithKidsRoute
+  '/yala-vs-udawalawe-vs-wilpattu': typeof YalaVsUdawalaweVsWilpattuRoute
   '/yala-safari-pickup/kataragama': typeof YalaSafariPickupKataragamaRoute
   '/yala-safari-pickup/mirissa': typeof YalaSafariPickupMirissaRoute
   '/yala-safari-pickup/south-coast': typeof YalaSafariPickupSouthCoastRoute
@@ -162,8 +203,13 @@ export interface FileRoutesById {
   '/best-time-to-visit-yala': typeof BestTimeToVisitYalaRoute
   '/contact': typeof ContactRoute
   '/leopard-safari-sri-lanka': typeof LeopardSafariSriLankaRoute
+  '/what-to-wear-on-yala-safari': typeof WhatToWearOnYalaSafariRoute
+  '/yala-block-1-vs-block-5': typeof YalaBlock1VsBlock5Route
   '/yala-national-park': typeof YalaNationalParkRoute
+  '/yala-safari-cost-per-person': typeof YalaSafariCostPerPersonRoute
   '/yala-safari-price': typeof YalaSafariPriceRoute
+  '/yala-safari-with-kids': typeof YalaSafariWithKidsRoute
+  '/yala-vs-udawalawe-vs-wilpattu': typeof YalaVsUdawalaweVsWilpattuRoute
   '/yala-safari-pickup/kataragama': typeof YalaSafariPickupKataragamaRoute
   '/yala-safari-pickup/mirissa': typeof YalaSafariPickupMirissaRoute
   '/yala-safari-pickup/south-coast': typeof YalaSafariPickupSouthCoastRoute
@@ -183,8 +229,13 @@ export interface FileRouteTypes {
     | '/best-time-to-visit-yala'
     | '/contact'
     | '/leopard-safari-sri-lanka'
+    | '/what-to-wear-on-yala-safari'
+    | '/yala-block-1-vs-block-5'
     | '/yala-national-park'
+    | '/yala-safari-cost-per-person'
     | '/yala-safari-price'
+    | '/yala-safari-with-kids'
+    | '/yala-vs-udawalawe-vs-wilpattu'
     | '/yala-safari-pickup/kataragama'
     | '/yala-safari-pickup/mirissa'
     | '/yala-safari-pickup/south-coast'
@@ -202,8 +253,13 @@ export interface FileRouteTypes {
     | '/best-time-to-visit-yala'
     | '/contact'
     | '/leopard-safari-sri-lanka'
+    | '/what-to-wear-on-yala-safari'
+    | '/yala-block-1-vs-block-5'
     | '/yala-national-park'
+    | '/yala-safari-cost-per-person'
     | '/yala-safari-price'
+    | '/yala-safari-with-kids'
+    | '/yala-vs-udawalawe-vs-wilpattu'
     | '/yala-safari-pickup/kataragama'
     | '/yala-safari-pickup/mirissa'
     | '/yala-safari-pickup/south-coast'
@@ -221,8 +277,13 @@ export interface FileRouteTypes {
     | '/best-time-to-visit-yala'
     | '/contact'
     | '/leopard-safari-sri-lanka'
+    | '/what-to-wear-on-yala-safari'
+    | '/yala-block-1-vs-block-5'
     | '/yala-national-park'
+    | '/yala-safari-cost-per-person'
     | '/yala-safari-price'
+    | '/yala-safari-with-kids'
+    | '/yala-vs-udawalawe-vs-wilpattu'
     | '/yala-safari-pickup/kataragama'
     | '/yala-safari-pickup/mirissa'
     | '/yala-safari-pickup/south-coast'
@@ -241,8 +302,13 @@ export interface RootRouteChildren {
   BestTimeToVisitYalaRoute: typeof BestTimeToVisitYalaRoute
   ContactRoute: typeof ContactRoute
   LeopardSafariSriLankaRoute: typeof LeopardSafariSriLankaRoute
+  WhatToWearOnYalaSafariRoute: typeof WhatToWearOnYalaSafariRoute
+  YalaBlock1VsBlock5Route: typeof YalaBlock1VsBlock5Route
   YalaNationalParkRoute: typeof YalaNationalParkRoute
+  YalaSafariCostPerPersonRoute: typeof YalaSafariCostPerPersonRoute
   YalaSafariPriceRoute: typeof YalaSafariPriceRoute
+  YalaSafariWithKidsRoute: typeof YalaSafariWithKidsRoute
+  YalaVsUdawalaweVsWilpattuRoute: typeof YalaVsUdawalaweVsWilpattuRoute
   YalaSafariPickupKataragamaRoute: typeof YalaSafariPickupKataragamaRoute
   YalaSafariPickupMirissaRoute: typeof YalaSafariPickupMirissaRoute
   YalaSafariPickupSouthCoastRoute: typeof YalaSafariPickupSouthCoastRoute
@@ -292,6 +358,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LeopardSafariSriLankaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/what-to-wear-on-yala-safari': {
+      id: '/what-to-wear-on-yala-safari'
+      path: '/what-to-wear-on-yala-safari'
+      fullPath: '/what-to-wear-on-yala-safari'
+      preLoaderRoute: typeof WhatToWearOnYalaSafariRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/yala-block-1-vs-block-5': {
+      id: '/yala-block-1-vs-block-5'
+      path: '/yala-block-1-vs-block-5'
+      fullPath: '/yala-block-1-vs-block-5'
+      preLoaderRoute: typeof YalaBlock1VsBlock5RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/yala-national-park': {
       id: '/yala-national-park'
       path: '/yala-national-park'
@@ -299,11 +379,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof YalaNationalParkRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/yala-safari-cost-per-person': {
+      id: '/yala-safari-cost-per-person'
+      path: '/yala-safari-cost-per-person'
+      fullPath: '/yala-safari-cost-per-person'
+      preLoaderRoute: typeof YalaSafariCostPerPersonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/yala-safari-price': {
       id: '/yala-safari-price'
       path: '/yala-safari-price'
       fullPath: '/yala-safari-price'
       preLoaderRoute: typeof YalaSafariPriceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/yala-safari-with-kids': {
+      id: '/yala-safari-with-kids'
+      path: '/yala-safari-with-kids'
+      fullPath: '/yala-safari-with-kids'
+      preLoaderRoute: typeof YalaSafariWithKidsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/yala-vs-udawalawe-vs-wilpattu': {
+      id: '/yala-vs-udawalawe-vs-wilpattu'
+      path: '/yala-vs-udawalawe-vs-wilpattu'
+      fullPath: '/yala-vs-udawalawe-vs-wilpattu'
+      preLoaderRoute: typeof YalaVsUdawalaweVsWilpattuRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/yala-safari-pickup/': {
@@ -385,8 +486,13 @@ const rootRouteChildren: RootRouteChildren = {
   BestTimeToVisitYalaRoute: BestTimeToVisitYalaRoute,
   ContactRoute: ContactRoute,
   LeopardSafariSriLankaRoute: LeopardSafariSriLankaRoute,
+  WhatToWearOnYalaSafariRoute: WhatToWearOnYalaSafariRoute,
+  YalaBlock1VsBlock5Route: YalaBlock1VsBlock5Route,
   YalaNationalParkRoute: YalaNationalParkRoute,
+  YalaSafariCostPerPersonRoute: YalaSafariCostPerPersonRoute,
   YalaSafariPriceRoute: YalaSafariPriceRoute,
+  YalaSafariWithKidsRoute: YalaSafariWithKidsRoute,
+  YalaVsUdawalaweVsWilpattuRoute: YalaVsUdawalaweVsWilpattuRoute,
   YalaSafariPickupKataragamaRoute: YalaSafariPickupKataragamaRoute,
   YalaSafariPickupMirissaRoute: YalaSafariPickupMirissaRoute,
   YalaSafariPickupSouthCoastRoute: YalaSafariPickupSouthCoastRoute,

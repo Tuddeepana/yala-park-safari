@@ -10,7 +10,7 @@ import {
   JEEP_CAPACITY,
   JEEP_CAPACITY_WORDS,
 } from "@/data/offers";
-import { media } from "@/data/media";
+import { jeepTypes, media } from "@/data/media";
 import type { PageContent } from "./types";
 
 export const yalaSafariToursPage: PageContent = {
@@ -96,10 +96,15 @@ export const yalaSafariToursPage: PageContent = {
         {
           type: "list",
           items: [
-            "**Luxury Safari Jeep (Standard 4x4 Cruiser):** Custom elevated three-tier forward-facing seats, 360° open sides, roll-down rain covers, canvas sun roof, and USB charging ports.",
-            "**Super Luxury Safari Jeep (Extra-Comfort Cruiser):** High-back quilted leather seats with extra cushioning, upgraded off-road suspension for long drives over rocky tracks, extra legroom, and padded camera rests for telephoto lenses.",
+            "**Luxury Safari Jeep (Mahindra 4x4):** Custom elevated three-tier forward-facing seats, 360° open sides, roll-down rain covers, canvas sun roof, and USB charging ports.",
+            "**Super Luxury Safari Jeep (Toyota Hilux 4x4):** High-back quilted leather seats with extra cushioning, upgraded off-road suspension for long drives over rocky tracks, extra legroom, and padded camera rests for telephoto lenses.",
           ],
         },
+        ...jeepTypes.map((j) => ({
+          type: "image" as const,
+          image: j.image,
+          caption: `${j.image.title}: ${j.model}`,
+        })),
       ],
     },
     {
@@ -262,6 +267,12 @@ export const halfDaySafariPage: PageContent = {
       id: "7-hour-vs-5-hour",
       heading: "Morning and Afternoon Pickup and Return Times",
       blocks: [
+        {
+          type: "image",
+          image: media.guestsAtEntrance,
+          caption:
+            "Our guests at the Yala National Park entrance before a private half-day safari.",
+        },
         {
           type: "p",
           text: "Both morning trips start at the same time. Choose the longer window to spend more time at [Yala National Park](/yala-national-park) or pick an afternoon trip if you’re arriving that day.",

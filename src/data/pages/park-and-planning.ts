@@ -5,12 +5,39 @@ import {
   sharedDay,
   sharedMorning,
   formatLkr,
+  formatLkrUsd,
   seatPrices,
   JEEP_CAPACITY,
   JEEP_CAPACITY_WORDS,
 } from "@/data/offers";
 import { media } from "@/data/media";
-import type { PageContent } from "./types";
+import { siteConfig } from "@/data/site-config";
+import type { Block, PageContent } from "./types";
+
+/** Official park entry table, shown only once the owner has entered the current DWC tariff. */
+const parkEntryBlocks = (): Block[] =>
+  siteConfig.parkEntry.rows.length === 0
+    ? []
+    : [
+        {
+          type: "table",
+          caption: `Yala National Park entry per person${siteConfig.parkEntry.checked ? ` (checked ${siteConfig.parkEntry.checked})` : ""}`,
+          head: ["Visitor", "Park entry fee"],
+          rows: siteConfig.parkEntry.rows.map((r) => [r.visitor, r.fee]),
+        },
+        { type: "p", text: siteConfig.parkEntry.note },
+      ];
+
+/** Note under price tables explaining approximate USD amounts. */
+const fxNote = (): Block[] =>
+  siteConfig.fx.lkrPerUsd > 0
+    ? [
+        {
+          type: "p",
+          text: `USD amounts are approximate, at LKR ${siteConfig.fx.lkrPerUsd} per US dollar${siteConfig.fx.checked ? ` (checked ${siteConfig.fx.checked})` : ""}. You can pay in LKR, USD or EUR on the day.`,
+        },
+      ]
+    : [];
 
 export const yalaNationalParkPage: PageContent = {
   path: "/yala-national-park",
@@ -177,8 +204,14 @@ export const yalaSafariPricePage: PageContent = {
   ],
   heroImage: media.about,
   quickFacts: [
-    { label: "Half-day private jeep", value: `From ${formatLkr(standard.rates.luxury)} per jeep` },
-    { label: "Full-day private jeep", value: `From ${formatLkr(fullDay.rates.luxury)} per jeep` },
+    {
+      label: "Half-day private jeep",
+      value: `From ${formatLkrUsd(standard.rates.luxury)} per jeep`,
+    },
+    {
+      label: "Full-day private jeep",
+      value: `From ${formatLkrUsd(fullDay.rates.luxury)} per jeep`,
+    },
     { label: "Shared morning seat", value: seatPrices(sharedMorning) },
     { label: "Shared full-day seat", value: seatPrices(sharedDay) },
   ],
@@ -204,8 +237,8 @@ export const yalaSafariPricePage: PageContent = {
           rows: [standard, extended, fullDay].map((pkg) => [
             `[${pkg.name}](/yala-safari-tours/${pkg.id === "full-day" ? "full-day" : "half-day"})`,
             pkg.timing,
-            formatLkr(pkg.rates.luxury),
-            formatLkr(pkg.rates["super-luxury"]),
+            formatLkrUsd(pkg.rates.luxury),
+            formatLkrUsd(pkg.rates["super-luxury"]),
             `${formatLkr(pkg.meal.price)} · ${pkg.meal.description}`,
           ]),
         },
@@ -222,10 +255,15 @@ export const yalaSafariPricePage: PageContent = {
           rows: [sharedMorning, sharedDay].map((pkg) => [
             `[${pkg.name}](/yala-safari-tours/shared)`,
             pkg.timing,
-            formatLkr(pkg.advanceLkr),
+            formatLkrUsd(pkg.advanceLkr),
             `€${pkg.withTicketEur}`,
             `${formatLkr(pkg.meal.price)} · ${pkg.meal.description}`,
           ]),
+        },
+        ...fxNote(),
+        {
+          type: "p",
+          text: "See the [Yala safari cost per person](/yala-safari-cost-per-person) for every group size from one guest to a full jeep.",
         },
       ],
     },
@@ -237,6 +275,7 @@ export const yalaSafariPricePage: PageContent = {
           type: "p",
           text: "For private hire and shared seat advances, your driver can help you at the Department of Wildlife Conservation (DWC) ticket counter. The EUR shared plans already cover entry. Check the current charge before you travel.",
         },
+        ...parkEntryBlocks(),
         {
           type: "list",
           items: [

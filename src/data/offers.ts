@@ -1,3 +1,4 @@
+import { siteConfig } from "./site-config";
 export type VehicleType = "luxury" | "super-luxury";
 export const JEEP_CAPACITY = 6;
 /** JEEP_CAPACITY spelled out for prose ("up to six guests"). Never hard-code the number in content. */
@@ -15,6 +16,16 @@ export const JEEP_CAPACITY_WORDS = [
 ][JEEP_CAPACITY - 1]!;
 export const MAX_ENQUIRY_GUESTS = 8;
 export const formatLkr = (amount: number) => `LKR ${amount.toLocaleString("en-US")}`;
+
+/** Approximate USD for an LKR amount, e.g. "≈ USD 47". Empty when no rate is configured. */
+export const approxUsd = (lkr: number) =>
+  siteConfig.fx.lkrPerUsd > 0 ? `≈ USD ${Math.round(lkr / siteConfig.fx.lkrPerUsd)}` : "";
+
+/** "LKR 14,000 (≈ USD 47)" when a rate is set, otherwise "LKR 14,000". */
+export const formatLkrUsd = (lkr: number) => {
+  const usd = approxUsd(lkr);
+  return usd ? `${formatLkr(lkr)} (${usd})` : formatLkr(lkr);
+};
 
 export const vehicles = {
   luxury: "Luxury Safari Jeep",

@@ -24,6 +24,13 @@ export {
   southCoastPickupPage,
 } from "./pickup";
 export { aboutPage, contactPage } from "./company";
+export {
+  costPerPersonPage,
+  block1VsBlock5Page,
+  whatToWearPage,
+  withKidsPage,
+  yalaVsOtherParksPage,
+} from "./guides";
 
 /** Standard `head()` builder for any `PageContent` route. */
 export function contentPageHead(page: PageContent, extraSchemas: object[] = []) {
