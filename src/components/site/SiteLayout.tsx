@@ -20,6 +20,7 @@ export const mainNav = [
   { href: "/yala-safari-price", label: "Prices" },
   { href: "/yala-national-park", label: "Yala Guide" },
   { href: "/yala-safari-pickup", label: "Hotel Pickup" },
+  { href: "/blog", label: "Blog" },
   { href: "/about", label: "About Us" },
   { href: "/contact", label: "Contact" },
 ];

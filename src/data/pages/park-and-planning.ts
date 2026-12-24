@@ -186,7 +186,7 @@ export const yalaNationalParkPage: PageContent = {
     "/yala-safari-tours",
     "/yala-safari-price",
     "/leopard-safari-sri-lanka",
-    "/best-time-to-visit-yala",
+    "/blog/best-safari-parks-sri-lanka",
   ],
   updated: "2026-12-14",
 };
@@ -435,7 +435,7 @@ export const leopardSafariPage: PageContent = {
         },
         {
           type: "p",
-          text: "Location matters as well. Yala is the only one of these parks you can easily reach from the south coast beaches, with free pickup in Tissamaharama, Kirinda, Debarawewa and Yoda Wewa, and transfers from Mirissa, Tangalle and [Udawalawe](/yala-safari-pickup/udawalawe). Wilpattu suits travellers on the west coast or in the Cultural Triangle. Its forest gives a quieter, wilder feel but fewer sightings. See our [Yala vs Udawalawe vs Wilpattu comparison](/yala-vs-udawalawe-vs-wilpattu) for more detail.",
+          text: "Location matters as well. Yala is the only one of these parks you can easily reach from the south coast beaches, with free pickup in Tissamaharama, Kirinda, Debarawewa and Yoda Wewa, and transfers from Mirissa, Tangalle and [Udawalawe](/yala-safari-pickup/udawalawe). Wilpattu suits travellers on the west coast or in the Cultural Triangle. Its forest gives a quieter, wilder feel but fewer sightings. See our [Sri Lanka safari parks comparison](/blog/best-safari-parks-sri-lanka) for more detail.",
         },
         {
           type: "callout",

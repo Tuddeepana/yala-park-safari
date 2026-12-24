@@ -7,6 +7,7 @@ import { describe, expect, it } from "vitest";
 import * as pages from "@/data/pages";
 import type { PageContent } from "@/data/pages/types";
 import { allHomepageSchemas } from "@/data/seo-schemas";
+import { allBlogPosts } from "@/lib/blog";
 import { bookingLink, bookingSearch, pickupLabel } from "@/lib/booking-links";
 import { sitePages } from "@/data/pages/registry";
 import { siteConfig } from "@/data/site-config";
@@ -15,12 +16,16 @@ import { routeTree } from "@/routeTree.gen";
 // Match routes without running loaders or rendering: loaders may need a server or
 // network the test run lacks, and jsdom never loads the stylesheets React waits on.
 describe("App routing & SEO sitemap coverage", () => {
-  it("matches every registered SEO page instead of falling back to not found", () => {
+  it("matches every registered SEO page and blog post instead of falling back to not found", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
 
     for (const page of sitePages) {
       const matches = router.matchRoutes(page.path);
       expect(matches.at(-1)?.routeId, `Route missing for ${page.path}`).not.toBe(rootRouteId);
+    }
+    for (const post of allBlogPosts) {
+      const matches = router.matchRoutes(post.path);
+      expect(matches.at(-1)?.routeId, `Blog route missing for ${post.path}`).not.toBe(rootRouteId);
     }
   });
 
@@ -33,10 +38,12 @@ describe("App routing & SEO sitemap coverage", () => {
     const urls = Array.from(xml.getElementsByTagNameNS(ns, "url"));
     const locations = urls.map((entry) => entry.getElementsByTagNameNS(ns, "loc")[0]?.textContent);
     expect(new Set(locations).size).toBe(urls.length);
-    expect(locations.sort()).toEqual(sitePages.map((page) => siteConfig.domain + page.path).sort());
+    const expectedPaths = [...sitePages.map((p) => p.path), ...allBlogPosts.map((p) => p.path)];
+    expect(locations.sort()).toEqual(expectedPaths.map((p) => siteConfig.domain + p).sort());
     const homeDate = allHomepageSchemas("Home", "Description", []).flatMap((schema) =>
       "dateModified" in schema ? [schema.dateModified] : [],
     )[0];
+    const latestBlogDate = allBlogPosts[0]?.updatedDate;
     const content = Object.values(pages).filter(
       (value): value is PageContent => typeof value === "object",
     );
@@ -46,9 +53,14 @@ describe("App routing & SEO sitemap coverage", () => {
     for (const entry of urls) {
       const path = new URL(entry.getElementsByTagNameNS(ns, "loc")[0]!.textContent!).pathname;
       const date = entry.getElementsByTagNameNS(ns, "lastmod")[0]?.textContent;
-      expect(date).toBe(
-        path === "/" ? homeDate : content.find((page) => page.path === path)?.updated,
-      );
+      const expectedDate =
+        path === "/"
+          ? homeDate
+          : path === "/blog"
+            ? latestBlogDate
+            : allBlogPosts.find((p) => p.path === path)?.updatedDate ??
+              content.find((page) => page.path === path)?.updated;
+      expect(date).toBe(expectedDate);
       expect(new Date(date!).toISOString().slice(0, 10)).toBe(date);
       expect(date! <= today).toBe(true);
     }

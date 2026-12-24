@@ -29,7 +29,6 @@ export {
   block1VsBlock5Page,
   whatToWearPage,
   withKidsPage,
-  yalaVsOtherParksPage,
 } from "./guides";
 
 /** Standard `head()` builder for any `PageContent` route. */

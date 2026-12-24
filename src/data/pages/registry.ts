@@ -1,4 +1,5 @@
 import type { SafariId } from "@/data/safaris";
+import { allBlogPosts } from "@/lib/blog";
 
 /**
  * Single source of truth for every indexable page.
@@ -98,11 +99,11 @@ export const sitePages: SitePage[] = [
     changefreq: "monthly",
   },
   {
-    path: "/yala-vs-udawalawe-vs-wilpattu",
-    label: "Yala vs Udawalawe vs Wilpattu",
+    path: "/blog",
+    label: "Safari Blog",
     group: "guides",
-    priority: 0.7,
-    changefreq: "monthly",
+    priority: 0.8,
+    changefreq: "weekly",
   },
   {
     path: "/yala-safari-with-kids",
@@ -159,7 +160,10 @@ export const sitePages: SitePage[] = [
   { path: "/contact", label: "Contact", group: "company", priority: 0.6, changefreq: "monthly" },
 ];
 
-export const pageLabel = (path: string) => sitePages.find((p) => p.path === path)?.label ?? path;
+export const pageLabel = (path: string) =>
+  sitePages.find((p) => p.path === path)?.label ??
+  allBlogPosts.find((p) => p.path === path)?.title ??
+  path;
 export const pagesInGroup = (g: PageGroup) => sitePages.filter((p) => p.group === g);
 
 /** Dedicated landing page for each bookable safari. */

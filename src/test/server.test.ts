@@ -37,6 +37,16 @@ describe("SSR status handling", () => {
 describe("Redirects and headers", () => {
   const get = (url: string, method = "GET") => server.fetch(new Request(url, { method }), {}, {});
 
+  it("permanently redirects replaced comparison page to the new blog post", async () => {
+    fetchPage.mockClear();
+    const response = await get("https://www.example.com/yala-vs-udawalawe-vs-wilpattu?ref=nav");
+    expect(response.status).toBe(301);
+    expect(response.headers.get("location")).toBe(
+      "https://www.example.com/blog/best-safari-parks-sri-lanka?ref=nav",
+    );
+    expect(fetchPage).not.toHaveBeenCalled();
+  });
+
   it("permanently redirects a trailing slash to the canonical path, keeping the query", async () => {
     fetchPage.mockClear();
     const response = await get("https://www.example.com/about/?utm_source=x");
