@@ -9,7 +9,9 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { BookingForm } from "@/components/site/BookingForm";
+import { BlogCard } from "@/components/blog/BlogCard";
 import { SiteLayout, useOpenWhatsapp } from "@/components/site/SiteLayout";
+import { allBlogPosts } from "@/lib/blog";
 import { defaultPackage, safaris, type SafariId } from "@/data/safaris";
 import {
   formatLkr,
@@ -594,6 +596,33 @@ function HomeBody() {
               </div>
             </>
           )}
+        </section>
+      )}
+
+      {/* Blog */}
+      {allBlogPosts.length > 0 && (
+        <section id="blog" className="mx-auto max-w-6xl px-4 py-20">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="eyebrow">Safari blog &amp; park guides</p>
+              <h2 className="mt-2 text-3xl sm:text-4xl">From Our Yala Safari Blog</h2>
+              <p className="mt-3 max-w-2xl text-muted-foreground">
+                Practical Sri Lanka safari guides and national park comparisons written by our local
+                Tissamaharama team.
+              </p>
+            </div>
+            <a
+              href="/blog"
+              className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:text-accent"
+            >
+              View all safari guides <ChevronRight className="h-4 w-4" aria-hidden />
+            </a>
+          </div>
+          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {allBlogPosts.slice(0, 3).map((post) => (
+              <BlogCard key={post.slug} post={post} />
+            ))}
+          </div>
         </section>
       )}
 

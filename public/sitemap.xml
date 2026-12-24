@@ -131,10 +131,21 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.yalaparksafari.com/yala-vs-udawalawe-vs-wilpattu</loc>
-    <lastmod>2026-12-19</lastmod>
+    <loc>https://www.yalaparksafari.com/blog</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.yalaparksafari.com/blog/best-safari-parks-sri-lanka</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.yalaparksafari.com/blog/images/best-safari-parks-sri-lanka/sri-lanka-safari-park-peacock-yala-track.webp</image:loc>
+      <image:title>Best Safari Parks in Sri Lanka: Yala vs Udawalawe vs Wilpattu vs Minneriya</image:title>
+      <image:caption>Wild peacock displaying its feathers on a sandy safari track in Yala National Park, Sri Lanka</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.yalaparksafari.com/yala-safari-with-kids</loc>

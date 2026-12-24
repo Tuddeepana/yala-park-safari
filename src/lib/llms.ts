@@ -10,6 +10,7 @@
 import * as pages from "@/data/pages";
 import type { Block, PageContent } from "@/data/pages/types";
 import { sitePages, type PageGroup } from "@/data/pages/registry";
+import { allBlogPosts, type BlogPost } from "@/lib/blog";
 import { siteConfig } from "@/data/site-config";
 import { faqs as homeFaqs, parkAtAGlance, pickupLocations, priceSummaryRows } from "@/data/content";
 import {
@@ -125,6 +126,12 @@ export function buildLlmsTxt() {
       .map(({ page }) => `- [${page.breadcrumb}](${url(page.path)}): ${page.description}`);
     return [`## ${groupTitles[group]}`, "", ...links].join("\n");
   });
+  const blogLinks = [
+    `- [Safari Blog](${url("/blog")}): Local guides to Sri Lanka safari parks, wildlife tracking and trip planning.`,
+    ...allBlogPosts.map(
+      (post) => `- [${post.title}](${url(post.path)}): ${post.metaDescription}`,
+    ),
+  ];
   return [
     header(),
     "## Key facts",
@@ -136,6 +143,10 @@ export function buildLlmsTxt() {
     `- [${siteConfig.name}](${D}/): Book private or shared Yala safaris, compare packages and send a WhatsApp enquiry.`,
     "",
     ...groups.flatMap((g) => [g, ""]),
+    "## Safari blog",
+    "",
+    ...blogLinks,
+    "",
     "## Optional",
     "",
     `- [Full text of every page](${D}/llms-full.txt): All page content, prices, pickup details and FAQs in one Markdown file.`,
@@ -169,6 +180,19 @@ function pageMarkdown(page: PageContent) {
     for (const f of page.faqs) parts.push(`**Q: ${md(f.q)}**`, "", `A: ${md(f.a)}`, "");
   }
   return parts.join("\n");
+}
+
+function blogPostMarkdown(post: BlogPost) {
+  const body = md(post.markdown).replace(/^## /gm, "### ").replace(/^### /gm, "#### ");
+  return [
+    `## ${post.title}`,
+    "",
+    `URL: ${url(post.path)}  `,
+    `Published: ${post.publishDate} · Last updated: ${post.updatedDate}`,
+    "",
+    body,
+    "",
+  ].join("\n");
 }
 
 /** /llms-full.txt: the complete site as one Markdown document. */
@@ -211,5 +235,6 @@ export function buildLlmsFullTxt() {
     "",
     ...homeFaqs.flatMap((f) => [`**Q: ${md(f.q)}**`, "", `A: ${md(f.a)}`, ""]),
     ...orderedPages.map(({ page }) => pageMarkdown(page)),
+    ...allBlogPosts.map((post) => blogPostMarkdown(post)),
   ].join("\n");
 }

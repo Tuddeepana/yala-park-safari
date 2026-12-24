@@ -75,6 +75,26 @@ function withSecurityHeaders(response: Response): Response {
   }
 }
 
+const LEGACY_REDIRECTS: Record<string, string> = {
+  "/yala-vs-udawalawe-vs-wilpattu": "/blog/best-safari-parks-sri-lanka",
+};
+
+/**
+ * Permanent 301 redirects for consolidated/replaced URLs so search equity
+ * passes directly without an intermediate trailing-slash hop.
+ */
+export function legacyPageRedirect(request: Request): Response | null {
+  if (request.method !== "GET" && request.method !== "HEAD") return null;
+  const url = new URL(request.url);
+  const clean = "/" + url.pathname.replace(/^\/+/, "").replace(/\/+$/, "");
+  const target = LEGACY_REDIRECTS[clean];
+  if (!target) return null;
+  return new Response(null, {
+    status: 301,
+    headers: { location: `${url.origin}${target}${url.search}`, ...SECURITY_HEADERS },
+  });
+}
+
 /**
  * `/about/` → 308 `/about`. The router's own redirect is a temporary 307, which
  * search engines treat as two separate URLs. Same-origin only: the Location is
@@ -94,6 +114,8 @@ export function trailingSlashRedirect(request: Request): Response | null {
 
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    const legacyRedirect = legacyPageRedirect(request);
+    if (legacyRedirect) return legacyRedirect;
     const redirect = trailingSlashRedirect(request);
     if (redirect) return redirect;
     try {

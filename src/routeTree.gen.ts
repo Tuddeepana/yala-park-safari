@@ -20,7 +20,8 @@ import { Route as YalaNationalParkRouteImport } from './routes/yala-national-par
 import { Route as YalaSafariCostPerPersonRouteImport } from './routes/yala-safari-cost-per-person'
 import { Route as YalaSafariPriceRouteImport } from './routes/yala-safari-price'
 import { Route as YalaSafariWithKidsRouteImport } from './routes/yala-safari-with-kids'
-import { Route as YalaVsUdawalaweVsWilpattuRouteImport } from './routes/yala-vs-udawalawe-vs-wilpattu'
+import { Route as BlogIndexRouteImport } from './routes/blog/index'
+import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as YalaSafariPickupIndexRouteImport } from './routes/yala-safari-pickup/index'
 import { Route as YalaSafariPickupKataragamaRouteImport } from './routes/yala-safari-pickup/kataragama'
 import { Route as YalaSafariPickupMirissaRouteImport } from './routes/yala-safari-pickup/mirissa'
@@ -87,12 +88,16 @@ const YalaSafariWithKidsRoute = YalaSafariWithKidsRouteImport.update({
   path: '/yala-safari-with-kids',
   getParentRoute: () => rootRouteImport,
 } as any)
-const YalaVsUdawalaweVsWilpattuRoute =
-  YalaVsUdawalaweVsWilpattuRouteImport.update({
-    id: '/yala-vs-udawalawe-vs-wilpattu',
-    path: '/yala-vs-udawalawe-vs-wilpattu',
-    getParentRoute: () => rootRouteImport,
-  } as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const YalaSafariPickupIndexRoute = YalaSafariPickupIndexRouteImport.update({
   id: '/yala-safari-pickup/',
   path: '/yala-safari-pickup/',
@@ -160,7 +165,7 @@ export interface FileRoutesByFullPath {
   '/yala-safari-cost-per-person': typeof YalaSafariCostPerPersonRoute
   '/yala-safari-price': typeof YalaSafariPriceRoute
   '/yala-safari-with-kids': typeof YalaSafariWithKidsRoute
-  '/yala-vs-udawalawe-vs-wilpattu': typeof YalaVsUdawalaweVsWilpattuRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/yala-safari-pickup/kataragama': typeof YalaSafariPickupKataragamaRoute
   '/yala-safari-pickup/mirissa': typeof YalaSafariPickupMirissaRoute
   '/yala-safari-pickup/south-coast': typeof YalaSafariPickupSouthCoastRoute
@@ -169,6 +174,7 @@ export interface FileRoutesByFullPath {
   '/yala-safari-tours/full-day': typeof YalaSafariToursFullDayRoute
   '/yala-safari-tours/half-day': typeof YalaSafariToursHalfDayRoute
   '/yala-safari-tours/shared': typeof YalaSafariToursSharedRoute
+  '/blog/': typeof BlogIndexRoute
   '/yala-safari-pickup/': typeof YalaSafariPickupIndexRoute
   '/yala-safari-tours/': typeof YalaSafariToursIndexRoute
 }
@@ -184,7 +190,7 @@ export interface FileRoutesByTo {
   '/yala-safari-cost-per-person': typeof YalaSafariCostPerPersonRoute
   '/yala-safari-price': typeof YalaSafariPriceRoute
   '/yala-safari-with-kids': typeof YalaSafariWithKidsRoute
-  '/yala-vs-udawalawe-vs-wilpattu': typeof YalaVsUdawalaweVsWilpattuRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/yala-safari-pickup/kataragama': typeof YalaSafariPickupKataragamaRoute
   '/yala-safari-pickup/mirissa': typeof YalaSafariPickupMirissaRoute
   '/yala-safari-pickup/south-coast': typeof YalaSafariPickupSouthCoastRoute
@@ -193,6 +199,7 @@ export interface FileRoutesByTo {
   '/yala-safari-tours/full-day': typeof YalaSafariToursFullDayRoute
   '/yala-safari-tours/half-day': typeof YalaSafariToursHalfDayRoute
   '/yala-safari-tours/shared': typeof YalaSafariToursSharedRoute
+  '/blog': typeof BlogIndexRoute
   '/yala-safari-pickup': typeof YalaSafariPickupIndexRoute
   '/yala-safari-tours': typeof YalaSafariToursIndexRoute
 }
@@ -209,7 +216,7 @@ export interface FileRoutesById {
   '/yala-safari-cost-per-person': typeof YalaSafariCostPerPersonRoute
   '/yala-safari-price': typeof YalaSafariPriceRoute
   '/yala-safari-with-kids': typeof YalaSafariWithKidsRoute
-  '/yala-vs-udawalawe-vs-wilpattu': typeof YalaVsUdawalaweVsWilpattuRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/yala-safari-pickup/kataragama': typeof YalaSafariPickupKataragamaRoute
   '/yala-safari-pickup/mirissa': typeof YalaSafariPickupMirissaRoute
   '/yala-safari-pickup/south-coast': typeof YalaSafariPickupSouthCoastRoute
@@ -218,6 +225,7 @@ export interface FileRoutesById {
   '/yala-safari-tours/full-day': typeof YalaSafariToursFullDayRoute
   '/yala-safari-tours/half-day': typeof YalaSafariToursHalfDayRoute
   '/yala-safari-tours/shared': typeof YalaSafariToursSharedRoute
+  '/blog/': typeof BlogIndexRoute
   '/yala-safari-pickup/': typeof YalaSafariPickupIndexRoute
   '/yala-safari-tours/': typeof YalaSafariToursIndexRoute
 }
@@ -235,7 +243,7 @@ export interface FileRouteTypes {
     | '/yala-safari-cost-per-person'
     | '/yala-safari-price'
     | '/yala-safari-with-kids'
-    | '/yala-vs-udawalawe-vs-wilpattu'
+    | '/blog/$slug'
     | '/yala-safari-pickup/kataragama'
     | '/yala-safari-pickup/mirissa'
     | '/yala-safari-pickup/south-coast'
@@ -244,6 +252,7 @@ export interface FileRouteTypes {
     | '/yala-safari-tours/full-day'
     | '/yala-safari-tours/half-day'
     | '/yala-safari-tours/shared'
+    | '/blog/'
     | '/yala-safari-pickup/'
     | '/yala-safari-tours/'
   fileRoutesByTo: FileRoutesByTo
@@ -259,7 +268,7 @@ export interface FileRouteTypes {
     | '/yala-safari-cost-per-person'
     | '/yala-safari-price'
     | '/yala-safari-with-kids'
-    | '/yala-vs-udawalawe-vs-wilpattu'
+    | '/blog/$slug'
     | '/yala-safari-pickup/kataragama'
     | '/yala-safari-pickup/mirissa'
     | '/yala-safari-pickup/south-coast'
@@ -268,6 +277,7 @@ export interface FileRouteTypes {
     | '/yala-safari-tours/full-day'
     | '/yala-safari-tours/half-day'
     | '/yala-safari-tours/shared'
+    | '/blog'
     | '/yala-safari-pickup'
     | '/yala-safari-tours'
   id:
@@ -283,7 +293,7 @@ export interface FileRouteTypes {
     | '/yala-safari-cost-per-person'
     | '/yala-safari-price'
     | '/yala-safari-with-kids'
-    | '/yala-vs-udawalawe-vs-wilpattu'
+    | '/blog/$slug'
     | '/yala-safari-pickup/kataragama'
     | '/yala-safari-pickup/mirissa'
     | '/yala-safari-pickup/south-coast'
@@ -292,6 +302,7 @@ export interface FileRouteTypes {
     | '/yala-safari-tours/full-day'
     | '/yala-safari-tours/half-day'
     | '/yala-safari-tours/shared'
+    | '/blog/'
     | '/yala-safari-pickup/'
     | '/yala-safari-tours/'
   fileRoutesById: FileRoutesById
@@ -308,7 +319,7 @@ export interface RootRouteChildren {
   YalaSafariCostPerPersonRoute: typeof YalaSafariCostPerPersonRoute
   YalaSafariPriceRoute: typeof YalaSafariPriceRoute
   YalaSafariWithKidsRoute: typeof YalaSafariWithKidsRoute
-  YalaVsUdawalaweVsWilpattuRoute: typeof YalaVsUdawalaweVsWilpattuRoute
+  BlogSlugRoute: typeof BlogSlugRoute
   YalaSafariPickupKataragamaRoute: typeof YalaSafariPickupKataragamaRoute
   YalaSafariPickupMirissaRoute: typeof YalaSafariPickupMirissaRoute
   YalaSafariPickupSouthCoastRoute: typeof YalaSafariPickupSouthCoastRoute
@@ -317,6 +328,7 @@ export interface RootRouteChildren {
   YalaSafariToursFullDayRoute: typeof YalaSafariToursFullDayRoute
   YalaSafariToursHalfDayRoute: typeof YalaSafariToursHalfDayRoute
   YalaSafariToursSharedRoute: typeof YalaSafariToursSharedRoute
+  BlogIndexRoute: typeof BlogIndexRoute
   YalaSafariPickupIndexRoute: typeof YalaSafariPickupIndexRoute
   YalaSafariToursIndexRoute: typeof YalaSafariToursIndexRoute
 }
@@ -400,11 +412,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof YalaSafariWithKidsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/yala-vs-udawalawe-vs-wilpattu': {
-      id: '/yala-vs-udawalawe-vs-wilpattu'
-      path: '/yala-vs-udawalawe-vs-wilpattu'
-      fullPath: '/yala-vs-udawalawe-vs-wilpattu'
-      preLoaderRoute: typeof YalaVsUdawalaweVsWilpattuRouteImport
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/yala-safari-pickup/': {
@@ -492,7 +511,7 @@ const rootRouteChildren: RootRouteChildren = {
   YalaSafariCostPerPersonRoute: YalaSafariCostPerPersonRoute,
   YalaSafariPriceRoute: YalaSafariPriceRoute,
   YalaSafariWithKidsRoute: YalaSafariWithKidsRoute,
-  YalaVsUdawalaweVsWilpattuRoute: YalaVsUdawalaweVsWilpattuRoute,
+  BlogSlugRoute: BlogSlugRoute,
   YalaSafariPickupKataragamaRoute: YalaSafariPickupKataragamaRoute,
   YalaSafariPickupMirissaRoute: YalaSafariPickupMirissaRoute,
   YalaSafariPickupSouthCoastRoute: YalaSafariPickupSouthCoastRoute,
@@ -501,6 +520,7 @@ const rootRouteChildren: RootRouteChildren = {
   YalaSafariToursFullDayRoute: YalaSafariToursFullDayRoute,
   YalaSafariToursHalfDayRoute: YalaSafariToursHalfDayRoute,
   YalaSafariToursSharedRoute: YalaSafariToursSharedRoute,
+  BlogIndexRoute: BlogIndexRoute,
   YalaSafariPickupIndexRoute: YalaSafariPickupIndexRoute,
   YalaSafariToursIndexRoute: YalaSafariToursIndexRoute,
 }

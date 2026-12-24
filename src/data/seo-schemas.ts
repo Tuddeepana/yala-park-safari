@@ -9,6 +9,7 @@ import { siteConfig } from "./site-config";
 import { safaris, type Safari } from "./safaris";
 import { safariPagePath, pageLabel } from "./pages/registry";
 import type { Faq } from "./pages/types";
+import type { BlogPost } from "@/lib/blog";
 import { stripRich } from "@/lib/rich-text";
 import { OG_IMAGE, absUrl } from "@/lib/seo";
 
@@ -212,4 +213,58 @@ export function allHomepageSchemas(title: string, description: string, faqs: Faq
     faqPageSchema(faqs),
     ...allTouristTripSchemas(),
   ];
+}
+
+/* ─── BlogPosting (single blog article) ─── */
+export function blogPostingSchema(post: BlogPost) {
+  const url = absUrl(post.path);
+  const images = Array.from(new Set([absUrl(post.featuredImage), absUrl(post.ogImageResolved)]));
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": `${url}#article`,
+    headline: post.title,
+    description: post.metaDescription,
+    image: images,
+    datePublished: post.publishDate,
+    dateModified: post.updatedDate,
+    author: {
+      "@type": "Organization",
+      "@id": BUSINESS_ID,
+      name: post.author,
+      url: absUrl("/about"),
+    },
+    publisher: { "@id": BUSINESS_ID },
+    mainEntityOfPage: { "@type": "WebPage", "@id": `${url}#webpage` },
+    isPartOf: { "@id": WEBSITE_ID },
+    articleSection: post.category,
+    keywords: [post.primaryKeyword, ...post.secondaryKeywords, ...post.tags].join(", "),
+    wordCount: post.wordCount,
+    inLanguage: "en",
+  };
+}
+
+/* ─── Blog index (/blog) ─── */
+export function blogIndexSchema(posts: BlogPost[]) {
+  const url = absUrl("/blog");
+  return {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "@id": `${url}#blog`,
+    name: `${siteConfig.name} Blog`,
+    description:
+      "Sri Lanka safari guides, national park comparisons and Yala travel planning tips from our local Tissamaharama team.",
+    url,
+    publisher: { "@id": BUSINESS_ID },
+    inLanguage: "en",
+    blogPost: posts.map((post) => ({
+      "@type": "BlogPosting",
+      headline: post.title,
+      url: absUrl(post.path),
+      datePublished: post.publishDate,
+      dateModified: post.updatedDate,
+      image: absUrl(post.featuredImage),
+      author: { "@type": "Organization", name: post.author, url: absUrl("/about") },
+    })),
+  };
 }

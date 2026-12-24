@@ -25,10 +25,24 @@ interface PageHeadInput {
   schemas?: object[];
   ogType?: "website" | "article";
   image?: { url: string; width: number; height: number; alt: string };
+  articleMeta?: {
+    publishedTime: string;
+    modifiedTime: string;
+    section: string;
+    tags: string[];
+  };
 }
 
 /** Builds the TanStack `head()` payload: title, description, canonical, OG/Twitter, robots, JSON-LD. */
-export function pageHead({ title, description, path, schemas = [], ogType = "website", image = OG_IMAGE }: PageHeadInput) {
+export function pageHead({
+  title,
+  description,
+  path,
+  schemas = [],
+  ogType = "website",
+  image = OG_IMAGE,
+  articleMeta,
+}: PageHeadInput) {
   const url = absUrl(path);
   return {
     meta: [
@@ -42,6 +56,14 @@ export function pageHead({ title, description, path, schemas = [], ogType = "web
       { property: "og:image:width", content: String(image.width) },
       { property: "og:image:height", content: String(image.height) },
       { property: "og:image:alt", content: image.alt },
+      ...(articleMeta
+        ? [
+            { property: "article:published_time", content: articleMeta.publishedTime },
+            { property: "article:modified_time", content: articleMeta.modifiedTime },
+            { property: "article:section", content: articleMeta.section },
+            ...articleMeta.tags.map((tag) => ({ property: "article:tag", content: tag })),
+          ]
+        : []),
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
       { name: "twitter:image", content: image.url },

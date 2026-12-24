@@ -507,7 +507,7 @@ export const udawalawePickupPage: PageContent = {
     "/leopard-safari-sri-lanka",
     "/yala-safari-tours/half-day",
     "/yala-safari-pickup/tissamaharama",
-    "/yala-safari-pickup/mirissa",
+    "/blog/best-safari-parks-sri-lanka",
   ],
   updated: "2026-12-19",
 };
