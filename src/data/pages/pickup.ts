@@ -418,7 +418,7 @@ export const mirissaPickupPage: PageContent = {
     "/yala-safari-tours/half-day",
     "/yala-safari-pickup/south-coast",
     "/yala-safari-pickup/udawalawe",
-    "/yala-safari-price",
+    "/blog/how-to-get-to-yala-national-park",
   ],
   updated: "2026-12-19",
 };
