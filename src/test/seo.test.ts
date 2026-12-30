@@ -9,6 +9,7 @@ import { contentPageHead, sharedSafariPage, yalaSafariPricePage } from "@/data/p
 import { allHomepageSchemas, allTouristTripSchemas, businessSchema } from "@/data/seo-schemas";
 import { siteConfig } from "@/data/site-config";
 import { pageHead, robotsContent } from "@/lib/seo";
+import { trackWhatsappClick } from "@/lib/whatsapp";
 
 describe("Search metadata", () => {
   it("uses the served origin, one clean canonical and matching social URLs", () => {
@@ -119,5 +120,23 @@ describe("Content hygiene", () => {
     expect(JEEP_CAPACITY_WORDS).toBe(
       ["one", "two", "three", "four", "five", "six"][JEEP_CAPACITY - 1],
     );
+  });
+});
+
+describe("Analytics configuration", () => {
+  it("configures a valid GA4 measurement ID and forwards whatsapp_click events to gtag", () => {
+    expect(siteConfig.analytics.gtmId).toBe("");
+    expect(siteConfig.analytics.gaMeasurementId).toMatch(/^G-[A-Z0-9]+$/);
+    const calls: unknown[][] = [];
+    const win = window as Window & { gtag?: (...args: unknown[]) => void };
+    win.gtag = (...args: unknown[]) => calls.push(args);
+    try {
+      trackWhatsappClick({ source: "form", packageKey: "full-day" });
+      expect(calls).toEqual([
+        ["event", "whatsapp_click", { source: "form", packageKey: "full-day", path: "/" }],
+      ]);
+    } finally {
+      delete win.gtag;
+    }
   });
 });
