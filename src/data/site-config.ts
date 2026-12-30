@@ -31,6 +31,15 @@ export const siteConfig = {
   timezone: "Asia/Colombo",
   currency: "LKR",
   /**
+   * Google Tag Manager & Google Analytics 4 IDs.
+   * GTM container ID starts with "GTM-"; GA4 Measurement ID starts with "G-".
+   * Disabled automatically when `demoMode` is true.
+   */
+  analytics: {
+    gtmId: "",
+    gaMeasurementId: "G-CFHC3Z6D2Z",
+  },
+  /**
    * Exchange rates used to show approximate USD / EUR next to LKR prices.
    * TODO(owner): set the current rate and the date you checked it. 0 = hidden.
    */

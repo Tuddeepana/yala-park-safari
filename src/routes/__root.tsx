@@ -11,8 +11,20 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import { OG_IMAGE } from "@/lib/seo";
+import { siteConfig } from "@/data/site-config";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+
+const validGtmId = (id: string) => /^GTM-[A-Z0-9]+$/i.test(id);
+const validGaId = (id: string) => /^G-[A-Z0-9]+$/i.test(id);
+const activeGtmId = () =>
+  !siteConfig.demoMode && validGtmId(siteConfig.analytics.gtmId)
+    ? siteConfig.analytics.gtmId
+    : "";
+const activeGaId = () =>
+  !siteConfig.demoMode && validGaId(siteConfig.analytics.gaMeasurementId)
+    ? siteConfig.analytics.gaMeasurementId
+    : "";
 
 function NotFoundComponent() {
   return (
@@ -133,6 +145,26 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "manifest", href: "/manifest.json" },
       { rel: "author", href: "/humans.txt" },
     ],
+    scripts: [
+      ...(activeGtmId()
+        ? [
+            {
+              children: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${activeGtmId()}');`,
+            },
+          ]
+        : []),
+      ...(activeGaId()
+        ? [
+            {
+              src: `https://www.googletagmanager.com/gtag/js?id=${activeGaId()}`,
+              async: true,
+            },
+            {
+              children: `window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments);};window.gtag('js',new Date());window.gtag('config','${activeGaId()}');`,
+            },
+          ]
+        : []),
+    ],
   }),
   shellComponent: RootShell,
   component: RootComponent,
@@ -141,12 +173,23 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const gtmId = activeGtmId();
   return (
     <html lang="en">
       <head>
         <HeadContent />
       </head>
       <body>
+        {gtmId && (
+          <noscript>
+            <iframe
+              src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`}
+              height="0"
+              width="0"
+              style={{ display: "none", visibility: "hidden" }}
+            />
+          </noscript>
+        )}
         {children}
         <Scripts />
       </body>
