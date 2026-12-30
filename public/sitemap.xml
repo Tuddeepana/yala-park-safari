@@ -132,9 +132,20 @@
   </url>
   <url>
     <loc>https://www.yalaparksafari.com/blog</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.yalaparksafari.com/blog/how-to-get-to-yala-national-park</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.yalaparksafari.com/blog/images/how-to-get-to-yala-national-park/yala-national-park-sri-lanka-leopard-safari-day-trip.webp</image:loc>
+      <image:title>How to Get to Yala National Park: Day Trips from Mirissa, Tangalle, Bentota &amp; Where to Stay</image:title>
+      <image:caption>Wild Sri Lankan leopard walking through green scrub forest in Yala National Park, Sri Lanka</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.yalaparksafari.com/blog/best-safari-parks-sri-lanka</loc>

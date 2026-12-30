@@ -31,7 +31,7 @@ relatedPages:
   - /yala-national-park
   - /leopard-safari-sri-lanka
   - /yala-safari-price
-  - /yala-safari-pickup/udawalawe
+  - /blog/how-to-get-to-yala-national-park
 ---
 
 Sri Lanka packs more wildlife into a small island than almost anywhere in Asia. In a single week you can track leopards, watch herds of wild elephants and spot crocodiles, sloth bears and hundreds of bird species. The hard part is choosing which safari park to visit.
