@@ -132,9 +132,20 @@
   </url>
   <url>
     <loc>https://www.yalaparksafari.com/blog</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.yalaparksafari.com/blog/yala-safari-from-mirissa-worth-it</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.yalaparksafari.com/blog/images/yala-safari-from-mirissa-worth-it/yala-safari-from-mirissa-jeeps.webp</image:loc>
+      <image:title>Is a Yala Safari from Mirissa Worth It? 2027 Costs, Times and Day Trip Options</image:title>
+      <image:caption>Open-sided safari jeeps lined up on the road near Yala National Park, Sri Lanka</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.yalaparksafari.com/blog/how-to-get-to-yala-national-park</loc>
